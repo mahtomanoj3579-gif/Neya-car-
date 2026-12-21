@@ -1,0 +1,32 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.bypassgaming.racing'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.bypassgaming.racing"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.4"
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+        }
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// No third-party dependencies: the game runs in the built-in Android WebView.
