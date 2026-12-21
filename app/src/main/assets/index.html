@@ -391,9 +391,8 @@ const State = {
 
 /* ------------------ FIREBASE CONFIG HERE ------------------------
    1) Create a Firebase project → Realtime Database.
-   2) Add to <head>:
-        <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+   2) Add the Firebase "app-compat" and "database-compat" scripts (v10.12.0, from
+      www.gstatic.com/firebasejs) inside the page <head>, before this script block.
    3) Paste your credentials below and set USE_FIREBASE = true.
 ------------------------------------------------------------------ */
 const USE_FIREBASE = false;
@@ -521,12 +520,12 @@ fx.fx1.running=true; fx.fx1.draw();
 /* ========================= SCREEN FLOW ========================= */
 /* S1: loading 0 → 100% */
 (function loading(){
-  let p=0; const fill=$("#loadFill"), txt=$("#loadTxt");
+  const DURATION=10000, t0=Date.now(); const fill=$("#loadFill"), txt=$("#loadTxt");
   const iv=setInterval(()=>{
-    p+= Math.random()*3.2+.6; if(p>=100) p=100;
+    let p=Math.min(100,(Date.now()-t0)/DURATION*100);
     fill.style.width=p+"%"; txt.textContent="LOADING... "+Math.floor(p)+"%";
-    if(p>=100){ clearInterval(iv); setTimeout(()=>{ fx.fx1.running=false; goSplash(); },500); }
-  },60);
+    if(p>=100){ clearInterval(iv); setTimeout(()=>{ fx.fx1.running=false; goSplash(); },400); }
+  },50);
 })();
 
 /* S2: splash 3s or tap */
