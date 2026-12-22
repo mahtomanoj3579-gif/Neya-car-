@@ -67,8 +67,8 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .topbar{position:absolute;top:0;left:0;right:0;height:11vh;padding:1.2vh 2vh;display:flex;justify-content:space-between;align-items:center;z-index:20;background:linear-gradient(rgba(0,0,0,.75),transparent)}
 .profile{display:flex;align-items:center;gap:1.4vh;padding:.8vh 1.8vh .8vh .8vh;height:8.6vh}
 .avatar{width:6.8vh;height:6.8vh;border-radius:50%;border:.35vh solid var(--g);background:radial-gradient(circle at 50% 35%,#1d4b5c,#06131b);display:grid;place-items:center;font-size:3.4vh;box-shadow:var(--gl);flex:none}
-.pinfo{min-width:20vh}
-.pname{font-size:2vh;font-weight:900;letter-spacing:.2vh;color:#fff;text-shadow:0 0 6px var(--g);max-width:26vh;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pinfo{min-width:26vh}
+.pname{font-size:2vh;font-weight:900;letter-spacing:.2vh;color:#fff;text-shadow:0 0 6px var(--g);max-width:30vh;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pname em{font-style:normal;font-size:1.3vh;color:var(--c);margin-left:.8vh;border:1px solid var(--c);border-radius:.6vh;padding:0 .6vh;vertical-align:middle}
 .lvl{display:flex;align-items:center;gap:.8vh;margin-top:.6vh;font-size:1.4vh;color:var(--g);font-weight:700}
 .lvl .xp{flex:1;height:1.1vh;border-radius:1vh;background:#0a1720;box-shadow:inset 0 0 0 1px #2a4150;overflow:hidden}
@@ -94,19 +94,19 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 @keyframes led{50%{opacity:.45}}
 .floorgrid{position:absolute;left:-30%;right:-30%;bottom:-2%;height:42%;background:linear-gradient(rgba(0,229,255,.3) 1px,transparent 1px) 0 0/100% 6vh,linear-gradient(90deg,rgba(0,255,136,.3) 1px,transparent 1px) 0 0/8vh 100%;
   transform:perspective(55vh) rotateX(64deg);transform-origin:bottom;mask-image:linear-gradient(transparent,#000 60%);-webkit-mask-image:linear-gradient(transparent,#000 60%)}
-.showroom{position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);width:62vh;height:50vh;perspective:90vh}
-#carCv{position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);width:64vh;height:36vh;z-index:3;touch-action:none}
+.showroom{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);width:84vh;height:58vh;perspective:110vh}
+#carCv{position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);width:124vh;height:64vh;z-index:3;touch-action:none}
 .pedestal{position:absolute;left:50%;bottom:0;width:100%;height:100%;transform:translateX(-50%) rotateX(68deg);transform-style:preserve-3d;pointer-events:none}
 .ring{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%)}
-.ring.r1{width:56vh;height:56vh;border:.6vh dashed var(--c);box-shadow:var(--cl),inset 0 0 3vh rgba(0,229,255,.5);animation:spin 14s linear infinite}
-.ring.r2{width:46vh;height:46vh;border:.4vh solid var(--g);box-shadow:var(--gl),inset 0 0 3vh rgba(0,255,136,.5);animation:spin 9s linear infinite reverse}
-.ring.r3{width:38vh;height:38vh;background:conic-gradient(from 0deg,#5b6a76,#cfd9e0,#5b6a76,#1d252c,#8c9ba7,#cfd9e0,#3a4650,#5b6a76);border:.5vh solid #e5f2f9;box-shadow:0 0 5vh rgba(0,255,136,.55),inset 0 0 4vh #000;animation:spin 6s linear infinite}
+.ring.r1{width:76vh;height:76vh;border:.6vh dashed var(--c);box-shadow:var(--cl),inset 0 0 3vh rgba(0,229,255,.5);animation:spin 14s linear infinite}
+.ring.r2{width:62vh;height:62vh;border:.4vh solid var(--g);box-shadow:var(--gl),inset 0 0 3vh rgba(0,255,136,.5);animation:spin 9s linear infinite reverse}
+.ring.r3{width:50vh;height:50vh;background:conic-gradient(from 0deg,#5b6a76,#cfd9e0,#5b6a76,#1d252c,#8c9ba7,#cfd9e0,#3a4650,#5b6a76);border:.5vh solid #e5f2f9;box-shadow:0 0 5vh rgba(0,255,136,.55),inset 0 0 4vh #000;animation:spin 6s linear infinite}
 .ring.r3::after{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,rgba(0,255,136,.45),#06121a 70%);border:.3vh solid var(--g);box-shadow:var(--gl)}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 .beam{position:absolute;left:50%;bottom:8vh;width:34vh;height:36vh;transform:translateX(-50%);background:linear-gradient(rgba(0,255,136,0),rgba(0,255,136,.16));clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);filter:blur(.4vh);pointer-events:none;animation:led 4s infinite}
 .hide{display:none!important}
-.sidebar{position:absolute;left:1.6vh;top:13vh;bottom:3vh;width:11.5vh;display:flex;flex-direction:column;justify-content:center;gap:1.4vh;z-index:15}
-.side{flex:0 0 auto;height:14.5vh;border-radius:1.4vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7vh;cursor:pointer;font-size:1.35vh;font-weight:800;letter-spacing:.2vh;color:#cfeee0;transition:.15s}
+.sidebar{position:absolute;left:1.4vh;top:13vh;bottom:3vh;width:13vh;display:flex;flex-direction:column;justify-content:center;gap:1.4vh;z-index:15}
+.side{flex:0 0 auto;height:14.5vh;border-radius:1.4vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7vh;cursor:pointer;font-size:1.25vh;font-weight:800;letter-spacing:.1vh;white-space:nowrap;color:#cfeee0;transition:.15s}
 .side .ic{font-size:4.2vh;filter:drop-shadow(0 0 6px var(--c))}
 .side.on,.side:active{border-color:var(--g);color:var(--g);background:rgba(0,255,136,.16);box-shadow:var(--gl)}
 .playzone{position:absolute;right:3vh;bottom:3.4vh;text-align:center;z-index:15}
@@ -115,10 +115,9 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 @keyframes glow{50%{filter:brightness(1.25) drop-shadow(0 0 2vh var(--g))}}
 .playzone .sm2{font-size:1.5vh;letter-spacing:.9vh;color:var(--g);margin-top:1.2vh;font-weight:800}
 /* garage colours + centre panels */
-.swatches{position:absolute;left:50%;bottom:2.2vh;transform:translateX(-50%);display:flex;gap:1.4vh;z-index:16;padding:1vh 2vh;border-radius:3vh}
 .sw{width:5vh;height:5vh;border-radius:50%;border:.4vh solid #fff3;cursor:pointer;box-shadow:0 0 8px #000}
 .sw.on{border-color:#fff;box-shadow:0 0 14px #fff}
-.cpanel{position:absolute;left:15vh;right:48vh;top:16vh;bottom:4vh;z-index:14;border-radius:2vh;padding:2.4vh 3vh;overflow:auto;background:rgba(6,16,24,.7);border:.4vh solid var(--g);box-shadow:var(--gl)}
+.cpanel{position:absolute;left:16vh;right:48vh;top:16vh;bottom:4vh;z-index:14;border-radius:2vh;padding:2.4vh 3vh;overflow:auto;background:rgba(6,16,24,.7);border:.4vh solid var(--g);box-shadow:var(--gl)}
 .cpanel h3{text-align:center;font-size:3vh;letter-spacing:.7vh;color:var(--g);text-shadow:var(--gl);margin-bottom:1.6vh}
 .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vh}
 .tstat{border-radius:1.4vh;padding:1.4vh;text-align:center;background:rgba(255,255,255,.05);border:.25vh solid rgba(0,229,255,.4)}
@@ -136,31 +135,47 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #s4 .topbar{justify-content:flex-end}
 .h4{position:absolute;top:10.5vh;width:100%;text-align:center;font-size:4vh;font-weight:900;letter-spacing:1vh;color:#fff;text-shadow:var(--gl);z-index:10}
 .h4::after{content:"";display:block;width:26vh;height:.4vh;margin:1vh auto 0;background:linear-gradient(90deg,transparent,var(--g),var(--c),transparent);box-shadow:var(--gl)}
-.cards{position:absolute;left:5%;right:5%;top:22vh;bottom:4vh;display:flex;gap:3.5vh;z-index:10}
-.card{flex:1;border-radius:2vh;padding:2.2vh 3vh;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(14,32,46,.85),rgba(4,10,16,.9));border:.45vh solid}
-.card.off{border-color:var(--c);box-shadow:var(--cl),inset 0 0 4vh rgba(0,229,255,.12)}
-.card.on{border-color:var(--g);box-shadow:var(--gl),inset 0 0 4vh rgba(0,255,136,.12);justify-content:flex-start;padding-top:1.4vh}
+.cards{position:absolute;left:3%;right:3%;top:20vh;bottom:3.5vh;display:flex;gap:2.4vh;z-index:10}
+.card{flex:1;min-width:0;border-radius:2vh;padding:1.8vh 2vh;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(14,32,46,.88),rgba(4,10,16,.92));border:.45vh solid}
+.card.c1{border-color:var(--c);box-shadow:var(--cl),inset 0 0 4vh rgba(0,229,255,.12)}
+.card.c2{border-color:#ffb300;box-shadow:0 0 12px rgba(255,179,0,.6),0 0 26px rgba(255,179,0,.3),inset 0 0 4vh rgba(255,179,0,.1)}
+.card.c3{border-color:var(--g);box-shadow:var(--gl),inset 0 0 4vh rgba(0,255,136,.12)}
 .card::before{content:"";position:absolute;inset:.5vh;border-radius:1.5vh;border:1px solid rgba(255,255,255,.12);pointer-events:none}
-.card h2{font-size:3vh;letter-spacing:.6vh;font-weight:900}
-.card.off h2{color:var(--c);text-shadow:var(--cl)}.card.on h2{color:var(--g);text-shadow:var(--gl)}
-.card .big{font-size:8vh;margin:.8vh 0;filter:drop-shadow(0 0 1.5vh currentColor)}
-.card.off .big{color:var(--c)}.card.on .big{color:var(--g);font-size:4.6vh;margin:.2vh 0}
-.card .sub{font-size:1.55vh;letter-spacing:.35vh;color:#a9c9bd;margin-bottom:1.6vh;font-weight:700}
-.card.on .sub{margin-bottom:1vh}
-.card.off .btn{margin-top:auto;width:80%}
-.card.on .btn{width:86%;padding:1.2vh 2vh;font-size:1.8vh}
-.sizes{display:flex;align-items:center;gap:1vh;margin:1.2vh 0;font-size:1.5vh;font-weight:800;letter-spacing:.3vh;color:#cfeee0}
-.sz{width:5.4vh;height:5.4vh;border-radius:1.2vh;display:grid;place-items:center;font-size:2.4vh;font-weight:900;cursor:pointer;color:#9bb;background:linear-gradient(#26323c,#0c141b);border:.3vh solid #3d4e5a}
-.sz.active{color:#02150c;background:linear-gradient(#7affc2,var(--g));border-color:#d9fff0;box-shadow:var(--gl)}
-.divider{width:86%;display:flex;align-items:center;gap:1vh;font-size:1.4vh;letter-spacing:.4vh;color:var(--c);font-weight:800;margin:.6vh 0}
+.card h2{font-size:2.5vh;letter-spacing:.35vh;font-weight:900;white-space:nowrap}
+.c1 h2{color:var(--c);text-shadow:var(--cl)}.c2 h2{color:#ffc933;text-shadow:0 0 12px #ffb300}.c3 h2{color:var(--g);text-shadow:var(--gl)}
+.card .big{font-size:8vh;margin:.6vh 0;filter:drop-shadow(0 0 1.5vh currentColor)}
+.c1 .big{color:var(--c)}.c2 .big{color:#ffc933}.c3 .big{color:var(--g)}
+.card .sub{font-size:1.3vh;letter-spacing:.2vh;color:#a9c9bd;margin-bottom:1vh;font-weight:700}
+.card .btn{width:92%;padding:1.3vh 1vh;font-size:1.8vh;margin-top:auto}
+.pts{font-size:1.7vh;line-height:3vh;font-weight:800;letter-spacing:.2vh;color:#cfeee0;margin-top:1.2vh}
+.card .lbl{font-size:1.25vh;letter-spacing:.3vh;color:#cfeee0;font-weight:800;margin:.9vh 0 .5vh}
+.chips{display:flex;gap:.8vh;justify-content:center;flex-wrap:wrap;width:100%}
+.chip{min-width:6.4vh;height:4.8vh;padding:0 1vh;border-radius:1.1vh;display:grid;place-items:center;font-size:1.8vh;font-weight:900;cursor:pointer;color:#9bb;background:linear-gradient(#26323c,#0c141b);border:.3vh solid #3d4e5a;white-space:nowrap}
+.chip.active{color:#02150c;background:linear-gradient(#7affc2,var(--g));border-color:#d9fff0;box-shadow:var(--gl)}
+.c2 .chip.active{background:linear-gradient(#ffe08a,#ffb300);box-shadow:0 0 12px #ffb300}
+.divider{width:92%;display:flex;align-items:center;gap:1vh;font-size:1.2vh;letter-spacing:.3vh;color:var(--c);font-weight:800;margin:1vh 0 .4vh}
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--c))}.divider::after{background:linear-gradient(90deg,var(--c),transparent)}
-.joinrow{display:flex;gap:1vh;width:86%;margin-top:.8vh}
-.codein,.tin{flex:1;min-width:0;height:6vh;border-radius:1.2vh;border:.3vh solid #2f6b57;background:rgba(0,0,0,.65);color:var(--g);font-family:inherit;font-size:2.2vh;font-weight:800;text-align:center;letter-spacing:.7vh;text-transform:uppercase;outline:none;box-shadow:inset 0 0 1.6vh #000;width:100%}
-.codein::placeholder,.tin::placeholder{color:#4d7a6a;letter-spacing:.2vh;font-size:1.5vh}
+.joinrow{display:flex;gap:.8vh;width:92%}
+.codein,.tin{flex:1 1 auto;min-width:0;width:100%;height:5.6vh;border-radius:1.2vh;border:.3vh solid #2f6b57;background:rgba(0,0,0,.65);color:var(--g);font-family:inherit;font-size:2vh;font-weight:800;text-align:center;letter-spacing:.5vh;text-transform:uppercase;outline:none;box-shadow:inset 0 0 1.4vh #000}
+.codein::placeholder,.tin::placeholder{color:#4d7a6a;letter-spacing:.1vh;font-size:1.4vh}
 .codein:focus,.tin:focus{border-color:var(--g);box-shadow:var(--gl),inset 0 0 1.6vh #000}
-.tin{letter-spacing:.2vh;text-transform:none;margin:.8vh 0}
-.joinrow .btn{margin:0;width:auto;padding:0 2.6vh;font-size:2vh}
-.err{min-height:2vh;font-size:1.4vh;color:#ff6b86;margin-top:.6vh;font-weight:700;letter-spacing:.2vh}
+.tin{letter-spacing:.2vh;text-transform:none;margin:.8vh 0;height:6vh}
+.card .joinrow .btn{margin:0;width:auto;flex:0 0 auto;padding:0 2vh;font-size:1.8vh}
+.card .btn.sm{margin-top:1vh}
+.err{min-height:2vh;font-size:1.3vh;color:#ff6b86;margin-top:.5vh;font-weight:700;letter-spacing:.1vh}
+/* garage */
+.gar{display:flex;gap:3vh;align-items:stretch}
+.gar .gl{flex:1.25;min-width:0}.gar .gr{flex:1;min-width:0;text-align:center}
+#garCv{width:100%;height:30vh;display:block;touch-action:none}
+.gsw{display:flex;gap:1.2vh;justify-content:center;margin:1vh 0}
+.gsw .sw{position:relative;width:5.2vh;height:5.2vh}
+.sw.lock::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:2.2vh;background:rgba(0,0,0,.55);border-radius:50%}
+.stat{display:flex;align-items:center;gap:1.2vh;font-size:1.4vh;font-weight:800;letter-spacing:.3vh;margin:.5vh 0}
+.stat span{flex:0 0 15vh;text-align:left;white-space:nowrap}.stat .b{flex:1;height:1.3vh;border-radius:1vh;background:#0a1720;box-shadow:inset 0 0 0 1px #2a4150;overflow:hidden}.stat .b i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--g));box-shadow:var(--gl)}
+.spinbox{position:relative;width:31vh;height:31vh;margin:0 auto}
+#spinCv{width:100%;height:100%;border-radius:50%;box-shadow:0 0 2.4vh rgba(255,179,0,.7),0 0 0 .6vh #ffb300;transition:transform 4.6s cubic-bezier(.1,.7,.1,1)}
+.spinptr{position:absolute;left:50%;top:-2.2vh;margin-left:-1.6vh;width:0;height:0;border-left:1.6vh solid transparent;border-right:1.6vh solid transparent;border-top:3.4vh solid #fff;filter:drop-shadow(0 0 6px #ffb300);z-index:2}
+.spinhub{position:absolute;left:50%;top:50%;width:6vh;height:6vh;margin:-3vh 0 0 -3vh;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe08a,#b37a00);border:.4vh solid #fff;display:grid;place-items:center;font-size:2.4vh;box-shadow:0 0 12px #000}
 
 /* ===== modals ===== */
 .modal{position:absolute;inset:0;z-index:100;display:none;place-items:center;background:rgba(0,4,8,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -220,11 +235,7 @@ input[type=range]{flex:1;accent-color:#00ff88;height:3vh}
 #raceProg i:first-child{background:var(--g);box-shadow:var(--gl);z-index:2;width:2.4vh;height:2.4vh;margin:-1.2vh 0 0 -1.2vh}
 /* steering wheel */
 #wheelCtl{position:absolute;left:3vh;bottom:2vh;width:36vh;height:36vh;z-index:25;touch-action:none}
-.wheelImg{position:absolute;inset:0;border-radius:50%;border:5vh solid #121315;box-shadow:inset 0 0 0 .6vh #3b4047,0 0 0 .5vh #596069,0 1.4vh 3vh rgba(0,0,0,.75);background:rgba(10,12,14,.25)}
-.wheelImg::before{content:"";position:absolute;left:-1vh;right:-1vh;top:50%;height:4.2vh;margin-top:-2.1vh;background:linear-gradient(#2a2d31,#121315);box-shadow:0 0 0 .3vh #3b4047}
-.wheelImg::after{content:"";position:absolute;left:50%;top:50%;width:4.2vh;height:13vh;margin-left:-2.1vh;background:linear-gradient(90deg,#2a2d31,#121315);box-shadow:0 0 0 .3vh #3b4047}
-.wheelImg .hub{position:absolute;left:50%;top:50%;width:11vh;height:11vh;margin:-5.5vh 0 0 -5.5vh;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a3f46,#101114);border:.4vh solid #596069;z-index:2;display:grid;place-items:center;font-weight:900;font-size:4vh;color:var(--g);text-shadow:var(--gl)}
-.wheelImg .mark{position:absolute;left:50%;top:-5vh;width:1.6vh;height:5vh;margin-left:-.8vh;background:var(--g);box-shadow:var(--gl);border-radius:.4vh;z-index:3}
+.wheelImg{position:absolute;inset:0;background:url(wheel.png) center/contain no-repeat;filter:drop-shadow(0 1.2vh 1.6vh rgba(0,0,0,.7))}
 /* pedals */
 .pedals{position:absolute;right:2.4vh;bottom:2vh;width:36vh;height:31vh;z-index:25}
 .pedal{position:absolute;bottom:0;border-radius:1.6vh;border:.5vh solid #2b3238;touch-action:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:1vh;font-weight:900;font-size:1.8vh;letter-spacing:.3vh;color:#1b2127;
@@ -267,7 +278,7 @@ input[type=range]{flex:1;accent-color:#00ff88;height:3vh}
     <div class="devbox">DEVELOPER: <b class="hi">राजा बाबू कुमार</b></div>
     <div class="presents">BYPASS GAMING STUDIOS PRESENTS</div>
     <div class="logo-wrap"><img id="studioLogo" src="logo.png" alt="BYPASS GAMING"></div>
-    <div class="sbar">LOADING ASSETS... v1.0.5<div class="b"><i id="splashFill"></i></div></div>
+    <div class="sbar">LOADING ASSETS... v1.1.0<div class="b"><i id="splashFill"></i></div></div>
   </section>
 
   <!-- ============ SCREEN 3 : HOME ============ -->
@@ -280,13 +291,12 @@ input[type=range]{flex:1;accent-color:#00ff88;height:3vh}
     <canvas id="carCv"></canvas>
     <div class="topbar" data-topbar="home"></div>
     <nav class="sidebar">
-      <div class="side glass on" data-side="garage"><div class="ic">🏎️</div>GARAGE</div>
+      <div class="side glass" data-side="garage"><div class="ic">🏎️</div>GARAGE</div>
       <div class="side glass" data-side="upgrades"><div class="ic">🔧</div>UPGRADES</div>
       <div class="side glass" data-side="store"><div class="ic">🛒</div>STORE</div>
       <div class="side glass" data-side="trophy"><div class="ic">🏆</div>TROPHY</div>
       <div class="side glass" data-side="friends"><div class="ic">👥</div>FRIENDS</div>
     </nav>
-    <div class="swatches glass" id="swatches"></div>
     <div class="cpanel hide" id="panelTrophy"></div>
     <div class="cpanel hide" id="panelUpg"></div>
     <div class="playzone"><div class="sm">MULTIPLAYER LOBBY</div><button class="btn playbtn" id="playNow">PLAY NOW</button><div class="sm2">RACE</div></div>
@@ -299,24 +309,28 @@ input[type=range]{flex:1;accent-color:#00ff88;height:3vh}
     <div class="topbar" data-topbar="mode"></div>
     <div class="h4">CHOOSE GAME MODE</div>
     <div class="cards">
-      <div class="card off"><h2>OFFLINE GAME</h2><div class="big">🏁</div><div class="sub">SOLO RACING &amp; CAMPAIGN</div><button class="btn cyan" id="playOffline">PLAY OFFLINE</button></div>
-      <div class="card on"><h2>ONLINE GAME</h2><div class="big">👥</div><div class="sub">MULTIPLAYER &amp; FRIENDS</div>
-        <button class="btn" id="createCode">CREATE TEAM CODE</button>
-        <div class="sizes">TEAM SIZE <div class="sz" data-n="4">4</div><div class="sz active" data-n="5">5</div><div class="sz" data-n="6">6</div> PLAYERS</div>
-        <div class="divider">ENTER TEAM CODE</div>
-        <div class="joinrow"><input class="codein" id="codeIn" maxlength="6" placeholder="[ ENTER 6-DIGIT CODE ]" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="joinBtn">JOIN</button></div>
-        <div class="err" id="joinErr"></div>
-      </div>
+      <div class="card c1"><h2>OFFLINE</h2><div class="big">🏁</div><div class="sub">SOLO RACE vs 3 BOTS · FREE</div><div class="pts">✔ 3 AI RIVALS<br>✔ TRAFFIC ON ROAD<br>✔ NO ENTRY FEE<br>✔ EARN XP &amp; LEVEL UP</div><button class="btn cyan" id="playOffline">PLAY OFFLINE</button></div>
+      <div class="card c2"><h2>ONLINE ARENA</h2><div class="big">🏆</div><div class="sub">RACE vs OTHER DRIVERS · WIN COINS</div>
+        <div class="lbl">TOTAL CARS</div><div class="chips" id="arenaN"><div class="chip active" data-v="4">4</div><div class="chip" data-v="5">5</div><div class="chip" data-v="10">10</div><div class="chip" data-v="20">20</div></div>
+        <div class="lbl">ENTRY STAKE 🪙</div><div class="chips" id="arenaFee"><div class="chip active" data-v="0">FREE</div><div class="chip" data-v="1500">1500</div><div class="chip" data-v="2000">2000</div><div class="chip" data-v="5000">5000</div></div>
+        <div class="pts" id="arenaInfo" style="color:#ffc933;margin-top:1.4vh"></div><button class="btn" id="playArena" style="background:linear-gradient(#ffe08a,#ffb300 45%,#b37a00);box-shadow:0 .7vh 0 #6b4a00,0 0 14px #ffb300">PLAY ARENA</button></div>
+      <div class="card c3"><h2>FRIENDS ROOM</h2><div class="big">👥</div><div class="sub">ONLY YOUR FRIENDS · NO BOTS · NO TRAFFIC</div>
+        <div class="lbl">PLAYERS IN ROOM</div><div class="chips" id="teamN"><div class="chip" data-v="2">2</div><div class="chip active" data-v="3">3</div><div class="chip" data-v="4">4</div><div class="chip" data-v="5">5</div></div>
+        <div class="lbl">ENTRY STAKE 🪙</div><div class="chips" id="teamFee"><div class="chip active" data-v="0">FREE</div><div class="chip" data-v="1500">1500</div><div class="chip" data-v="2000">2000</div><div class="chip" data-v="5000">5000</div></div>
+        <button class="btn sm" id="createCode">CREATE ROOM CODE</button>
+        <div class="divider">OR ENTER FRIEND'S CODE</div>
+        <div class="joinrow"><input class="codein" id="codeIn" maxlength="6" placeholder="6-DIGIT CODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="joinBtn">JOIN</button></div>
+        <div class="err" id="joinErr"></div></div>
     </div>
     <div class="modal" id="mCreate"><div class="panel" style="width:min(100vh,90%)"><div class="x" data-close="mCreate">✕</div>
       <h3>TEAM LOBBY CREATED</h3><div class="codebox" id="codeBox"></div>
       <div class="meta"><b id="slotCount">1/4</b> PLAYERS JOINED · <span id="waitTxt">WAITING FOR FRIENDS...</span></div>
-      <div class="meta" id="netState" style="margin-top:.6vh"></div>
+      <div class="meta" id="feeTxt" style="margin-top:.6vh"></div><div class="meta" id="netState" style="margin-top:.4vh"></div>
       <div class="slots" id="hostSlots"></div>
-      <div class="actions"><button class="btn cyan" id="copyBtn">COPY CODE</button><button class="btn" id="startBtn">START RACE</button></div></div></div>
+      <div class="actions"><button class="btn cyan" id="copyBtn">COPY</button><button class="btn cyan" id="shareBtn">SHARE</button><button class="btn" id="startBtn">START RACE</button></div></div></div>
     <div class="modal" id="mLobby"><div class="panel" style="width:min(100vh,90%)"><div class="x" data-close="mLobby">✕</div>
       <h3>MULTIPLAYER LOBBY</h3><div class="meta" style="margin-top:1vh">TEAM CODE: <b id="lobbyCode">------</b> · <b id="lobbyCount">0/0</b> PLAYERS</div>
-      <div class="slots" id="lobbySlots"></div><div class="meta">WAITING FOR HOST TO START...</div>
+      <div class="meta" id="lobbyFee" style="margin-top:.6vh"></div><div class="slots" id="lobbySlots"></div><div class="meta">WAITING FOR HOST TO START...</div>
       <div class="actions" style="margin-top:1.6vh"><button class="btn ghost" data-close="mLobby">LEAVE</button></div></div></div>
   </section>
 
@@ -328,7 +342,7 @@ input[type=range]{flex:1;accent-color:#00ff88;height:3vh}
     <div id="raceProg"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="rhud rspeed"><span id="raceSpeed">0</span><small id="raceUnit">KM/H</small></div>
     <div id="raceGo"></div>
-    <div id="wheelCtl"><div class="wheelImg"><div class="mark"></div><div class="hub">B</div></div></div>
+    <div id="wheelCtl"><div class="wheelImg"></div></div>
     <div class="sbtns">
       <div class="cbtn" id="raceCamBtn"><div><big>📷</big><span id="raceCamTxt">CHASE</span></div></div>
       <div class="cbtn" id="raceNitroBtn"><div><big>⚡</big><span id="raceNitro">BOOST x2</span></div></div>
@@ -345,6 +359,14 @@ input[type=range]{flex:1;accent-color:#00ff88;height:3vh}
     <input class="tin" id="regName" maxlength="14" placeholder="Your Name" autocomplete="off">
     <input class="tin" id="regPass" type="password" maxlength="20" placeholder="Password (min 4)" autocomplete="off">
     <div class="err" id="regErr"></div><div class="actions"><button class="btn" id="regBtn">START</button></div></div></div>
+
+  <div class="modal" id="mGarage"><div class="panel" style="width:min(150vh,96%)"><div class="x" data-close="mGarage">✕</div><h3>🏎️ GARAGE</h3>
+    <div class="gar"><div class="gl"><canvas id="garCv"></canvas><div class="gsw" id="garSw"></div>
+      <div id="garStats"></div></div>
+      <div class="gr"><div class="meta" style="margin-bottom:1.4vh">PAINT SPIN — WIN NEW COLORS</div>
+        <div class="spinbox"><div class="spinptr"></div><canvas id="spinCv" width="500" height="500"></canvas><div class="spinhub">🎨</div></div>
+        <div class="actions" style="margin-top:1.6vh"><button class="btn" id="spinBtn" style="background:linear-gradient(#ffe08a,#ffb300 45%,#b37a00);box-shadow:0 .7vh 0 #6b4a00,0 0 14px #ffb300">SPIN · 🪙 10,000</button></div>
+        <div class="meta" id="spinMsg" style="margin-top:1vh;min-height:2.2vh"></div></div></div></div></div>
 
   <div class="modal" id="mSet"><div class="panel"><div class="x" data-close="mSet">✕</div><h3>SETTINGS</h3><div id="setBody"></div>
     <div class="actions" style="margin-top:1.6vh"><button class="btn ghost" id="setReset">RESET TO DEFAULT</button><button class="btn" data-close="mSet">DONE</button></div></div></div>
@@ -376,22 +398,25 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], b
 /* ============================ SAVE DATA ============================ */
 const KEY="bypass_save_v2";
 const DEFSET={steer:6,ret:6,accel:6,brake:6,auto:false,cam:0,sound:true,volume:7,quality:"med",fps:false,unit:"kmh",vibrate:true,swap:false};
-const DEF={profile:null,coins:0,diamonds:0,fuel:10,matches:0,wins:0,podiums:0,best:null,history:[],color:"#e10600",up:{engine:0,handling:0}};
+const DEF={profile:null,coins:0,diamonds:0,fuel:10,matches:0,wins:0,podiums:0,best:null,history:[],color:"#e10600",owned:["#e10600"],up:{engine:0,handling:0}};
 let SAVE=(function(){ let o={}; try{ o=JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){}
   return Object.assign({},JSON.parse(JSON.stringify(DEF)),o,{settings:Object.assign({},DEFSET,o.settings||{}),up:Object.assign({engine:0,handling:0},o.up||{})}); })();
+if(!Array.isArray(SAVE.owned)||!SAVE.owned.length) SAVE.owned=["#e10600"]; if(SAVE.owned.indexOf(SAVE.color)<0) SAVE.color="#e10600";
 const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(SAVE)); }catch(e){} };
 const hash=s=>{ let h=5381; for(let i=0;i<s.length;i++) h=((h<<5)+h+s.charCodeAt(i))>>>0; return h.toString(16); };
 function levelInfo(m){ let lvl=1,need=3; while(m>=need){ m-=need; lvl++; need=3*lvl; } return {lvl:lvl,cur:m,need:need}; }   // 3, 6, 9, 12 ... matches per level
 const fmt=n=>n.toLocaleString("en-IN");
 const fmtT=t=>{ const m=Math.floor(t/60),s=t-m*60; return (m<10?"0":"")+m+":"+(s<10?"0":"")+s.toFixed(1); };
-const COLORS=["#e10600","#1e5bff","#ffb300","#00c389","#a259ff","#ff6ec7","#f5f5f5","#222428"];
+const PAINTS=[{n:"BLACK",c:"#1b1d21"},{n:"WHITE",c:"#f5f5f5"},{n:"BLUE",c:"#1e5bff"},{n:"YELLOW",c:"#ffb300"},{n:"GREEN",c:"#00c389"},{n:"PURPLE",c:"#a259ff"},{n:"PINK",c:"#ff6ec7"},{n:"RED",c:"#e10600"}];
+const SPIN_COST=10000, DUP_REFUND=2000;
 const meName=()=>SAVE.profile?SAVE.profile.name:"PLAYER";
 
 /* ============================ UI helpers ============================ */
 let toastT; function toast(msg,bad){ const t=byId("toast"); t.textContent=msg; t.className="toast show"+(bad?" bad":""); clearTimeout(toastT); toastT=setTimeout(()=>t.className="toast",2300); }
-const openM=id=>byId(id).classList.add("show"), closeM=id=>byId(id).classList.remove("show");
+let gviewer=null;
+const openM=id=>byId(id).classList.add("show"), closeM=id=>{ byId(id).classList.remove("show"); if(id==="mGarage"&&gviewer) gviewer.stop(); };
 function topbarHTML(full){ const L=levelInfo(SAVE.matches);
-  return (full?`<div class="profile glass"><div class="avatar">🧑‍🚀</div><div class="pinfo"><div class="pname">${meName()}<em>[BYP]</em></div>
+  return (full?`<div class="profile glass"><div class="avatar">🧑‍🚀</div><div class="pinfo"><div class="pname">${meName()}${meName().length<=9?"<em>[BYP]</em>":""}</div>
     <div class="lvl">LV ${L.lvl}<div class="xp"><i style="width:${L.cur/L.need*100}%"></i></div><span>${L.cur}/${L.need}</span></div></div></div>`:`<div></div>`)+
   `<div class="right"><div class="cur glass"><span class="ic">🪙</span>${fmt(SAVE.coins)}<span class="plus" data-act="shop">+</span></div>
    <div class="cur glass"><span class="ic">💎</span>${fmt(SAVE.diamonds)}<span class="plus" data-act="shop">+</span></div>
@@ -408,7 +433,7 @@ let viewer=null;
 function show(id){
   $$(".screen").forEach(s=>s.classList.remove("active"));
   const el=byId(id); el.style.display="block"; void el.offsetWidth; el.classList.add("active"); $$(".screen:not(.active)").forEach(s=>s.style.display="");
-  if(viewer){ if(id==="s3"&&side==="garage") viewer.start(); else viewer.stop(); }
+  if(viewer){ if(id==="s3"&&side==="home") viewer.start(); else viewer.stop(); }
 }
 
 /* particles (splash only) */
@@ -418,9 +443,7 @@ function show(id){
   function draw(){ if(!on) return; x.clearRect(0,0,c.width,c.height); P.forEach(p=>{ p.y-=p.s*1.4; if(p.y<0){p.y=1;p.x=Math.random()} x.beginPath(); x.arc(p.x*c.width,p.y*c.height,p.r,0,7); x.fillStyle="rgba("+p.c+",.8)"; x.fill(); }); requestAnimationFrame(draw); } })();
 
 /* ============================ HOME PANELS ============================ */
-let side="garage";
-function renderSwatches(){ byId("swatches").innerHTML=COLORS.map(c=>`<div class="sw ${c===SAVE.color?"on":""}" data-c="${c}" style="background:${c}"></div>`).join(""); }
-byId("swatches").addEventListener("click",e=>{ const s=e.target.closest(".sw"); if(!s) return; SAVE.color=s.dataset.c; save(); if(viewer) viewer.setColor(SAVE.color); renderSwatches(); });
+let side="home";
 function renderPanels(){
   const L=levelInfo(SAVE.matches), rate=SAVE.matches?Math.round(SAVE.wins/SAVE.matches*100):0;
   byId("panelTrophy").innerHTML=`<h3>TROPHY ROOM</h3><div style="display:flex;gap:3vh;align-items:center"><div class="bigtrophy" style="flex:0 0 28%">🏆<small>${SAVE.wins}</small><div style="font-size:1.6vh;letter-spacing:.4vh;color:#a9c9bd;font-weight:700">TROPHIES WON</div></div>
@@ -434,13 +457,42 @@ function renderPanels(){
 byId("panelUpg").addEventListener("click",e=>{ const b=e.target.closest("[data-up]"); if(!b) return; const k=b.dataset.up, lv=SAVE.up[k], cost=500*(lv+1);
   if(lv>=5) return; if(SAVE.coins<cost){ toast("NOT ENOUGH COINS — OPEN STORE",true); return; } SAVE.coins-=cost; SAVE.up[k]++; save(); renderTop(); toast("UPGRADED!"); });
 function selectSide(k){
-  if(k==="store"){ openShop(); return; } if(k==="friends"){ openFriends(); return; }
-  side=k; $$(".side").forEach(s=>s.classList.toggle("on",s.dataset.side===k));
-  const g=k==="garage"; byId("carCv").classList.toggle("hide",!g); byId("showroom").classList.toggle("hide",!g); byId("beam").classList.toggle("hide",!g); byId("swatches").classList.toggle("hide",!g);
-  byId("panelTrophy").classList.toggle("hide",k!=="trophy"); byId("panelUpg").classList.toggle("hide",k!=="upgrades");
-  if(viewer){ if(g) viewer.start(); else viewer.stop(); }
+  if(k==="store"){ openShop(); return; } if(k==="friends"){ openFriends(); return; } if(k==="garage"){ openGarage(); return; }
+  side=(side===k)?"home":k; const h=side==="home"; $$(".side").forEach(x=>x.classList.toggle("on",x.dataset.side===side));
+  byId("carCv").classList.toggle("hide",!h); byId("showroom").classList.toggle("hide",!h); byId("beam").classList.toggle("hide",!h);
+  byId("panelTrophy").classList.toggle("hide",side!=="trophy"); byId("panelUpg").classList.toggle("hide",side!=="upgrades");
+  if(viewer){ if(h) viewer.start(); else viewer.stop(); }
 }
 $$(".side").forEach(s=>s.addEventListener("click",()=>selectSide(s.dataset.side)));
+
+/* ============================ GARAGE + PAINT SPIN ============================ */
+let spinning=false, spinRot=0;
+function renderGarage(){
+  byId("garSw").innerHTML=PAINTS.map(p=>{ const own=SAVE.owned.indexOf(p.c)>=0; return `<div class="sw ${p.c===SAVE.color?"on":""} ${own?"":"lock"}" data-c="${p.c}" title="${p.n}" style="background:${p.c}"></div>`; }).join("");
+  const sp=Math.min(100,62+SAVE.up.engine*7), hd=Math.min(100,58+SAVE.up.handling*8), bo=72;
+  byId("garStats").innerHTML=[["TOP SPEED",sp],["HANDLING",hd],["BOOST",bo],["OWNED PAINTS",SAVE.owned.length/PAINTS.length*100]].map(a=>`<div class="stat"><span>${a[0]}</span><div class="b"><i style="width:${a[1]}%"></i></div></div>`).join("");
+  const all=PAINTS.every(p=>SAVE.owned.indexOf(p.c)>=0); byId("spinBtn").classList.toggle("dis",all||spinning); byId("spinBtn").textContent=all?"ALL PAINTS OWNED":"SPIN · 🪙 "+fmt(SPIN_COST);
+}
+byId("garSw").addEventListener("click",e=>{ const x=e.target.closest(".sw"); if(!x) return; const c=x.dataset.c;
+  if(SAVE.owned.indexOf(c)<0){ toast("LOCKED — WIN THIS COLOR IN THE SPIN",true); return; }
+  SAVE.color=c; save(); if(viewer) viewer.setColor(c); if(gviewer) gviewer.setColor(c); renderGarage(); });
+function drawSpin(){ const cv=byId("spinCv"),x=cv.getContext("2d"),R=cv.width/2,n=PAINTS.length,a=Math.PI*2/n; x.clearRect(0,0,cv.width,cv.height);
+  PAINTS.forEach((p,i)=>{ const c0=-Math.PI/2+i*a-a/2, c1=c0+a; x.beginPath(); x.moveTo(R,R); x.arc(R,R,R-4,c0,c1); x.closePath(); x.fillStyle=p.c; x.fill(); x.strokeStyle="#ffb300"; x.lineWidth=5; x.stroke();
+    x.save(); x.translate(R,R); x.rotate(i*a); x.fillStyle=(p.n==="WHITE"||p.n==="YELLOW"||p.n==="PINK")?"#111":"#fff"; x.font="900 30px Arial"; x.textAlign="center"; x.fillText(p.n,0,-R*.64); x.restore(); }); }
+function openGarage(){ if(viewer) viewer.stop(); renderGarage(); byId("spinMsg").textContent=""; openM("mGarage");
+  if(!gviewer&&window.Car3D&&Car3D.ok){ gviewer=Car3D.createViewer(byId("garCv")); if(gviewer) gviewer.dist=11.8; }
+  if(gviewer){ gviewer.setColor(SAVE.color); requestAnimationFrame(()=>gviewer.start()); } }
+byId("spinBtn").addEventListener("click",()=>{
+  if(spinning) return; if(PAINTS.every(p=>SAVE.owned.indexOf(p.c)>=0)) return;
+  if(SAVE.coins<SPIN_COST){ toast("NEED 🪙 10,000 — OPEN STORE",true); return; }
+  SAVE.coins-=SPIN_COST; save(); renderTop(); spinning=true; renderGarage();
+  const i=Math.floor(Math.random()*PAINTS.length), jitter=(Math.random()-.5)*30; spinRot+=360*6+((360-(spinRot%360))%360)-i*(360/PAINTS.length)+jitter;
+  const cv=byId("spinCv"); cv.style.transform="rotate("+spinRot+"deg)"; byId("spinMsg").textContent="SPINNING...";
+  setTimeout(()=>{ spinning=false; const p=PAINTS[i];
+    if(SAVE.owned.indexOf(p.c)>=0){ SAVE.coins+=DUP_REFUND; byId("spinMsg").textContent="DUPLICATE "+p.n+" — REFUND 🪙 "+fmt(DUP_REFUND); toast("DUPLICATE — +"+fmt(DUP_REFUND)+" COINS BACK"); }
+    else { SAVE.owned.push(p.c); SAVE.color=p.c; if(viewer) viewer.setColor(p.c); if(gviewer) gviewer.setColor(p.c); byId("spinMsg").textContent="🎉 YOU WON "+p.n+" PAINT!"; toast("🎉 NEW PAINT: "+p.n); }
+    save(); renderTop(); renderGarage(); },4800); });
+drawSpin();
 
 /* ============================ SETTINGS ============================ */
 function openSettings(){
@@ -495,47 +547,67 @@ byId("regBtn").addEventListener("click",()=>{ const n=byId("regName").value.trim
   SAVE.profile={name:n,pass:hash(p),created:Date.now()}; save(); closeM("mReg"); renderTop(); toast("WELCOME, "+n.toUpperCase()); });
 
 /* ============================ ROOM / ONLINE ============================ */
-let room=null, teamSize=5, me={id:Net.uid(),name:"",color:"#e10600"};
-const BOTS=["RIVAL-X","NEON-7","GHOST","VIPER","TURBO"];
+let room=null, me={id:Net.uid(),name:"",color:"#e10600"};
+let arenaN=4, arenaFee=0, teamN=3, teamFee=0;
+const BOT_POOL=["RIVAL-X","NEON-7","GHOST","VIPER","TURBO","BLAZE","NITRO","DRIFT","COBRA","RAPTOR","STORM","PHANTOM","HAWK","ZEPHYR","TITAN","FURY","COMET","SHADOW","RANGER"];
 function myInfo(){ me.name=meName(); me.color=SAVE.color; return me; }
 function leaveRoom(){ if(room){ room.leave(); room=null; } }
-$$(".sz").forEach(b=>b.addEventListener("click",()=>{ $$(".sz").forEach(x=>x.classList.remove("active")); b.classList.add("active"); teamSize=+b.dataset.n; }));
+function chipGroup(id,cb){ byId(id).addEventListener("click",e=>{ const c=e.target.closest(".chip"); if(!c) return; [...byId(id).children].forEach(x=>x.classList.toggle("active",x===c)); cb(+c.dataset.v); }); }
+function arenaInfo(){ byId("arenaInfo").textContent=arenaFee?("WIN 🪙 "+fmt(arenaFee*(arenaN-1))+" · LOSE 🪙 "+fmt(arenaFee)):"FREE PLAY · "+(arenaN-1)+" OPPONENTS"; }
+chipGroup("arenaN",v=>{ arenaN=v; arenaInfo(); }); chipGroup("arenaFee",v=>{ arenaFee=v; arenaInfo(); }); arenaInfo();
+chipGroup("teamN",v=>{ teamN=v; }); chipGroup("teamFee",v=>{ teamFee=v; });
 function slotsHTML(r){ let h=""; for(let i=0;i<r.size;i++){ const p=r.players[i]; h+=p?`<div class="slot filled"><div class="av">🧑‍🚀</div><div>${p.name}<small>${i===0?"HOST":"READY"}${p.id===me.id?" · YOU":""}</small></div></div>`:`<div class="slot empty-wait"><div class="av">＋</div><div>WAITING...</div></div>`; } return h; }
+const feeLine=r=>r.fee?("ENTRY 🪙 "+fmt(r.fee)+" · WINNER TAKES 🪙 "+fmt(r.fee*r.players.length)):"FREE ROOM";
 function renderHost(r){ byId("codeBox").innerHTML=[...r.code].map(c=>`<span>${c}</span>`).join(""); byId("slotCount").textContent=r.players.length+"/"+r.size;
-  byId("waitTxt").textContent=r.players.length>=r.size?"TEAM FULL — READY TO RACE":"WAITING FOR FRIENDS...";
-  byId("netState").textContent=r.online?"● ONLINE — FRIENDS ON ANY PHONE CAN JOIN":"● NO INTERNET — SAME DEVICE ONLY"; byId("hostSlots").innerHTML=slotsHTML(r); }
-function renderLobby(r){ byId("lobbyCode").textContent=r.code; byId("lobbyCount").textContent=r.players.length+"/"+r.size; byId("lobbySlots").innerHTML=slotsHTML(r); }
+  byId("waitTxt").textContent=r.players.length>=r.size?"ROOM FULL — READY TO RACE":"WAITING FOR FRIENDS...";
+  byId("feeTxt").textContent=feeLine(r);
+  byId("netState").textContent=r.online?"● ONLINE — "+r.servers()+" SERVER"+(r.servers()>1?"S":"")+" CONNECTED. KEEP THIS SCREEN OPEN":"● NO INTERNET — SAME DEVICE ONLY"; byId("hostSlots").innerHTML=slotsHTML(r); }
+function renderLobby(r){ byId("lobbyCode").textContent=r.code; byId("lobbyCount").textContent=r.players.length+"/"+r.size; byId("lobbyFee").textContent=feeLine(r); byId("lobbySlots").innerHTML=slotsHTML(r); }
+setInterval(()=>{ if(room&&room.host&&byId("mCreate").classList.contains("show")) renderHost(room); },2000);
 function wireRoom(r,host){
   r.onRoster=()=>{ host?renderHost(r):renderLobby(r); };
-  r.onStart=m=>{ closeM("mCreate"); closeM("mLobby"); startRace({room:r,bots:m.bots,seed:m.seed,peers:r.players.filter(p=>p.id!==me.id)}); };
+  r.onStart=m=>{ closeM("mCreate"); closeM("mLobby"); startRace({room:r,bots:[],noTraffic:true,fee:m.fee||0,seed:m.seed,peers:r.players.filter(p=>p.id!==me.id)}); };
 }
-byId("createCode").addEventListener("click",async()=>{ leaveRoom(); toast("CONNECTING..."); try{ room=await Net.create(myInfo(),teamSize); wireRoom(room,true); renderHost(room); openM("mCreate"); }catch(e){ toast("COULD NOT CREATE TEAM",true); } });
+byId("createCode").addEventListener("click",async()=>{
+  if(teamFee&&SAVE.coins<teamFee){ toast("NOT ENOUGH COINS FOR THIS STAKE",true); return; }
+  leaveRoom(); toast("CONNECTING..."); try{ room=await Net.create(myInfo(),teamN,teamFee); wireRoom(room,true); renderHost(room); openM("mCreate"); }catch(e){ toast("COULD NOT CREATE ROOM",true); } });
 byId("copyBtn").addEventListener("click",async()=>{ const code=room.code; try{ await navigator.clipboard.writeText(code); }catch(e){ const i=document.createElement("input"); i.value=code; document.body.appendChild(i); i.select(); document.execCommand("copy"); i.remove(); } toast("CODE COPIED: "+code); });
-byId("startBtn").addEventListener("click",()=>{ const r=room; const nb=Math.max(0,Math.min(4,r.size-r.players.length)); const bots=BOTS.slice(0,nb); const msg=r.startRace(bots);
-  closeM("mCreate"); startRace({room:r,bots:bots,seed:msg.seed,peers:r.players.filter(p=>p.id!==me.id)}); });
+byId("shareBtn").addEventListener("click",async()=>{ if(!room) return; const t="Join my BYPASS GAMING race! Room code: "+room.code;
+  try{ if(navigator.share){ await navigator.share({text:t}); return; } }catch(e){ return; }
+  try{ await navigator.clipboard.writeText(t); }catch(e){} toast("INVITE COPIED"); });
+byId("startBtn").addEventListener("click",()=>{ const r=room; if(!r) return;
+  if(r.players.length<2){ toast("NEED AT LEAST 2 PLAYERS",true); return; }
+  if(r.fee&&SAVE.coins<r.fee){ toast("NOT ENOUGH COINS FOR THIS STAKE",true); return; }
+  const msg=r.startRace([]); closeM("mCreate"); startRace({room:r,bots:[],noTraffic:true,fee:r.fee,seed:msg.seed,peers:r.players.filter(p=>p.id!==me.id)}); });
 byId("codeIn").addEventListener("input",e=>{ e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,""); byId("joinErr").textContent=""; });
 byId("joinBtn").addEventListener("click",async()=>{ const code=byId("codeIn").value.trim().toUpperCase(), err=byId("joinErr");
   if(code.length!==6){ err.textContent="ENTER A VALID 6-CHARACTER CODE"; toast("INVALID CODE",true); return; }
-  leaveRoom(); toast("JOINING..."); try{ room=await Net.join(myInfo(),code); wireRoom(room,false); renderLobby(room); openM("mLobby"); err.textContent=""; toast("JOINED TEAM "+code); }
-  catch(e){ err.textContent=e.message; toast(e.message,true); room=null; } });
+  leaveRoom(); err.textContent=""; toast("JOINING... PLEASE WAIT"); byId("joinBtn").classList.add("dis");
+  try{ const r=await Net.join(myInfo(),code);
+    if(r.fee&&SAVE.coins<r.fee){ r.leave(); err.textContent="NOT ENOUGH COINS — ENTRY IS "+fmt(r.fee); toast("NOT ENOUGH COINS (ENTRY "+fmt(r.fee)+")",true); }
+    else { room=r; wireRoom(room,false); renderLobby(room); openM("mLobby"); toast("JOINED ROOM "+code); } }
+  catch(e){ err.textContent=e.message; toast(e.message.split(" (")[0],true); room=null; }
+  byId("joinBtn").classList.remove("dis"); });
 
 /* ============================ RACE ============================ */
 let lastRace=null;
 function startRace(o){
-  lastRace=o; const st=Object.assign({},SAVE.settings); st.steer=Math.min(10,st.steer+SAVE.up.handling*.4);
+  if(o.fee&&!o.feePaid){ if(SAVE.coins<o.fee){ toast("NOT ENOUGH COINS FOR STAKE "+fmt(o.fee),true); leaveRoom(); show("s4"); return; } SAVE.coins-=o.fee; save(); renderTop(); }
+  o=Object.assign({},o,{feePaid:false}); lastRace=o; const st=Object.assign({},SAVE.settings); st.steer=Math.min(10,st.steer+SAVE.up.handling*.4);
   byId("s5").classList.toggle("swap",!!SAVE.settings.swap);
   const names=(o.bots||[]).concat((o.peers||[]).map(p=>p.name));
   show("s5"); BypassRace.stopAttract();
-  const r=o.room||null, bots=o.bots||["RIVAL-X","NEON-7","GHOST"];
-  const E=BypassRace.start({ bots:bots, color:SAVE.color, name:meName(), settings:st, view:+st.cam||0, engineBonus:SAVE.up.engine*.02, seed:o.seed, countdown:3.2,
+  const r=o.room||null, bots=o.bots||["RIVAL-X","NEON-7","GHOST"], fee=o.fee||0;
+  const E=BypassRace.start({ bots:bots, color:SAVE.color, name:meName(), settings:st, view:+st.cam||0, engineBonus:SAVE.up.engine*.02, seed:o.seed, fee:fee, noTraffic:!!o.noTraffic, countdown:3.2,
     peersInit:(o.peers||[]).map(p=>({id:p.id,name:p.name,color:p.color})),
     net:r?{sendState:d=>r.sendState(d),sendFinish:t=>r.sendFinish(t)}:null,
-    onFinish:res=>recordMatch(res,bots),
+    onFinish:res=>recordMatch(res,bots,fee),
     onExit:()=>{ leaveRoom(); show("s3"); renderTop(); },
-    onAgain:()=>{ if(r){ leaveRoom(); show("s4"); } else startRace({bots:bots}); } });
+    onAgain:()=>{ if(r){ leaveRoom(); show("s4"); } else startRace({bots:bots,fee:fee,noTraffic:o.noTraffic}); } });
   if(r){ r.onState=(id,d)=>E.setPeer(id,d); r.onFinish=(id,t)=>E.peerFinish(id,t); r.onBye=id=>E.removePeer(id); }
 }
-function recordMatch(res,bots){
+function recordMatch(res,bots,fee){
+  if(fee&&res.win) SAVE.coins+=fee*res.total;
   const before=levelInfo(SAVE.matches).lvl; SAVE.matches++; if(res.win) SAVE.wins++; if(res.place<=3) SAVE.podiums++; if(SAVE.best==null||res.time<SAVE.best) SAVE.best=res.time;
   const d=new Date(), date=d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})+" "+d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});
   res.racers.forEach(n=>SAVE.history.push({name:n,bot:bots.indexOf(n)>=0,date:date})); if(SAVE.history.length>300) SAVE.history.splice(0,SAVE.history.length-300);
@@ -543,10 +615,12 @@ function recordMatch(res,bots){
 byId("playNow").addEventListener("click",()=>show("s4"));
 byId("backBtn").addEventListener("click",()=>show("s3"));
 byId("playOffline").addEventListener("click",()=>startRace({bots:["RIVAL-X","NEON-7","GHOST"]}));
+byId("playArena").addEventListener("click",()=>{ if(arenaFee&&SAVE.coins<arenaFee){ toast("NOT ENOUGH COINS — OPEN STORE",true); return; }
+  const pool=BOT_POOL.slice().sort(()=>Math.random()-.5); startRace({bots:pool.slice(0,arenaN-1),fee:arenaFee}); });
 
 /* ============================ BOOT ============================ */
-renderTop(); renderSwatches();
-if(window.Car3D&&Car3D.ok){ viewer=Car3D.createViewer(byId("carCv")); if(viewer) viewer.setColor(SAVE.color); }
+renderTop();
+if(window.Car3D&&Car3D.ok){ viewer=Car3D.createViewer(byId("carCv")); if(viewer){ viewer.setColor(SAVE.color); viewer.dist=12.4; } }
 try{ BypassRace.attract(byId("fxLoad")); }catch(e){ console.warn(e); }
 (function loading(){
   const DURATION=10000,t0=Date.now(),fill=byId("loadFill"),txt=byId("loadTxt");
@@ -557,7 +631,7 @@ function goSplash(){ BypassRace.stopAttract(); show("s2"); window.__fx2(true); c
 function goHome(){ if(splashDone) return; splashDone=true; clearTimeout(splashTimer); window.__fx2(false); show("s3"); renderTop(); if(!SAVE.profile) setTimeout(openReg,300); }
 byId("s2").addEventListener("click",goHome);
 try{ screen.orientation&&screen.orientation.lock&&screen.orientation.lock("landscape").catch(()=>{}); }catch(e){}
-window.__bypass={SAVE:()=>SAVE,startRace:startRace,show:show};
+window.__bypass={SAVE:()=>SAVE,startRace:startRace,show:show,openGarage:openGarage};
 })();
 </script>
 </body>
