@@ -115,6 +115,25 @@ public class MainActivity extends Activity {
             } catch (Exception e) { }
         }
 
+        /** GET the store API natively (no CORS). Result goes to window.__storeResult(status, body). */
+        @JavascriptInterface
+        public void storeGet(final String url, final String key) {
+            new Thread(() -> {
+                int code = 0; String body = "";
+                try {
+                    java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+                    c.setConnectTimeout(10000); c.setReadTimeout(10000);
+                    c.setRequestProperty("X-API-Key", key);
+                    c.setRequestProperty("Accept", "application/json");
+                    code = c.getResponseCode();
+                    InputStream is = code >= 400 ? c.getErrorStream() : c.getInputStream();
+                    if (is != null) { ByteArrayOutputStream bo = new ByteArrayOutputStream(); byte[] b = new byte[8192]; int n; while ((n = is.read(b)) > 0) bo.write(b, 0, n); is.close(); body = bo.toString("UTF-8"); }
+                } catch (Exception e) { code = 0; }
+                final String js = "window.__storeResult&&window.__storeResult(" + code + "," + JSONObject.quote(body) + ")";
+                if (webView != null) webView.post(() -> webView.evaluateJavascript(js, null));
+            }).start();
+        }
+
         @JavascriptInterface
         public void showAd() { runOnUiThread(() -> openAd()); }
 
