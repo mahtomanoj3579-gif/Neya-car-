@@ -151,17 +151,18 @@ public class MainActivity extends Activity {
     private static final String AD_HTML =
         "<html><head><meta name='viewport' content='width=device-width,initial-scale=1'></head>"
         + "<body style='margin:0;background:#05100c;color:#fff;font-family:sans-serif;text-align:center'>"
-        + "<div id='t' style='box-sizing:border-box;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;font-size:26px;font-weight:bold;color:#02150c;background:linear-gradient(#7affc2,#00ff88)'>&#9654; TAP TO PLAY AD</div>"
+        + "<div id='t' style='box-sizing:border-box;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;font-size:22px;font-weight:bold;color:#00ff88'>Loading ad...</div>"
         + "<script data-cfasync='false' src='https://afders.org/1/7ab4ca15624ab4cd9468751c37f9a631'></script>"
         + "<script>(function(){var s=false;function sig(){if(!s){s=true;try{AdBridge.started();}catch(e){}}}"
         + "function chk(){var h=document.documentElement.children;for(var j=0;j<h.length;j++){if(h[j].tagName!=='HEAD'&&h[j].tagName!=='BODY'){sig();}}var c=document.body.children;for(var i=0;i<c.length;i++){var n=c[i];if(n.id!=='t'&&n.tagName!=='SCRIPT'&&n.tagName!=='STYLE'){sig();}}}"
         + "chk();new MutationObserver(function(){chk();}).observe(document.documentElement,{childList:true,subtree:true});"
         + "var wo=window.open;window.open=function(){sig();return wo.apply(window,arguments);};"
-        + "setInterval(chk,700);})();</script></body></html>";
+        + "setTimeout(function(){var t=document.getElementById('t');if(!s&&t){t.innerHTML='TAP HERE if the ad does not start';}},8000);setInterval(chk,700);})();</script></body></html>";
     private Dialog adDialog;
     private FrameLayout adBox;
     private TextView adHead;
-    private boolean adStarted, adEnded;
+    private boolean adStarted, adEnded, adFinished;
+    private TextView adClose;
     private int adLeft;
     private final Handler adH = new Handler(Looper.getMainLooper());
 
@@ -184,12 +185,12 @@ public class MainActivity extends Activity {
         runOnUiThread(() -> {
             if (adStarted || adEnded) return;
             adStarted = true;
-            adLeft = 12;
+            adLeft = 20;
             adH.post(new Runnable() {
                 @Override public void run() {
                     if (adEnded) return;
-                    if (adLeft <= 0) { adResult("ok"); return; }
-                    adHead.setText("AD PLAYING... " + adLeft + "s  (do not close)");
+                    if (adLeft <= 0) { adFinished = true; adHead.setText("AD DONE - tap CLOSE to claim reward"); if (adClose != null) { adClose.setAlpha(1f); adClose.setText("  X CLOSE & CLAIM  "); } return; }
+                    adHead.setText("AD PLAYING... " + adLeft + "s  (close unlocks after 20s)");
                     adLeft--;
                     adH.postDelayed(this, 1000);
                 }
@@ -241,7 +242,7 @@ public class MainActivity extends Activity {
     @SuppressLint("SetJavaScriptEnabled")
     private void openAd() {
         if (adDialog != null) return;
-        adStarted = false; adEnded = false;
+        adStarted = false; adEnded = false; adFinished = false;
         adDialog = new Dialog(this);
         adDialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
         adDialog.setCancelable(false);
@@ -264,7 +265,9 @@ public class MainActivity extends Activity {
         close.setText("  X CLOSE  ");
         close.setTextColor(Color.parseColor("#ff6b86"));
         close.setTextSize(15);
-        close.setOnClickListener(v -> adResult(adStarted ? "cancel" : "fail"));
+        close.setAlpha(0.3f);
+        adClose = close;
+        close.setOnClickListener(v -> { if (adFinished) adResult("ok"); });
         bar.addView(close);
         root.addView(bar);
         adBox = new FrameLayout(this);

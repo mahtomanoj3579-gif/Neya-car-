@@ -75,20 +75,20 @@ function Local(topic,onmsg){
 }
 
 /* ---------- Team room ---------- */
-function Room(code,me,size,fee,isHost){
-  const R={code:code,size:size,fee:fee||0,host:isHost,players:[],id:me.id,online:true,me:me};
+function Room(code,me,size,fee,isHost,bots){
+  const R={code:code,size:size,bots:bots||0,fee:fee||0,host:isHost,players:[],id:me.id,online:true,me:me};
   const topic="bypassgaming/v1/team/"+code; const seen={}; let hb=0,alive=true,started=false,link;
   R.onRoster=null; R.onStart=null; R.onState=null; R.onFinish=null; R.onBye=null; R.onError=null;
   const pub=o=>{ o.id=me.id; link.publish(o); };
   function prune(){ const now=Date.now(); R.players=R.players.filter(p=>p.id===me.id||(seen[p.id]&&now-seen[p.id]<9000)); }
-  function broadcastRoster(){ if(!isHost) return; prune(); pub({t:"roster",size:R.size,fee:R.fee,players:R.players}); if(R.onRoster) R.onRoster(R); }
+  function broadcastRoster(){ if(!isHost) return; prune(); pub({t:"roster",size:R.size,fee:R.fee,bots:R.bots,players:R.players}); if(R.onRoster) R.onRoster(R); }
   function onmsg(m){
     if(!m||m.id===me.id) return; const now=Date.now();
     if(m.t==="hello"){ seen[m.id]=now;
       if(isHost){ let p=R.players.find(x=>x.id===m.id);
         if(!p){ if(R.players.length>=R.size){ pub({t:"full",to:m.id}); return; } R.players.push({id:m.id,name:m.name,color:m.color}); broadcastRoster(); }
         else { p.name=m.name; p.color=m.color; } } }
-    else if(m.t==="roster"&&!isHost){ R.size=m.size; R.fee=m.fee||0; R.players=m.players; R.hostSeen=now; if(R.onRoster) R.onRoster(R); }
+    else if(m.t==="roster"&&!isHost){ R.size=m.size; R.fee=m.fee||0; R.bots=m.bots||0; R.players=m.players; R.hostSeen=now; if(R.onRoster) R.onRoster(R); }
     else if(m.t==="full"&&m.to===me.id){ if(R.onError) R.onError("TEAM IS FULL"); }
     else if(m.t==="start"){ if(!started){ started=true; if(R.onStart) R.onStart(m); } }
     else if(m.t==="st"){ if(R.onState) R.onState(m.id,m); }
@@ -116,7 +116,7 @@ function Room(code,me,size,fee,isHost){
 
 return {
   uid:uid, genCode:genCode,
-  async create(me,size,fee){ const r=Room(genCode(),me,size,fee,true); await r.init(); return r; },
+  async create(me,size,fee,bots){ const r=Room(genCode(),me,size,fee,true,bots); await r.init(); return r; },
   async join(me,code){
     const r=Room(code,me,0,0,false); await r.init();
     let chk;

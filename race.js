@@ -37,7 +37,7 @@ function Engine(cv,cfg){
   const rand=rng(cfg.seed||((Math.random()*1e9)|0));
   const autopilot=!!cfg.autopilot, timeScale=cfg.timeScale||1;
   const names=(cfg.bots||[]);
-  const endless=!!cfg.endless; let coinsArr=[],coinsGot=0,boom=null,crashed=false,distTotal=0,nextCoinZ=0,avoided=0;
+  const endless=!!cfg.endless; let reported=0, invul=0; let coinsArr=[],coinsGot=0,boom=null,crashed=false,distTotal=0,nextCoinZ=0,avoided=0;
 
   /* ---------------- track ---------------- */
   const lastY=()=>segs.length?segs[segs.length-1].p2.world.y:0;
@@ -239,7 +239,7 @@ function Engine(cv,cfg){
     const steer=autopilot?apSteer:(keys.left?-1:keys.right?1:steerVal);
     const braking=!!(keys.brake||ptr.brake);
     const rpm=clamp(.18+((sp*5)%1)*.7+(sp>0?.06:0)+((keys.gas||ptr.gas)?.08:0),0,1);
-    if(view===0&&!(boom&&boom.t>.08)){ const bob=Math.sin(frame*.7)*sp*1.5, a=pSeg.p1.screen, b2=pSeg.p2.screen, ry=lerp(a.y,b2.y,pPct), sc=lerp(a.scale,b2.scale,pPct), cw=Math.max(W*.1,Math.min(W*.22,sc*roadW*W/2*.24)); drawMustang(W/2,Math.min(H*.9,ry)+bob,cw,cfg.color||"#e10600",steer*.2,steer*.025,braking); }
+    if(view===0&&!(boom&&boom.t>.08)&&!(invul>0&&frame%8<4)){ const bob=Math.sin(frame*.7)*sp*1.5, a=pSeg.p1.screen, b2=pSeg.p2.screen, ry=lerp(a.y,b2.y,pPct), sc=lerp(a.scale,b2.scale,pPct), cw=Math.max(W*.1,Math.min(W*.22,sc*roadW*W/2*.24)); drawMustang(W/2,Math.min(H*.9,ry)+bob,cw,cfg.color||"#e10600",steer*.2,steer*.025,braking); }
     else if(view===2) drawHood();
     if(boom){ const t=boom.t, cx=W/2, cy=view===0?H*.66:H*.6; if(t<.12){ ctx.fillStyle="rgba(255,255,255,"+(1-t/.12)+")"; ctx.fillRect(0,0,W,H); }
       for(let i=0;i<7;i++){ const a=i*.9+1, r=H*(.05+t*.34)*(.6+(i%3)*.25), ox=Math.cos(a)*r*.7, oy=Math.sin(a)*r*.35-t*H*.1; const al=Math.max(0,1-t/1.7);
@@ -265,7 +265,7 @@ function Engine(cv,cfg){
     if(endless){ traffic=[]; coinsArr=[]; coinsGot=0; boom=null; crashed=false; distTotal=0; avoided=0; position=startZ-900-playerZ; playerX=0; nextCoinZ=startZ+3000; cars=[]; peers={}; $("raceProg").style.display="none"; }
     else if(mode==="race") $("raceProg").style.display="";
     if(mode==="attract"){ position=startZ+2000; view=1; speed=maxSpeed*.55; }
-    if(mode==="race"&&!endless){ const cols=["#00ff88"].concat(cars.map(c=>c.color),Object.values(peers).map(p=>p.color)); $("raceProg").innerHTML=cols.map(c=>"<i style=\"background:"+c+"\"></i>").join(""); $("raceResult").classList.remove("show"); $("raceGo").textContent=""; $("racePause").classList.remove("show"); $("raceCamTxt").textContent=["CHASE","COCKPIT","HOOD"][view]; }
+    $("rrRevive").style.display="none"; if(mode==="race"&&!endless){ const cols=["#00ff88"].concat(cars.map(c=>c.color),Object.values(peers).map(p=>p.color)); $("raceProg").innerHTML=cols.map(c=>"<i style=\"background:"+c+"\"></i>").join(""); $("raceResult").classList.remove("show"); $("raceGo").textContent=""; $("racePause").classList.remove("show"); $("raceCamTxt").textContent=["CHASE","COCKPIT","HOOD"][view]; }
     if(endless){ $("raceResult").classList.remove("show"); $("raceGo").textContent=""; $("racePause").classList.remove("show"); $("raceCamTxt").textContent=["CHASE","COCKPIT","HOOD"][view]; }
   }
   function vib(ms){ if(S().vibrate&&navigator.vibrate) try{navigator.vibrate(ms);}catch(e){} }
@@ -352,6 +352,7 @@ function Engine(cv,cfg){
     coinsArr=coinsArr.filter(c=>{ const dz=c.z-pz; if(dz<-segLen) return false;
       if(Math.abs(dz)<segLen*.9&&Math.abs(c.offset-playerX)<.2){ coinsGot++; blip(); return false; } return true; });
     // crash
+    if(invul>0){ invul-=dt; return; }
     for(const t of traffic){ const dz=t.z-pz; if(Math.abs(dz)<segLen*.9&&Math.abs(t.offset-playerX)<(t.w||.22)*.7+.1){ doCrash(); break; } }
     // wrap the endless road
     if(pz>(segs.length-260)*segLen){ const D=pz-(startZ+1500); position-=D; traffic.forEach(t=>t.z-=D); coinsArr.forEach(c=>c.z-=D); nextCoinZ-=D; }
@@ -367,10 +368,17 @@ function Engine(cv,cfg){
     $("rrSub").textContent="DISTANCE "+km.toFixed(2)+" KM  ·  🪙 "+coinsGot+" COINS";
     $("rrList").innerHTML=["<div class='rrow me'><b>🏁</b><span>DISTANCE</span><i>"+km.toFixed(2)+" KM</i></div>","<div class='rrow'><b>🪙</b><span>COINS COLLECTED</span><i>+"+coinsGot+"</i></div>","<div class='rrow'><b>🚗</b><span>CARS PASSED</span><i>"+avoided+"</i></div>","<div class='rrow'><b>⏱</b><span>SURVIVED</span><i>"+fmt(raceTime)+"</i></div>"].join("");
     $("rrAgain").textContent="PLAY AGAIN"; $("raceResult").classList.add("show");
-    if(cfg.onFinish) cfg.onFinish({endless:true,coins:coinsGot,km:km,time:raceTime,passed:avoided}); finishedReported=true;
+    const rb=$("rrRevive"), ri=cfg.reviveInfo?cfg.reviveInfo():null; rb.style.display=""; rb.textContent=ri?("♻ REVIVE · "+ri):"♻ NO FUEL / 💎 — OPEN STORE"; rb.classList.toggle("dis",!ri);
+    if(cfg.onFinish) cfg.onFinish({endless:true,coins:coinsGot-reported,km:km,time:raceTime,passed:avoided}); reported=coinsGot; finishedReported=true;
   }
   let finishedReported=false;
-  function leaveEndless(){ if(endless&&!finishedReported&&coinsGot>0&&cfg.onFinish){ finishedReported=true; cfg.onFinish({endless:true,coins:coinsGot,km:distTotal/segLen*.012,time:raceTime,passed:avoided}); } }
+  function leaveEndless(){ if(endless&&coinsGot>reported&&cfg.onFinish){ const d=coinsGot-reported; reported=coinsGot; finishedReported=true; cfg.onFinish({endless:true,coins:d,km:distTotal/segLen*.012,time:raceTime,passed:avoided}); } }
+  function doRevive(){
+    if(!endless||!crashed||!cfg.onRevive||!cfg.onRevive()) return;
+    crashed=false; boom=null; state="race"; resultShown=false; finishedReported=false; invul=2.5; shake=0;
+    const pz=position+playerZ; traffic=traffic.filter(t=>Math.abs(t.z-pz)>9000); speed=maxSpeed*.35; playerX=clamp(playerX,-.6,.6);
+    $("raceResult").classList.remove("show"); $("rrRevive").style.display="none"; $("raceGo").textContent="GO!"; setTimeout(()=>{ if(state==="race") $("raceGo").textContent=""; },700);
+  }
   function updateHud(){
     const pz=position+playerZ,pr=clamp((pz-startZ)/(finishZ-startZ),0,1), st=S();
     let place=1+cars.filter(c=>c.z>pz).length+Object.values(peers).filter(p=>p.z>pz).length; if(finished){ const o=order.slice().sort((a,b)=>a.time-b.time); place=o.findIndex(x=>x.you)+1; }
@@ -387,11 +395,11 @@ function Engine(cv,cfg){
     if(resultShown) return; resultShown=true;
     const sorted=order.slice().sort((a,b)=>a.time-b.time), win=sorted[0], you=sorted.findIndex(o=>o.you)+1, total=cars.length+Object.keys(peers).length+1;
     $("rrTitle").textContent=win.you?"🏆 YOU WIN!":"WINNER: "+win.name; $("rrTitle").className=win.you?"gold":"";
-    $("rrSub").textContent="YOUR POSITION: "+you+"/"+total+"  ·  TIME "+fmt(order.find(o=>o.you).time)+(cfg.fee?(win.you?"  ·  🪙 WON +"+(cfg.fee*(total-1)):"  ·  🪙 LOST -"+cfg.fee):"");
+    $("rrSub").textContent="YOUR POSITION: "+you+"/"+total+"  ·  TIME "+fmt(order.find(o=>o.you).time)+(cfg.fee?(win.you?"  ·  🪙 WON +"+(cfg.fee*((cfg.payers||total)-1)):"  ·  🪙 LOST -"+cfg.fee):"");
     const rows=sorted.map((o,i)=>"<div class='rrow"+(o.you?" me":"")+"'><b>"+(i+1)+"</b><span>"+o.name+"</span><i>"+fmt(o.time)+"</i></div>");
     cars.filter(c=>!c.fin).concat(Object.values(peers).filter(p=>!p.fin)).forEach(c=>rows.push("<div class='rrow'><b>-</b><span>"+c.name+"</span><i>RACING</i></div>"));
     $("rrList").innerHTML=rows.join(""); $("raceResult").classList.add("show");
-    if(cfg.onFinish) cfg.onFinish({place:you,total:total,win:!!win.you,winner:win.name,time:order.find(o=>o.you).time,racers:cars.map(c=>c.name).concat(Object.values(peers).map(p=>p.name))});
+    if(cfg.onFinish) cfg.onFinish({place:you,total:total,payers:cfg.payers||total,win:!!win.you,winner:win.name,time:order.find(o=>o.you).time,racers:cars.map(c=>c.name).concat(Object.values(peers).map(p=>p.name))});
   }
 
   /* ---------------- sound (real engine loop, pitch follows speed) ---------------- */
@@ -451,6 +459,7 @@ function Engine(cv,cfg){
     on($("rpResume"),"click",()=>{ paused=false; $("racePause").classList.remove("show"); });
     on($("rpExit"),"click",()=>{ leaveEndless(); E.stop(); cfg.onExit&&cfg.onExit(); });
     on($("raceExit"),"click",()=>{ leaveEndless(); E.stop(); cfg.onExit&&cfg.onExit(); });
+    on($("rrRevive"),"click",doRevive);
     on($("rrHome"),"click",()=>{ leaveEndless(); E.stop(); cfg.onExit&&cfg.onExit(); });
     on($("rrAgain"),"click",()=>{ E.stop(); cfg.onAgain?cfg.onAgain():cfg.onExit&&cfg.onExit(); });
     // frame-sync wheel return: keep DOM wheel graphic in sync with spring-back
