@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04070d">
-<title>Car racing</title>
+<title>Car Racing</title>
 <style>
 :root{--g:#00ff88;--c:#00e5ff;--bg:#04070d;--panel:rgba(10,22,34,.6);
   --gl:0 0 12px rgba(0,255,136,.7),0 0 28px rgba(0,255,136,.35);--cl:0 0 12px rgba(0,229,255,.7),0 0 28px rgba(0,229,255,.35)}
@@ -220,6 +220,11 @@ input[type=range]{flex:1;accent-color:#00ff88;height:3vh}
 #s5{background:#000}
 #raceCv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .rhud{position:absolute;z-index:20;font-weight:900;text-shadow:0 0 10px #000,0 0 12px var(--g);pointer-events:none}
+.adbar{height:1.8vh;border-radius:1vh;background:#0a1720;box-shadow:inset 0 0 0 1px #2a4150;overflow:hidden;margin:1vh 0}.adbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--g));box-shadow:var(--gl)}
+#updScreen{position:absolute;inset:0;z-index:999;display:none;place-items:center;text-align:center;background:radial-gradient(circle at 50% 40%,#08202c,#02060a 70%)}
+#updScreen.show{display:grid}
+#updScreen h1{font-size:6vh;letter-spacing:.6vh;color:var(--g);text-shadow:var(--gl)}
+#updScreen p{font-size:2.2vh;margin:1.2vh 0;color:#cfeee0;letter-spacing:.2vh}
 .hero{position:absolute;right:5vh;top:50%;transform:translateY(-50%) rotate(2deg);width:30vh;padding:.7vh;border-radius:1.6vh;border:.4vh solid var(--g);box-shadow:var(--gl);background:#05100c;z-index:3}
 .hero img{display:block;width:100%;border-radius:1vh}
 #raceMusicBtn{left:16.8vh;color:#ffc933}
@@ -287,8 +292,7 @@ input[type=range]{flex:1;accent-color:#00ff88;height:3vh}
     <div class="devbox">DEVELOPER: <b class="hi">राजा बाबू कुमार</b></div>
     <div class="presents">CAR RACING</div>
     <div class="logo-wrap"><img id="studioLogo" src="logo.png" alt="Car racing"></div>
-    <div class="hero"><img src="hero.jpg" alt=""></div>
-    <div class="sbar">LOADING ASSETS... v1.2.0<div class="b"><i id="splashFill"></i></div></div>
+    <div class="sbar">LOADING ASSETS... v1.3.0<div class="b"><i id="splashFill"></i></div></div>
   </section>
 
   <!-- ============ SCREEN 3 : HOME ============ -->
@@ -369,7 +373,8 @@ input[type=range]{flex:1;accent-color:#00ff88;height:3vh}
     <h3>WELCOME, DRIVER</h3><div class="meta" style="margin-bottom:1vh">CREATE YOUR PLAYER PROFILE</div>
     <input class="tin" id="regName" maxlength="14" placeholder="Your Name" autocomplete="off">
     <input class="tin" id="regPass" type="password" maxlength="20" placeholder="Password (min 4)" autocomplete="off">
-    <div class="err" id="regErr"></div><div class="actions"><button class="btn" id="regBtn">START</button></div></div></div>
+    <div class="err" id="regErr"></div><div class="actions"><button class="btn" id="regBtn">START</button></div>
+    <div class="actions" style="margin-top:1vh"><button class="btn ghost" id="restoreBtn" style="display:none">⟲ RESTORE OLD DATA (BACKUP FILE)</button></div></div></div>
 
   <div class="modal" id="mGarage"><div class="panel" style="width:min(150vh,96%)"><div class="x" data-close="mGarage">✕</div><h3>🏎️ GARAGE</h3>
     <div class="gar"><div class="gl"><canvas id="garCv"></canvas><div class="gsw" id="garSw"></div>
@@ -386,14 +391,21 @@ input[type=range]{flex:1;accent-color:#00ff88;height:3vh}
     <div class="meta" style="margin:1.2vh 0">TOTAL: <b id="shopTotal">₹0</b></div>
     <div class="actions"><button class="btn dis" id="shopBuy">BUY SELECTED</button></div></div></div>
 
-  <div class="modal" id="mCode" style="z-index:160"><div class="panel" style="width:min(70vh,90%)"><div class="x" data-close="mCode">✕</div>
-    <h3 class="hi">कृपया अपना कोड डालें</h3><div class="meta" style="margin-bottom:1vh">PLEASE ENTER YOUR CODE</div>
-    <input class="tin" id="payCode" inputmode="numeric" maxlength="12" placeholder="Enter code" autocomplete="off" style="letter-spacing:.5vh;text-align:center">
-    <div class="err" id="payErr"></div><div class="actions"><button class="btn" id="payOk">CONFIRM</button></div></div></div>
+  <div class="modal" id="mCode" style="z-index:160"><div class="panel" style="width:min(76vh,92%)"><div class="x" data-close="mCode">✕</div>
+    <h3 class="hi">WATCH ADS TO GET IT FREE</h3><div class="meta" style="margin-bottom:1.2vh">विज्ञापन देखो, आइटम पाओ</div>
+    <div class="meta" id="adCount" style="font-size:2.6vh;color:#fff;margin:1vh 0">ADS WATCHED 0 / 1</div>
+    <div class="adbar"><i id="adFill"></i></div>
+    <div class="err" id="adMsg" style="color:#ffc933;min-height:2.4vh">TAP THE BUTTON TO START AD</div>
+    <div class="actions"><button class="btn" id="adBtn">▶ WATCH AD</button></div>
+    <div class="divider" style="width:100%;margin-top:2vh">HAVE A CODE?</div>
+    <div class="joinrow" style="width:100%"><input class="codein" id="payCode" inputmode="numeric" maxlength="12" placeholder="Enter code" autocomplete="off" style="letter-spacing:.3vh"><button class="btn" id="payOk" style="width:auto;padding:0 2vh">OK</button></div>
+    <div class="err" id="payErr"></div></div></div>
 
   <div class="modal" id="mFriends"><div class="panel"><div class="x" data-close="mFriends">✕</div><h3>👥 FRIENDS</h3><div id="friendsBody"></div>
     <div class="actions" style="margin-top:1.4vh"><button class="btn ghost" id="logoutBtn">LOG OUT</button><button class="btn" data-close="mFriends">CLOSE</button></div></div></div>
 
+  <div id="updScreen"><div><h1>UPDATE AVAILABLE</h1><p id="updVer"></p><p id="updNote"></p><p>नया वर्ज़न आ गया है — खेलने के लिए अपडेट करना ज़रूरी है</p>
+    <div class="actions" style="margin-top:2vh"><button class="btn" id="updBtn">UPDATE NOW (STORE)</button><button class="btn cyan" id="updApk">DOWNLOAD APK</button></div></div></div>
   <div class="toast" id="toast"></div>
 </div>
 
@@ -413,7 +425,9 @@ const DEF={profile:null,coins:0,diamonds:0,fuel:10,matches:0,wins:0,podiums:0,be
 let SAVE=(function(){ let o={}; try{ o=JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){}
   return Object.assign({},JSON.parse(JSON.stringify(DEF)),o,{settings:Object.assign({},DEFSET,o.settings||{}),up:Object.assign({engine:0,handling:0},o.up||{})}); })();
 if(!Array.isArray(SAVE.owned)||!SAVE.owned.length) SAVE.owned=["#e10600"]; if(SAVE.owned.indexOf(SAVE.color)<0) SAVE.color="#e10600";
-const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(SAVE)); }catch(e){} };
+let bkT=0;
+const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(SAVE)); }catch(e){} if(window.AndroidBridge&&SAVE.profile){ clearTimeout(bkT); bkT=setTimeout(()=>{ try{ AndroidBridge.saveBackup(JSON.stringify(SAVE)); }catch(e){} },1500); } };
+window.__restore=function(txt){ try{ const o=JSON.parse(txt); if(!o||!o.profile) throw 0; SAVE=Object.assign({},JSON.parse(JSON.stringify(DEF)),o,{settings:Object.assign({},DEFSET,o.settings||{}),up:Object.assign({engine:0,handling:0},o.up||{})}); if(!Array.isArray(SAVE.owned)||!SAVE.owned.length) SAVE.owned=["#e10600"]; save(); closeM("mReg"); renderTop(); if(viewer) viewer.setColor(SAVE.color); toast("✔ DATA RESTORED: "+SAVE.profile.name); }catch(e){ toast("INVALID BACKUP FILE",true); } };
 const hash=s=>{ let h=5381; for(let i=0;i<s.length;i++) h=((h<<5)+h+s.charCodeAt(i))>>>0; return h.toString(16); };
 function levelInfo(m){ let lvl=1,need=3; while(m>=need){ m-=need; lvl++; need=3*lvl; } return {lvl:lvl,cur:m,need:need}; }   // 3, 6, 9, 12 ... matches per level
 const fmt=n=>n.toLocaleString("en-IN");
@@ -547,22 +561,34 @@ byId("setReset").addEventListener("click",()=>{ SAVE.settings=Object.assign({},D
 
 /* ============================ SHOP ============================ */
 const PAY_CODE="8409821498";            // secret unlock code (anyone reading the app files can see it)
-const ITEMS=[{id:"coins",ic:"🪙",nm:"Gold Coins",sub:"1,000 coins per pack",price:10,give:p=>SAVE.coins+=1000*p},
-  {id:"dia",ic:"💎",nm:"Blue Diamonds",sub:"50 diamonds per pack",price:49,give:p=>SAVE.diamonds+=50*p},
-  {id:"fuel",ic:"⛽",nm:"Fuel Refill",sub:"+5 fuel per pack",price:5,give:p=>SAVE.fuel+=5*p},
-  {id:"coinsxl",ic:"💰",nm:"Mega Coins",sub:"10,000 coins per pack",price:90,give:p=>SAVE.coins+=10000*p}];
+const ITEMS=[{id:"coins",ic:"🪙",nm:"Gold Coins",sub:"1,000 coins per pack · 1 AD",ads:1,price:10,give:p=>SAVE.coins+=1000*p},
+  {id:"dia",ic:"💎",nm:"Blue Diamonds",sub:"50 diamonds per pack · 2 ADS",ads:2,price:49,give:p=>SAVE.diamonds+=50*p},
+  {id:"fuel",ic:"⛽",nm:"Fuel Refill",sub:"+5 fuel per pack · 1 AD",ads:1,price:5,give:p=>SAVE.fuel+=5*p},
+  {id:"coinsxl",ic:"💰",nm:"Mega Coins",sub:"10,000 coins per pack · 5 ADS",ads:5,price:90,give:p=>SAVE.coins+=10000*p}];
 let cart={};
 function openShop(){ cart={}; renderShop(); openM("mShop"); }
 function renderShop(){
   byId("shopBody").innerHTML=ITEMS.map(i=>`<div class="item"><div class="ic">${i.ic}</div><div class="nm">${i.nm}<small>${i.sub}</small></div><div class="pr">₹${i.price}</div>
    <div class="qty"><div data-q="${i.id}" data-d="-1">−</div><span>${cart[i.id]||0}</span><div data-q="${i.id}" data-d="1">+</div></div></div>`).join("");
-  const tot=ITEMS.reduce((s,i)=>s+(cart[i.id]||0)*i.price,0); byId("shopTotal").textContent="₹"+tot; byId("shopBuy").classList.toggle("dis",tot===0);
+  const tot=ITEMS.reduce((s,i)=>s+(cart[i.id]||0)*i.price,0); byId("shopTotal").textContent="₹"+tot; byId("shopBuy").classList.toggle("dis",tot===0); byId("shopBuy").textContent="WATCH ADS & GET";
 }
 byId("shopBody").addEventListener("click",e=>{ const q=e.target.closest("[data-q]"); if(!q) return; const id=q.dataset.q; cart[id]=Math.max(0,Math.min(99,(cart[id]||0)+(+q.dataset.d))); renderShop(); });
-byId("shopBuy").addEventListener("click",()=>{ byId("payCode").value=""; byId("payErr").textContent=""; openM("mCode"); setTimeout(()=>byId("payCode").focus(),100); });
+const AD_SRC="https://afders.org/1/7ab4ca15624ab4cd9468751c37f9a631", AD_SECS=12;
+let adNeed=0, adDone=0, adBusy=false, adTok=0;
+const cartAds=()=>ITEMS.reduce((n,i)=>n+(cart[i.id]||0)*i.ads,0);
+function adRender(){ byId("adCount").textContent="ADS WATCHED "+adDone+" / "+adNeed; byId("adBtn").textContent=adBusy?"AD PLAYING...":"▶ WATCH AD "+(adDone+1)+" OF "+adNeed; byId("adBtn").classList.toggle("dis",adBusy); }
+function grantCart(){ ITEMS.forEach(i=>{ if(cart[i.id]) i.give(cart[i.id]); }); cart={}; save(); closeM("mCode"); closeM("mShop"); renderTop(); toast("PURCHASE SUCCESSFUL ✔"); }
+byId("shopBuy").addEventListener("click",()=>{ adNeed=cartAds(); if(!adNeed) return; adDone=0; adBusy=false; adTok++; byId("adFill").style.width="0"; byId("adMsg").textContent="TAP THE BUTTON TO START AD"; byId("payCode").value=""; byId("payErr").textContent=""; adRender(); openM("mCode"); });
+byId("adBtn").addEventListener("click",()=>{ if(adBusy||!adNeed) return; adBusy=true; const tok=++adTok; adRender();
+  try{ const old=document.getElementById("adScript"); if(old) old.remove(); const sc=document.createElement("script"); sc.id="adScript"; sc.async=true; sc.setAttribute("data-cfasync","false"); sc.src=AD_SRC+"?t="+Date.now(); document.body.appendChild(sc); }catch(e){}
+  let t=AD_SRC&&AD_SECS; const f=byId("adFill"); f.style.transition="none"; f.style.width=(adDone/adNeed*100)+"%";
+  const iv=setInterval(()=>{ if(tok!==adTok||!byId("mCode").classList.contains("show")){ clearInterval(iv); adBusy=false; return; }
+    t--; byId("adMsg").textContent="AD PLAYING... "+t+"s — DO NOT CLOSE"; f.style.transition="width 1s linear"; f.style.width=((adDone+(AD_SECS-t)/AD_SECS)/adNeed*100)+"%";
+    if(t<=0){ clearInterval(iv); adBusy=false; adDone++; if(adDone>=adNeed){ grantCart(); } else { byId("adMsg").textContent="AD "+adDone+" DONE ✔ — WATCH THE NEXT ONE"; adRender(); } } },1000);
+  byId("adMsg").textContent="AD PLAYING... "+t+"s — DO NOT CLOSE"; });
 byId("payOk").addEventListener("click",()=>{
   if(byId("payCode").value.trim()!==PAY_CODE){ byId("payErr").textContent="WRONG CODE — गलत कोड"; toast("WRONG CODE",true); return; }
-  ITEMS.forEach(i=>{ if(cart[i.id]) i.give(cart[i.id]); }); cart={}; save(); closeM("mCode"); closeM("mShop"); renderTop(); toast("PURCHASE SUCCESSFUL ✔"); });
+  grantCart(); });
 
 /* ============================ FRIENDS / PROFILE ============================ */
 function openFriends(){
@@ -663,6 +689,13 @@ let splashDone=false,splashTimer;
 function goSplash(){ BypassRace.stopAttract(); show("s2"); window.__fx2(true); const f=byId("splashFill"); f.style.transition="width 3s linear"; requestAnimationFrame(()=>f.style.width="100%"); splashTimer=setTimeout(goHome,3000); }
 function goHome(){ if(splashDone) return; splashDone=true; clearTimeout(splashTimer); window.__fx2(false); show("s3"); renderTop(); if(!SAVE.profile) setTimeout(openReg,300); }
 byId("s2").addEventListener("click",goHome);
+if(window.AndroidBridge){ byId("restoreBtn").style.display=""; byId("restoreBtn").addEventListener("click",()=>AndroidBridge.pickBackup()); }
+/* ============================ FORCED UPDATE ============================ */
+const APP_VER="1.3.0", VER_URL="https://raw.githubusercontent.com/mahtomanoj3579-gif/Neya-car-/main/version.json";
+const vnum=v=>String(v).split(".").map(Number).reduce((a,n,i)=>a+(n||0)/Math.pow(1000,i),0);
+function checkUpdate(){ try{ fetch(VER_URL+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{
+  if(j&&j.version&&vnum(j.version)>vnum(APP_VER)){ byId("updVer").textContent="v"+APP_VER+"  →  v"+j.version; byId("updNote").textContent=j.notes||""; byId("updBtn").onclick=()=>{ location.href=j.store||"https://darkrootstore.vercel.app/app.html?id=app_1797925459018_494"; }; byId("updApk").onclick=()=>{ location.href=j.apk||"https://github.com/mahtomanoj3579-gif/Neya-car-/releases/download/latest-apk/app-debug.apk"; }; byId("updScreen").classList.add("show"); } }).catch(()=>{}); }catch(e){} }
+checkUpdate(); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) checkUpdate(); });
 try{ screen.orientation&&screen.orientation.lock&&screen.orientation.lock("landscape").catch(()=>{}); }catch(e){}
 window.__bypass={SAVE:()=>SAVE,startRace:startRace,show:show,openGarage:openGarage};
 })();
