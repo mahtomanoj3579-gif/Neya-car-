@@ -20,6 +20,17 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import org.json.JSONObject;
+import android.app.Dialog;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.util.DisplayMetrics;
+import android.view.Gravity;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -54,6 +65,7 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(true);
         s.setMediaPlaybackRequiresUserGesture(false);
+        s.setTextZoom(100);
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
         s.setSupportZoom(false);
@@ -104,6 +116,9 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void showAd() { runOnUiThread(() -> openAd()); }
+
+        @JavascriptInterface
         public void pickBackup() {
             runOnUiThread(() -> {
                 Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
@@ -128,6 +143,144 @@ public class MainActivity extends Activity {
                 webView.post(() -> webView.evaluateJavascript(js, null));
             } catch (Exception e) { }
         }
+    }
+
+
+    /* ---------------- rewarded ad in a small dialog ---------------- */
+    private static final String AD_BASE = "https://darkrootstore.vercel.app/";
+    private static final String AD_HTML =
+        "<html><head><meta name='viewport' content='width=device-width,initial-scale=1'></head>"
+        + "<body style='margin:0;background:#05100c;color:#fff;font-family:sans-serif;text-align:center'>"
+        + "<div id='t' style='padding:22px;font-size:18px'>Loading ad...<br><br><b style='color:#00ff88'>TAP HERE if the ad does not start</b></div>"
+        + "<script data-cfasync='false' src='https://afders.org/1/7ab4ca15624ab4cd9468751c37f9a631'></script>"
+        + "<script>(function(){var s=false;function sig(){if(!s){s=true;try{AdBridge.started();}catch(e){}}}"
+        + "function chk(){var h=document.documentElement.children;for(var j=0;j<h.length;j++){if(h[j].tagName!=='HEAD'&&h[j].tagName!=='BODY'){sig();}}var c=document.body.children;for(var i=0;i<c.length;i++){var n=c[i];if(n.id!=='t'&&n.tagName!=='SCRIPT'&&n.tagName!=='STYLE'){sig();}}}"
+        + "chk();new MutationObserver(function(){chk();}).observe(document.documentElement,{childList:true,subtree:true});"
+        + "var wo=window.open;window.open=function(){sig();return wo.apply(window,arguments);};"
+        + "setInterval(chk,700);})();</script></body></html>";
+    private Dialog adDialog;
+    private FrameLayout adBox;
+    private TextView adHead;
+    private boolean adStarted, adEnded;
+    private int adLeft;
+    private final Handler adH = new Handler(Looper.getMainLooper());
+
+    private void adResult(String r) {
+        if (adEnded) return;
+        adEnded = true;
+        adH.removeCallbacksAndMessages(null);
+        try { if (adDialog != null) adDialog.dismiss(); } catch (Exception e) { }
+        adDialog = null;
+        if (adBox != null) {
+            for (int i = 0; i < adBox.getChildCount(); i++) { View c = adBox.getChildAt(i); if (c instanceof WebView) { ((WebView) c).stopLoading(); ((WebView) c).destroy(); } }
+            adBox.removeAllViews();
+            adBox = null;
+        }
+        final String js = "window.__adResult&&window.__adResult('" + r + "')";
+        if (webView != null) webView.post(() -> webView.evaluateJavascript(js, null));
+    }
+
+    private void adMarkStarted() {
+        runOnUiThread(() -> {
+            if (adStarted || adEnded) return;
+            adStarted = true;
+            adLeft = 12;
+            adH.post(new Runnable() {
+                @Override public void run() {
+                    if (adEnded) return;
+                    if (adLeft <= 0) { adResult("ok"); return; }
+                    adHead.setText("AD PLAYING... " + adLeft + "s  (do not close)");
+                    adLeft--;
+                    adH.postDelayed(this, 1000);
+                }
+            });
+        });
+    }
+
+    private WebView adMakeWebView() {
+        WebView w = new WebView(this);
+        WebSettings st = w.getSettings();
+        st.setJavaScriptEnabled(true);
+        st.setDomStorageEnabled(true);
+        st.setSupportMultipleWindows(true);
+        st.setJavaScriptCanOpenWindowsAutomatically(true);
+        st.setMediaPlaybackRequiresUserGesture(false);
+        st.setTextZoom(100);
+        w.setBackgroundColor(Color.parseColor("#05100c"));
+        w.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                String u = r.getUrl().toString();
+                if (u.startsWith("http://") || u.startsWith("https://")) {
+                    if (!u.startsWith(AD_BASE)) adMarkStarted();
+                    return false;
+                }
+                return true;
+            }
+        });
+        w.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, Message resultMsg) {
+                if (adBox == null) return false;
+                WebView child = adMakeWebView();
+                adBox.addView(child, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                WebView.WebViewTransport t = (WebView.WebViewTransport) resultMsg.obj;
+                t.setWebView(child);
+                resultMsg.sendToTarget();
+                adMarkStarted();
+                return true;
+            }
+            @Override
+            public void onCloseWindow(WebView window) {
+                if (adBox != null) adBox.removeView(window);
+            }
+        });
+        return w;
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private void openAd() {
+        if (adDialog != null) return;
+        adStarted = false; adEnded = false;
+        adDialog = new Dialog(this);
+        adDialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
+        adDialog.setCancelable(false);
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(Color.parseColor("#05100c"));
+        bg.setStroke(4, Color.parseColor("#00ff88"));
+        bg.setCornerRadius(24);
+        root.setBackground(bg);
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setPadding(24, 12, 24, 12);
+        adHead = new TextView(this);
+        adHead.setText("ADVERTISEMENT - loading...");
+        adHead.setTextColor(Color.parseColor("#00ff88"));
+        adHead.setTextSize(15);
+        bar.addView(adHead, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView close = new TextView(this);
+        close.setText("  X CLOSE  ");
+        close.setTextColor(Color.parseColor("#ff6b86"));
+        close.setTextSize(15);
+        close.setOnClickListener(v -> adResult(adStarted ? "cancel" : "fail"));
+        bar.addView(close);
+        root.addView(bar);
+        adBox = new FrameLayout(this);
+        root.addView(adBox, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        WebView w = adMakeWebView();
+        w.addJavascriptInterface(new Object() {
+            @JavascriptInterface public void started() { adMarkStarted(); }
+        }, "AdBridge");
+        adBox.addView(w, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        adDialog.setContentView(root);
+        adDialog.show();
+        DisplayMetrics dm = getResources().getDisplayMetrics();
+        adDialog.getWindow().setLayout((int) (dm.widthPixels * 0.72), (int) (dm.heightPixels * 0.82));
+        adDialog.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT));
+        w.loadDataWithBaseURL(AD_BASE, AD_HTML, "text/html", "UTF-8", null);
+        adH.postDelayed(() -> { if (!adStarted) adResult("fail"); }, 20000);
     }
 
     @SuppressWarnings("deprecation")

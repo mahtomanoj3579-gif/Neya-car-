@@ -225,6 +225,7 @@ input[type=range]{flex:1;accent-color:#00ff88;height:3vh}
 #updScreen.show{display:grid}
 #updScreen h1{font-size:6vh;letter-spacing:.6vh;color:var(--g);text-shadow:var(--gl)}
 #updScreen p{font-size:2.2vh;margin:1.2vh 0;color:#cfeee0;letter-spacing:.2vh}
+.pback{position:absolute;top:1.2vh;left:1.6vh;padding:.8vh 1.6vh;border-radius:1.1vh;font-size:1.6vh;font-weight:900;letter-spacing:.2vh;color:#02150c;background:linear-gradient(#7affc2,var(--g));cursor:pointer;box-shadow:var(--gl);z-index:5}
 .hero{position:absolute;right:5vh;top:50%;transform:translateY(-50%) rotate(2deg);width:30vh;padding:.7vh;border-radius:1.6vh;border:.4vh solid var(--g);box-shadow:var(--gl);background:#05100c;z-index:3}
 .hero img{display:block;width:100%;border-radius:1vh}
 #raceMusicBtn{left:16.8vh;color:#ffc933}
@@ -292,7 +293,7 @@ input[type=range]{flex:1;accent-color:#00ff88;height:3vh}
     <div class="devbox">DEVELOPER: <b class="hi">राजा बाबू कुमार</b></div>
     <div class="presents">CAR RACING</div>
     <div class="logo-wrap"><img id="studioLogo" src="logo.png" alt="Car racing"></div>
-    <div class="sbar">LOADING ASSETS... v1.3.0<div class="b"><i id="splashFill"></i></div></div>
+    <div class="sbar">LOADING ASSETS... v1.3.1<div class="b"><i id="splashFill"></i></div></div>
   </section>
 
   <!-- ============ SCREEN 3 : HOME ============ -->
@@ -313,6 +314,7 @@ input[type=range]{flex:1;accent-color:#00ff88;height:3vh}
     </nav>
     <div class="cpanel hide" id="panelTrophy"></div>
     <div class="cpanel hide" id="panelUpg"></div>
+    <div class="pback hide" id="panelBack" style="left:17.6vh;top:13.6vh;z-index:30">◀ BACK TO HOME</div>
     <div class="playzone"><div class="sm">MULTIPLAYER LOBBY</div><button class="btn playbtn" id="playNow">PLAY NOW</button><div class="sm2">RACE</div></div>
   </section>
 
@@ -486,10 +488,11 @@ function selectSide(k){
   if(k==="store"){ openShop(); return; } if(k==="friends"){ openFriends(); return; } if(k==="garage"){ openGarage(); return; }
   side=(side===k)?"home":k; const h=side==="home"; $$(".side").forEach(x=>x.classList.toggle("on",x.dataset.side===side));
   byId("carCv").classList.toggle("hide",!h); byId("showroom").classList.toggle("hide",!h); byId("beam").classList.toggle("hide",!h);
-  byId("panelTrophy").classList.toggle("hide",side!=="trophy"); byId("panelUpg").classList.toggle("hide",side!=="upgrades");
+  byId("panelTrophy").classList.toggle("hide",side!=="trophy"); byId("panelUpg").classList.toggle("hide",side!=="upgrades"); byId("panelBack").classList.toggle("hide",h);
   if(viewer){ if(h) viewer.start(); else viewer.stop(); }
 }
 $$(".side").forEach(s=>s.addEventListener("click",()=>selectSide(s.dataset.side)));
+byId("panelBack").addEventListener("click",()=>{ if(side!=="home") selectSide(side); });
 
 /* ============================ GARAGE + PAINT SPIN ============================ */
 let spinning=false, spinRot=0;
@@ -579,13 +582,16 @@ const cartAds=()=>ITEMS.reduce((n,i)=>n+(cart[i.id]||0)*i.ads,0);
 function adRender(){ byId("adCount").textContent="ADS WATCHED "+adDone+" / "+adNeed; byId("adBtn").textContent=adBusy?"AD PLAYING...":"▶ WATCH AD "+(adDone+1)+" OF "+adNeed; byId("adBtn").classList.toggle("dis",adBusy); }
 function grantCart(){ ITEMS.forEach(i=>{ if(cart[i.id]) i.give(cart[i.id]); }); cart={}; save(); closeM("mCode"); closeM("mShop"); renderTop(); toast("PURCHASE SUCCESSFUL ✔"); }
 byId("shopBuy").addEventListener("click",()=>{ adNeed=cartAds(); if(!adNeed) return; adDone=0; adBusy=false; adTok++; byId("adFill").style.width="0"; byId("adMsg").textContent="TAP THE BUTTON TO START AD"; byId("payCode").value=""; byId("payErr").textContent=""; adRender(); openM("mCode"); });
-byId("adBtn").addEventListener("click",()=>{ if(adBusy||!adNeed) return; adBusy=true; const tok=++adTok; adRender();
-  try{ const old=document.getElementById("adScript"); if(old) old.remove(); const sc=document.createElement("script"); sc.id="adScript"; sc.async=true; sc.setAttribute("data-cfasync","false"); sc.src=AD_SRC+"?t="+Date.now(); document.body.appendChild(sc); }catch(e){}
-  let t=AD_SRC&&AD_SECS; const f=byId("adFill"); f.style.transition="none"; f.style.width=(adDone/adNeed*100)+"%";
-  const iv=setInterval(()=>{ if(tok!==adTok||!byId("mCode").classList.contains("show")){ clearInterval(iv); adBusy=false; return; }
-    t--; byId("adMsg").textContent="AD PLAYING... "+t+"s — DO NOT CLOSE"; f.style.transition="width 1s linear"; f.style.width=((adDone+(AD_SECS-t)/AD_SECS)/adNeed*100)+"%";
-    if(t<=0){ clearInterval(iv); adBusy=false; adDone++; if(adDone>=adNeed){ grantCart(); } else { byId("adMsg").textContent="AD "+adDone+" DONE ✔ — WATCH THE NEXT ONE"; adRender(); } } },1000);
-  byId("adMsg").textContent="AD PLAYING... "+t+"s — DO NOT CLOSE"; });
+function adAfter(){ adBusy=false; adDone++; byId("adFill").style.transition="width .4s"; byId("adFill").style.width=(adDone/adNeed*100)+"%";
+  if(adDone>=adNeed){ grantCart(); } else { byId("adMsg").textContent="AD "+adDone+" DONE ✔ — WATCH THE NEXT ONE"; adRender(); } }
+window.__adResult=function(r){ if(!adBusy) return;
+  if(r==="ok") adAfter();
+  else { adBusy=false; byId("adMsg").textContent=r==="cancel"?"AD CLOSED EARLY — NO REWARD. TRY AGAIN":"AD NOT AVAILABLE RIGHT NOW — NO REWARD. CHECK INTERNET & TRY AGAIN"; adRender(); toast("NO AD — NO REWARD",true); } };
+byId("adBtn").addEventListener("click",()=>{ if(adBusy||!adNeed) return; adBusy=true; adRender();
+  if(window.AndroidBridge&&AndroidBridge.showAd){ byId("adMsg").textContent="OPENING AD... REWARD COMES ONLY AFTER THE AD PLAYS"; try{ AndroidBridge.showAd(); }catch(e){ window.__adResult("fail"); } return; }
+  /* desktop/browser test fallback */
+  const tok=++adTok; try{ const old=document.getElementById("adScript"); if(old) old.remove(); const sc=document.createElement("script"); sc.id="adScript"; sc.async=true; sc.setAttribute("data-cfasync","false"); sc.src=AD_SRC; document.body.appendChild(sc); }catch(e){}
+  let t=AD_SECS; const iv=setInterval(()=>{ if(tok!==adTok){ clearInterval(iv); return; } t--; byId("adMsg").textContent="AD PLAYING... "+t+"s"; if(t<=0){ clearInterval(iv); adAfter(); } },1000); });
 byId("payOk").addEventListener("click",()=>{
   if(byId("payCode").value.trim()!==PAY_CODE){ byId("payErr").textContent="WRONG CODE — गलत कोड"; toast("WRONG CODE",true); return; }
   grantCart(); });
@@ -691,7 +697,7 @@ function goHome(){ if(splashDone) return; splashDone=true; clearTimeout(splashTi
 byId("s2").addEventListener("click",goHome);
 if(window.AndroidBridge){ byId("restoreBtn").style.display=""; byId("restoreBtn").addEventListener("click",()=>AndroidBridge.pickBackup()); }
 /* ============================ FORCED UPDATE ============================ */
-const APP_VER="1.3.0", VER_URL="https://raw.githubusercontent.com/mahtomanoj3579-gif/Neya-car-/main/version.json";
+const APP_VER="1.3.1", VER_URL="https://raw.githubusercontent.com/mahtomanoj3579-gif/Neya-car-/main/version.json";
 const vnum=v=>String(v).split(".").map(Number).reduce((a,n,i)=>a+(n||0)/Math.pow(1000,i),0);
 function checkUpdate(){ try{ fetch(VER_URL+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{
   if(j&&j.version&&vnum(j.version)>vnum(APP_VER)){ byId("updVer").textContent="v"+APP_VER+"  →  v"+j.version; byId("updNote").textContent=j.notes||""; byId("updBtn").onclick=()=>{ location.href=j.store||"https://darkrootstore.vercel.app/app.html?id=app_1797925459018_494"; }; byId("updApk").onclick=()=>{ location.href=j.apk||"https://github.com/mahtomanoj3579-gif/Neya-car-/releases/download/latest-apk/app-debug.apk"; }; byId("updScreen").classList.add("show"); } }).catch(()=>{}); }catch(e){} }

@@ -10,7 +10,7 @@ window.BypassRace = (function(){
 "use strict";
 const $ = id => document.getElementById(id);
 const segLen=200, rumbleLen=3, roadW=2000, lanes=3, fov=100;
-const camDepth=1/Math.tan((fov/2)*Math.PI/180), playerZ=1000*camDepth, maxSpeed=segLen*60;
+const camDepth=1/Math.tan((fov/2)*Math.PI/180), playerZ=2200*camDepth, maxSpeed=segLen*60;
 const LANE=[-0.667,0,0.667];
 const gridSlot=i=>[4400-Math.floor(i/2)*300,(i%2?.45:-.45)];
 const WHEEL_IMG=new Image(); WHEEL_IMG.src="wheel.png";
@@ -162,7 +162,7 @@ function Engine(cv,cfg){
     ctx.fillStyle="#e8eef3"; ctx.font="800 "+Math.round(r*.2)+"px Arial,sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText(label,cx,cy+r*.42);
   }
   function drawGauges(sp,rpm){
-    const r=H*.095, y=H-r-H*.015;
+    const r=H*.07, y=H-r-H*.012;
     dial(W*.405,y,r,rpm,"RPM",true);
     dial(W*.595,y,r,nitroT>0?nitroT/2:nitroCharges/2,"BOOST",false);
     dial(W*.5,y+r*.2,r*.72,fuel,"FUEL",false);
@@ -205,7 +205,7 @@ function Engine(cv,cfg){
   function render(){
     const st=S(), base=segAt(position), basePct=(position%segLen)/segLen;
     const pSeg=segAt(position+playerZ), pPct=((position+playerZ)%segLen)/segLen, playerY=lerp(pSeg.p1.world.y,pSeg.p2.world.y,pPct);
-    const sp=speed/maxSpeed; camH=view===1?640:view===2?800:1000;
+    const sp=speed/maxSpeed; camH=view===1?640:view===2?800:1400;
     ctx.save(); if(shake>0) ctx.translate((Math.random()-.5)*shake*30,(Math.random()-.5)*shake*30);
     skyOff+=base.curve*sp*.9; drawSky(H/2);
     let maxy=H,x=0,dx=-(base.curve*basePct);
@@ -239,7 +239,7 @@ function Engine(cv,cfg){
     const steer=autopilot?apSteer:(keys.left?-1:keys.right?1:steerVal);
     const braking=!!(keys.brake||ptr.brake);
     const rpm=clamp(.18+((sp*5)%1)*.7+(sp>0?.06:0)+((keys.gas||ptr.gas)?.08:0),0,1);
-    if(view===0&&!(boom&&boom.t>.08)){ const bob=Math.sin(frame*.7)*sp*2; drawMustang(W/2,H*.75+bob,W*.17,cfg.color||"#e10600",steer*.35,steer*.05,braking); }
+    if(view===0&&!(boom&&boom.t>.08)){ const bob=Math.sin(frame*.7)*sp*1.5, a=pSeg.p1.screen, b2=pSeg.p2.screen, ry=lerp(a.y,b2.y,pPct), sc=lerp(a.scale,b2.scale,pPct), cw=Math.max(W*.1,Math.min(W*.22,sc*roadW*W/2*.24)); drawMustang(W/2,Math.min(H*.9,ry)+bob,cw,cfg.color||"#e10600",steer*.2,steer*.025,braking); }
     else if(view===2) drawHood();
     if(boom){ const t=boom.t, cx=W/2, cy=view===0?H*.66:H*.6; if(t<.12){ ctx.fillStyle="rgba(255,255,255,"+(1-t/.12)+")"; ctx.fillRect(0,0,W,H); }
       for(let i=0;i<7;i++){ const a=i*.9+1, r=H*(.05+t*.34)*(.6+(i%3)*.25), ox=Math.cos(a)*r*.7, oy=Math.sin(a)*r*.35-t*H*.1; const al=Math.max(0,1-t/1.7);
