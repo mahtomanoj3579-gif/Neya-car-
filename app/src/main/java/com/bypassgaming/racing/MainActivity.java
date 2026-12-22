@@ -13,7 +13,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 /**
- * Hosts the whole BYPASS GAMING lobby (Loading -> Splash -> Home -> Game Mode -> Lobby)
+ * Hosts the whole Car racing lobby (Loading -> Splash -> Home -> Game Mode -> Lobby)
  * which lives in app/src/main/assets/index.html.
  * Landscape + fullscreen immersive are locked here and in AndroidManifest.xml.
  */

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04070d">
-<title>BYPASS GAMING</title>
+<title>Car racing</title>
 <style>
 :root{--g:#00ff88;--c:#00e5ff;--bg:#04070d;--panel:rgba(10,22,34,.6);
   --gl:0 0 12px rgba(0,255,136,.7),0 0 28px rgba(0,255,136,.35);--cl:0 0 12px rgba(0,229,255,.7),0 0 28px rgba(0,229,255,.35)}
@@ -106,7 +106,7 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .beam{position:absolute;left:50%;bottom:8vh;width:34vh;height:36vh;transform:translateX(-50%);background:linear-gradient(rgba(0,255,136,0),rgba(0,255,136,.16));clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);filter:blur(.4vh);pointer-events:none;animation:led 4s infinite}
 .hide{display:none!important}
 .sidebar{position:absolute;left:1.4vh;top:13vh;bottom:3vh;width:13vh;display:flex;flex-direction:column;justify-content:center;gap:1.4vh;z-index:15}
-.side{flex:0 0 auto;height:14.5vh;border-radius:1.4vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7vh;cursor:pointer;font-size:1.25vh;font-weight:800;letter-spacing:.1vh;white-space:nowrap;color:#cfeee0;transition:.15s}
+.side{flex:0 0 auto;height:14.5vh;border-radius:1.4vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7vh;cursor:pointer;font-size:1.05vh;font-weight:800;letter-spacing:0;white-space:nowrap;padding:0;overflow:hidden;color:#cfeee0;transition:.15s}
 .side .ic{font-size:4.2vh;filter:drop-shadow(0 0 6px var(--c))}
 .side.on,.side:active{border-color:var(--g);color:var(--g);background:rgba(0,255,136,.16);box-shadow:var(--gl)}
 .playzone{position:absolute;right:3vh;bottom:3.4vh;text-align:center;z-index:15}
@@ -220,6 +220,15 @@ input[type=range]{flex:1;accent-color:#00ff88;height:3vh}
 #s5{background:#000}
 #raceCv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .rhud{position:absolute;z-index:20;font-weight:900;text-shadow:0 0 10px #000,0 0 12px var(--g);pointer-events:none}
+.hero{position:absolute;right:5vh;top:50%;transform:translateY(-50%) rotate(2deg);width:30vh;padding:.7vh;border-radius:1.6vh;border:.4vh solid var(--g);box-shadow:var(--gl);background:#05100c;z-index:3}
+.hero img{display:block;width:100%;border-radius:1vh}
+#raceMusicBtn{left:16.8vh;color:#ffc933}
+#songPick{position:absolute;left:2vh;top:10vh;z-index:45;display:none;flex-direction:column;gap:.7vh;padding:1.2vh;border-radius:1.4vh;min-width:34vh}
+#songPick.show{display:flex}
+#songPick div{padding:1vh 1.4vh;border-radius:1vh;font-size:1.7vh;font-weight:800;letter-spacing:.1vh;background:rgba(255,255,255,.06);cursor:pointer;white-space:nowrap}
+#songPick div.on{background:rgba(0,255,136,.2);border:.25vh solid var(--g);color:var(--g)}
+.bkfix{position:absolute;top:1.6vh;left:1.8vh;z-index:8;padding:1vh 1.8vh;border-radius:1.2vh;font-size:1.8vh;font-weight:900;letter-spacing:.2vh;color:#02150c;background:linear-gradient(#7affc2,var(--g));cursor:pointer;box-shadow:var(--gl)}
+#rrList{max-height:44vh;overflow-y:auto}
 .rbtn{position:absolute;top:2vh;z-index:25;width:6vh;height:6vh;display:grid;place-items:center;font-size:2.6vh;cursor:pointer;border-radius:1.4vh}
 #raceExit{left:2vh;color:#ff6b86}#racePauseBtn{left:9.4vh;color:var(--c)}
 .rtop{top:2vh;left:50%;transform:translateX(-50%);display:flex;gap:3vh;align-items:center;font-size:3vh}
@@ -276,9 +285,10 @@ input[type=range]{flex:1;accent-color:#00ff88;height:3vh}
   <section class="screen" id="s2">
     <div class="circuit"></div><canvas class="fx" id="fx2"></canvas>
     <div class="devbox">DEVELOPER: <b class="hi">राजा बाबू कुमार</b></div>
-    <div class="presents">BYPASS GAMING STUDIOS PRESENTS</div>
-    <div class="logo-wrap"><img id="studioLogo" src="logo.png" alt="BYPASS GAMING"></div>
-    <div class="sbar">LOADING ASSETS... v1.1.0<div class="b"><i id="splashFill"></i></div></div>
+    <div class="presents">CAR RACING</div>
+    <div class="logo-wrap"><img id="studioLogo" src="logo.png" alt="Car racing"></div>
+    <div class="hero"><img src="hero.jpg" alt=""></div>
+    <div class="sbar">LOADING ASSETS... v1.2.0<div class="b"><i id="splashFill"></i></div></div>
   </section>
 
   <!-- ============ SCREEN 3 : HOME ============ -->
@@ -309,7 +319,7 @@ input[type=range]{flex:1;accent-color:#00ff88;height:3vh}
     <div class="topbar" data-topbar="mode"></div>
     <div class="h4">CHOOSE GAME MODE</div>
     <div class="cards">
-      <div class="card c1"><h2>OFFLINE</h2><div class="big">🏁</div><div class="sub">SOLO RACE vs 3 BOTS · FREE</div><div class="pts">✔ 3 AI RIVALS<br>✔ TRAFFIC ON ROAD<br>✔ NO ENTRY FEE<br>✔ EARN XP &amp; LEVEL UP</div><button class="btn cyan" id="playOffline">PLAY OFFLINE</button></div>
+      <div class="card c1"><h2>OFFLINE · ENDLESS</h2><div class="big">🏁</div><div class="sub">ENDLESS ROAD · NEVER ENDS · FREE</div><div class="pts">🪙 COLLECT GOLD COINS<br>🚗 MORE ENEMY CARS AS YOU GO<br>💥 CRASH = BLAST = GAME OVER<br>✔ COINS GO TO YOUR WALLET</div><button class="btn cyan" id="playOffline">PLAY OFFLINE</button></div>
       <div class="card c2"><h2>ONLINE ARENA</h2><div class="big">🏆</div><div class="sub">RACE vs OTHER DRIVERS · WIN COINS</div>
         <div class="lbl">TOTAL CARS</div><div class="chips" id="arenaN"><div class="chip active" data-v="4">4</div><div class="chip" data-v="5">5</div><div class="chip" data-v="10">10</div><div class="chip" data-v="20">20</div></div>
         <div class="lbl">ENTRY STAKE 🪙</div><div class="chips" id="arenaFee"><div class="chip active" data-v="0">FREE</div><div class="chip" data-v="1500">1500</div><div class="chip" data-v="2000">2000</div><div class="chip" data-v="5000">5000</div></div>
@@ -337,7 +347,8 @@ input[type=range]{flex:1;accent-color:#00ff88;height:3vh}
   <!-- ============ SCREEN 5 : RACE ============ -->
   <section class="screen" id="s5">
     <canvas id="raceCv"></canvas>
-    <div id="raceExit" class="rbtn glass">✕</div><div id="racePauseBtn" class="rbtn glass">⏸</div>
+    <div id="raceExit" class="rbtn glass">✕</div><div id="racePauseBtn" class="rbtn glass">⏸</div><div id="raceMusicBtn" class="rbtn glass">🎵</div>
+    <div id="songPick" class="glass"></div>
     <div class="rhud rtop"><span id="racePos">1/4</span><span id="raceTime">00:00.0</span></div>
     <div id="raceProg"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="rhud rspeed"><span id="raceSpeed">0</span><small id="raceUnit">KM/H</small></div>
@@ -397,7 +408,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], b
 
 /* ============================ SAVE DATA ============================ */
 const KEY="bypass_save_v2";
-const DEFSET={steer:6,ret:6,accel:6,brake:6,auto:false,cam:0,sound:true,volume:7,quality:"med",fps:false,unit:"kmh",vibrate:true,swap:false};
+const DEFSET={steer:6,ret:6,accel:6,brake:6,auto:false,cam:0,sound:true,volume:7,music:true,musicVol:7,quality:"med",fps:false,unit:"kmh",vibrate:true,swap:false};
 const DEF={profile:null,coins:0,diamonds:0,fuel:10,matches:0,wins:0,podiums:0,best:null,history:[],color:"#e10600",owned:["#e10600"],up:{engine:0,handling:0}};
 let SAVE=(function(){ let o={}; try{ o=JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){}
   return Object.assign({},JSON.parse(JSON.stringify(DEF)),o,{settings:Object.assign({},DEFSET,o.settings||{}),up:Object.assign({engine:0,handling:0},o.up||{})}); })();
@@ -426,6 +437,7 @@ function topbarHTML(full){ const L=levelInfo(SAVE.matches);
 function renderTop(){ $$("[data-topbar]").forEach(el=>{ el.innerHTML=topbarHTML(el.dataset.topbar==="home"); }); renderPanels(); }
 document.addEventListener("click",e=>{ const a=e.target.closest("[data-act]"); if(!a) return;
   const k=a.dataset.act; if(k==="settings") openSettings(); else if(k==="shop") openShop(); else if(k==="mail") toast("NO NEW MAIL"); });
+$$(".modal").forEach(m=>{ const p=m.querySelector(".panel .x[data-close]"); if(!p) return; const b=document.createElement("div"); b.className="bkfix"; b.textContent="◀ BACK"; b.dataset.close=p.dataset.close; m.appendChild(b); });
 $$("[data-close]").forEach(b=>b.addEventListener("click",()=>{ const id=b.dataset.close; closeM(id); if(id==="mCreate"||id==="mLobby") leaveRoom(); }));
 setInterval(()=>$$(".pv").forEach(p=>p.textContent=(20+Math.random()*10|0)+"ms"),2500);
 
@@ -494,6 +506,26 @@ byId("spinBtn").addEventListener("click",()=>{
     save(); renderTop(); renderGarage(); },4800); });
 drawSpin();
 
+/* ============================ MUSIC ============================ */
+const SONGS=["Aaye Ho Meri Zindagi Mein","Mere Rang Mein Rangne Wali","Jidhar Dekhta Hun Udhar Tum Hi","Dekha Ek Khwab (Silsila)","Na Bujhlam — Bhojpuri"];
+const Snd=(function(){
+  const lobby=new Audio("snd/lobby.mp3"); lobby.loop=true; let song=null, cur=-1, want="lobby";
+  const vol=()=>SAVE.settings.music?Math.min(1,SAVE.settings.musicVol/10):0;
+  function apply(){ lobby.volume=vol(); if(song) song.volume=vol();
+    if(want==="lobby"&&SAVE.settings.music){ if(lobby.paused) lobby.play().catch(()=>{}); } else lobby.pause();
+    if(song&&!SAVE.settings.music) song.pause(); else if(song&&song.paused&&want==="race") song.play().catch(()=>{}); }
+  function playSong(i){ stopSong(); if(i<0||!SAVE.settings.music){ cur=-1; renderPick(); return; } cur=i; song=new Audio("snd/song"+(i+1)+".mp3"); song.volume=vol(); song.onended=()=>playSong((cur+1)%SONGS.length); song.play().catch(()=>{}); renderPick(); }
+  function stopSong(){ if(song){ song.onended=null; song.pause(); song=null; } }
+  function renderPick(){ byId("songPick").innerHTML=SONGS.map((n,i)=>`<div data-i="${i}" class="${i===cur?"on":""}">${i===cur?"▶ ":"🎵 "}${i+1}. ${n}</div>`).join("")+`<div data-i="-1" class="${cur<0?"on":""}">⏹ MUSIC OFF</div>`; }
+  document.addEventListener("pointerdown",()=>{ apply(); },true);
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden){ lobby.pause(); if(song) song.pause(); } else apply(); });
+  renderPick();
+  return { lobby(){ want="lobby"; stopSong(); cur=-1; renderPick(); apply(); }, race(){ want="race"; lobby.pause(); }, refresh:apply, play:playSong };
+})();
+byId("raceMusicBtn").addEventListener("pointerdown",e=>{ e.preventDefault(); byId("songPick").classList.toggle("show"); });
+byId("songPick").addEventListener("click",e=>{ const d=e.target.closest("[data-i]"); if(!d) return; Snd.play(+d.dataset.i); byId("songPick").classList.remove("show"); });
+Snd.refresh();
+
 /* ============================ SETTINGS ============================ */
 function openSettings(){
   const S=SAVE.settings;
@@ -503,14 +535,14 @@ function openSettings(){
   byId("setBody").innerHTML=`<div class="sgroup">CONTROLS</div>`+sl("steer","Steering Sensitivity (fast turn)")+sl("ret","Wheel Return Speed")+sl("accel","Acceleration Response (fast speed)")+sl("brake","Brake Power")
    +tg("auto","Auto Accelerate")+sg("swap","Controls Layout",[[false,"WHEEL LEFT"],[true,"WHEEL RIGHT"]])
    +`<div class="sgroup">CAMERA</div>`+sg("cam","Default Camera",[[0,"CHASE"],[1,"COCKPIT"],[2,"HOOD"]])
-   +`<div class="sgroup">AUDIO &amp; FEEL</div>`+tg("sound","Engine Sound")+sl("volume","Volume")+tg("vibrate","Vibration")
+   +`<div class="sgroup">AUDIO &amp; FEEL</div>`+tg("music","Music")+sl("musicVol","Music Volume")+tg("sound","Engine &amp; FX Sound")+sl("volume","Engine / FX Volume")+tg("vibrate","Vibration")
    +`<div class="sgroup">GRAPHICS &amp; UNITS</div>`+sg("quality","Graphics Quality",[["low","LOW"],["med","MEDIUM"],["high","HIGH"]])+tg("fps","Show FPS")+sg("unit","Speed Unit",[["kmh","KM/H"],["mph","MPH"]]);
   openM("mSet");
 }
-byId("setBody").addEventListener("input",e=>{ const k=e.target.dataset.k; if(!k) return; SAVE.settings[k]=+e.target.value; e.target.nextElementSibling.textContent=e.target.value; save(); });
+byId("setBody").addEventListener("input",e=>{ const k=e.target.dataset.k; if(!k) return; SAVE.settings[k]=+e.target.value; e.target.nextElementSibling.textContent=e.target.value; save(); Snd.refresh(); });
 byId("setBody").addEventListener("click",e=>{
   const sg=e.target.closest(".seg>div"); if(sg){ const k=sg.parentNode.dataset.k; let v=sg.dataset.v; if(v==="true")v=true; else if(v==="false")v=false; else if(!isNaN(v)&&v!=="")v=+v; SAVE.settings[k]=v; save(); [...sg.parentNode.children].forEach(c=>c.classList.toggle("on",c===sg)); return; }
-  const t=e.target.closest(".tog"); if(t){ const k=t.dataset.t; SAVE.settings[k]=!SAVE.settings[k]; t.classList.toggle("on",SAVE.settings[k]); save(); } });
+  const t=e.target.closest(".tog"); if(t){ const k=t.dataset.t; SAVE.settings[k]=!SAVE.settings[k]; t.classList.toggle("on",SAVE.settings[k]); save(); Snd.refresh(); } });
 byId("setReset").addEventListener("click",()=>{ SAVE.settings=Object.assign({},DEFSET); save(); openSettings(); toast("SETTINGS RESET"); });
 
 /* ============================ SHOP ============================ */
@@ -572,7 +604,7 @@ byId("createCode").addEventListener("click",async()=>{
   if(teamFee&&SAVE.coins<teamFee){ toast("NOT ENOUGH COINS FOR THIS STAKE",true); return; }
   leaveRoom(); toast("CONNECTING..."); try{ room=await Net.create(myInfo(),teamN,teamFee); wireRoom(room,true); renderHost(room); openM("mCreate"); }catch(e){ toast("COULD NOT CREATE ROOM",true); } });
 byId("copyBtn").addEventListener("click",async()=>{ const code=room.code; try{ await navigator.clipboard.writeText(code); }catch(e){ const i=document.createElement("input"); i.value=code; document.body.appendChild(i); i.select(); document.execCommand("copy"); i.remove(); } toast("CODE COPIED: "+code); });
-byId("shareBtn").addEventListener("click",async()=>{ if(!room) return; const t="Join my BYPASS GAMING race! Room code: "+room.code;
+byId("shareBtn").addEventListener("click",async()=>{ if(!room) return; const t="Join my Car racing game! Room code: "+room.code;
   try{ if(navigator.share){ await navigator.share({text:t}); return; } }catch(e){ return; }
   try{ await navigator.clipboard.writeText(t); }catch(e){} toast("INVITE COPIED"); });
 byId("startBtn").addEventListener("click",()=>{ const r=room; if(!r) return;
@@ -596,16 +628,17 @@ function startRace(o){
   o=Object.assign({},o,{feePaid:false}); lastRace=o; const st=Object.assign({},SAVE.settings); st.steer=Math.min(10,st.steer+SAVE.up.handling*.4);
   byId("s5").classList.toggle("swap",!!SAVE.settings.swap);
   const names=(o.bots||[]).concat((o.peers||[]).map(p=>p.name));
-  show("s5"); BypassRace.stopAttract();
+  show("s5"); BypassRace.stopAttract(); Snd.race(); byId("songPick").classList.remove("show");
   const r=o.room||null, bots=o.bots||["RIVAL-X","NEON-7","GHOST"], fee=o.fee||0;
   const E=BypassRace.start({ bots:bots, color:SAVE.color, name:meName(), settings:st, view:+st.cam||0, engineBonus:SAVE.up.engine*.02, seed:o.seed, fee:fee, noTraffic:!!o.noTraffic, countdown:3.2,
     peersInit:(o.peers||[]).map(p=>({id:p.id,name:p.name,color:p.color})),
     net:r?{sendState:d=>r.sendState(d),sendFinish:t=>r.sendFinish(t)}:null,
-    onFinish:res=>recordMatch(res,bots,fee),
-    onExit:()=>{ leaveRoom(); show("s3"); renderTop(); },
-    onAgain:()=>{ if(r){ leaveRoom(); show("s4"); } else startRace({bots:bots,fee:fee,noTraffic:o.noTraffic}); } });
+    endless:!!o.endless, onFinish:res=>res.endless?recordEndless(res):recordMatch(res,bots,fee),
+    onExit:()=>{ leaveRoom(); Snd.lobby(); show("s3"); renderTop(); },
+    onAgain:()=>{ if(r){ leaveRoom(); Snd.lobby(); show("s4"); } else startRace({bots:bots,fee:fee,noTraffic:o.noTraffic,endless:o.endless}); } });
   if(r){ r.onState=(id,d)=>E.setPeer(id,d); r.onFinish=(id,t)=>E.peerFinish(id,t); r.onBye=id=>E.removePeer(id); }
 }
+function recordEndless(res){ SAVE.coins+=res.coins; if(!SAVE.bestKm||res.km>SAVE.bestKm) SAVE.bestKm=res.km; save(); renderTop(); if(res.coins) toast("🪙 +"+res.coins+" COINS ADDED"); }
 function recordMatch(res,bots,fee){
   if(fee&&res.win) SAVE.coins+=fee*res.total;
   const before=levelInfo(SAVE.matches).lvl; SAVE.matches++; if(res.win) SAVE.wins++; if(res.place<=3) SAVE.podiums++; if(SAVE.best==null||res.time<SAVE.best) SAVE.best=res.time;
@@ -614,7 +647,7 @@ function recordMatch(res,bots,fee){
   save(); renderTop(); const after=levelInfo(SAVE.matches).lvl; if(after>before) setTimeout(()=>toast("⬆ LEVEL UP! LEVEL "+after),400); }
 byId("playNow").addEventListener("click",()=>show("s4"));
 byId("backBtn").addEventListener("click",()=>show("s3"));
-byId("playOffline").addEventListener("click",()=>startRace({bots:["RIVAL-X","NEON-7","GHOST"]}));
+byId("playOffline").addEventListener("click",()=>startRace({endless:true}));
 byId("playArena").addEventListener("click",()=>{ if(arenaFee&&SAVE.coins<arenaFee){ toast("NOT ENOUGH COINS — OPEN STORE",true); return; }
   const pool=BOT_POOL.slice().sort(()=>Math.random()-.5); startRace({bots:pool.slice(0,arenaN-1),fee:arenaFee}); });
 
