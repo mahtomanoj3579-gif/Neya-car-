@@ -293,7 +293,7 @@ input[type=range]{flex:1;accent-color:#00ff88;height:3vh}
     <div class="devbox">DEVELOPER: <b class="hi">राजा बाबू कुमार</b></div>
     <div class="presents">CAR RACING</div>
     <div class="logo-wrap"><img id="studioLogo" src="logo.png" alt="Car racing"></div>
-    <div class="sbar">LOADING ASSETS... v1.3.1<div class="b"><i id="splashFill"></i></div></div>
+    <div class="sbar">LOADING ASSETS... v1.3.2<div class="b"><i id="splashFill"></i></div></div>
   </section>
 
   <!-- ============ SCREEN 3 : HOME ============ -->
@@ -581,17 +581,18 @@ let adNeed=0, adDone=0, adBusy=false, adTok=0;
 const cartAds=()=>ITEMS.reduce((n,i)=>n+(cart[i.id]||0)*i.ads,0);
 function adRender(){ byId("adCount").textContent="ADS WATCHED "+adDone+" / "+adNeed; byId("adBtn").textContent=adBusy?"AD PLAYING...":"▶ WATCH AD "+(adDone+1)+" OF "+adNeed; byId("adBtn").classList.toggle("dis",adBusy); }
 function grantCart(){ ITEMS.forEach(i=>{ if(cart[i.id]) i.give(cart[i.id]); }); cart={}; save(); closeM("mCode"); closeM("mShop"); renderTop(); toast("PURCHASE SUCCESSFUL ✔"); }
-byId("shopBuy").addEventListener("click",()=>{ adNeed=cartAds(); if(!adNeed) return; adDone=0; adBusy=false; adTok++; byId("adFill").style.width="0"; byId("adMsg").textContent="TAP THE BUTTON TO START AD"; byId("payCode").value=""; byId("payErr").textContent=""; adRender(); openM("mCode"); });
+byId("shopBuy").addEventListener("click",()=>{ adNeed=cartAds(); if(!adNeed) return; adDone=0; adBusy=false; adTok++; byId("adFill").style.width="0"; byId("adMsg").textContent="TAP THE BUTTON TO START AD"; byId("payCode").value=""; byId("payErr").textContent=""; adRender(); startAd(); if(!window.AndroidBridge) openM("mCode"); });
 function adAfter(){ adBusy=false; adDone++; byId("adFill").style.transition="width .4s"; byId("adFill").style.width=(adDone/adNeed*100)+"%";
-  if(adDone>=adNeed){ grantCart(); } else { byId("adMsg").textContent="AD "+adDone+" DONE ✔ — WATCH THE NEXT ONE"; adRender(); } }
+  if(adDone>=adNeed){ grantCart(); } else { byId("adMsg").textContent="AD "+adDone+" DONE ✔ — NEXT AD..."; adRender(); toast("AD "+adDone+"/"+adNeed+" DONE ✔"); setTimeout(startAd,700); } }
 window.__adResult=function(r){ if(!adBusy) return;
   if(r==="ok") adAfter();
-  else { adBusy=false; byId("adMsg").textContent=r==="cancel"?"AD CLOSED EARLY — NO REWARD. TRY AGAIN":"AD NOT AVAILABLE RIGHT NOW — NO REWARD. CHECK INTERNET & TRY AGAIN"; adRender(); toast("NO AD — NO REWARD",true); } };
-byId("adBtn").addEventListener("click",()=>{ if(adBusy||!adNeed) return; adBusy=true; adRender();
+  else { adBusy=false; openM("mCode"); byId("adMsg").textContent=r==="cancel"?"AD CLOSED EARLY — NO REWARD. TRY AGAIN":"AD NOT AVAILABLE RIGHT NOW — NO REWARD. CHECK INTERNET & TRY AGAIN"; adRender(); toast("NO AD — NO REWARD",true); } };
+function startAd(){ if(adBusy||!adNeed) return; adBusy=true; adRender();
   if(window.AndroidBridge&&AndroidBridge.showAd){ byId("adMsg").textContent="OPENING AD... REWARD COMES ONLY AFTER THE AD PLAYS"; try{ AndroidBridge.showAd(); }catch(e){ window.__adResult("fail"); } return; }
   /* desktop/browser test fallback */
   const tok=++adTok; try{ const old=document.getElementById("adScript"); if(old) old.remove(); const sc=document.createElement("script"); sc.id="adScript"; sc.async=true; sc.setAttribute("data-cfasync","false"); sc.src=AD_SRC; document.body.appendChild(sc); }catch(e){}
-  let t=AD_SECS; const iv=setInterval(()=>{ if(tok!==adTok){ clearInterval(iv); return; } t--; byId("adMsg").textContent="AD PLAYING... "+t+"s"; if(t<=0){ clearInterval(iv); adAfter(); } },1000); });
+  let t=AD_SECS; const iv=setInterval(()=>{ if(tok!==adTok){ clearInterval(iv); return; } t--; byId("adMsg").textContent="AD PLAYING... "+t+"s"; if(t<=0){ clearInterval(iv); adAfter(); } },1000); }
+byId("adBtn").addEventListener("click",startAd);
 byId("payOk").addEventListener("click",()=>{
   if(byId("payCode").value.trim()!==PAY_CODE){ byId("payErr").textContent="WRONG CODE — गलत कोड"; toast("WRONG CODE",true); return; }
   grantCart(); });
@@ -697,7 +698,7 @@ function goHome(){ if(splashDone) return; splashDone=true; clearTimeout(splashTi
 byId("s2").addEventListener("click",goHome);
 if(window.AndroidBridge){ byId("restoreBtn").style.display=""; byId("restoreBtn").addEventListener("click",()=>AndroidBridge.pickBackup()); }
 /* ============================ FORCED UPDATE ============================ */
-const APP_VER="1.3.1", VER_URL="https://raw.githubusercontent.com/mahtomanoj3579-gif/Neya-car-/main/version.json";
+const APP_VER="1.3.2", VER_URL="https://raw.githubusercontent.com/mahtomanoj3579-gif/Neya-car-/main/version.json";
 const vnum=v=>String(v).split(".").map(Number).reduce((a,n,i)=>a+(n||0)/Math.pow(1000,i),0);
 function checkUpdate(){ try{ fetch(VER_URL+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{
   if(j&&j.version&&vnum(j.version)>vnum(APP_VER)){ byId("updVer").textContent="v"+APP_VER+"  →  v"+j.version; byId("updNote").textContent=j.notes||""; byId("updBtn").onclick=()=>{ location.href=j.store||"https://darkrootstore.vercel.app/app.html?id=app_1797925459018_494"; }; byId("updApk").onclick=()=>{ location.href=j.apk||"https://github.com/mahtomanoj3579-gif/Neya-car-/releases/download/latest-apk/app-debug.apk"; }; byId("updScreen").classList.add("show"); } }).catch(()=>{}); }catch(e){} }

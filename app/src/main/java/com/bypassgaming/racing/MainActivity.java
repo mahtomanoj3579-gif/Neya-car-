@@ -151,7 +151,7 @@ public class MainActivity extends Activity {
     private static final String AD_HTML =
         "<html><head><meta name='viewport' content='width=device-width,initial-scale=1'></head>"
         + "<body style='margin:0;background:#05100c;color:#fff;font-family:sans-serif;text-align:center'>"
-        + "<div id='t' style='padding:22px;font-size:18px'>Loading ad...<br><br><b style='color:#00ff88'>TAP HERE if the ad does not start</b></div>"
+        + "<div id='t' style='box-sizing:border-box;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;font-size:26px;font-weight:bold;color:#02150c;background:linear-gradient(#7affc2,#00ff88)'>&#9654; TAP TO PLAY AD</div>"
         + "<script data-cfasync='false' src='https://afders.org/1/7ab4ca15624ab4cd9468751c37f9a631'></script>"
         + "<script>(function(){var s=false;function sig(){if(!s){s=true;try{AdBridge.started();}catch(e){}}}"
         + "function chk(){var h=document.documentElement.children;for(var j=0;j<h.length;j++){if(h[j].tagName!=='HEAD'&&h[j].tagName!=='BODY'){sig();}}var c=document.body.children;for(var i=0;i<c.length;i++){var n=c[i];if(n.id!=='t'&&n.tagName!=='SCRIPT'&&n.tagName!=='STYLE'){sig();}}}"
