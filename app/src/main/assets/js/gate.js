@@ -2,7 +2,7 @@
 /* ============================ LOGIN GATE (Firebase Realtime DB) ============================
    Runs BEFORE the game starts. Checks users/<id>.json : ban / suspend, token.
    Put your Firebase Realtime Database URL below (no trailing slash).                           */
-const DB_URL = "YOUR_FIREBASE_DB_URL";      // e.g. "https://my-project-default-rtdb.firebaseio.com"
+const DB_URL = "https://car-racing-game-2890b-default-rtdb.firebaseio.com";      // e.g. "https://my-project-default-rtdb.firebaseio.com"
 
 const GATE_ON = /^https:\/\//.test(DB_URL);
 const GK = "car_gate_v1";
