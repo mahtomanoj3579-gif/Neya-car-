@@ -24,7 +24,7 @@ const gHash=(e,p)=>sha256("car-racing|"+e.trim().toLowerCase()+"|"+p);
 const gUrl=k=>DB_URL.replace(/\/+$/,"")+"/users/"+encodeURIComponent(k)+".json";
 const gMsg=(t,c)=>{ const m=document.getElementById("gMsg"); m.textContent=t; m.className=c||""; };
 let gameStarted=false;
-function startGame(){ if(gameStarted) return; gameStarted=true; document.getElementById("gate").classList.add("hide");
+function startGame(){ if(gameStarted) return; gameStarted=true; document.getElementById("gate").classList.add("hide"); showBroadcast();
   const s=document.createElement("script"); s.src="js/boot.js"; document.body.appendChild(s); }
 
 async function gFetch(k){ const r=await fetch(gUrl(k),{cache:"no-store"}); if(!r.ok) throw new Error("http "+r.status); return r.json(); }
@@ -70,3 +70,18 @@ function watchBan(email,ph,token){ setInterval(async()=>{ try{ const r=await gCh
   document.getElementById("gGo").addEventListener("click",()=>gEnter(document.getElementById("gEmail").value,document.getElementById("gPass").value,document.getElementById("gToken").value,true));
   if(saved&&saved.ph) gEnter(saved.email,"",saved.token,false,true,saved.ph);
 })();
+
+/* ---------- admin broadcast popup (image + message, set from the Game Control app) ---------- */
+async function showBroadcast(){
+  if(!GATE_ON) return;
+  try{
+    const r=await fetch(DB_URL.replace(/\/+$/,"")+"/broadcast.json",{cache:"no-store"}); if(!r.ok) return; const b=await r.json();
+    if(!b||(!b.img&&!b.msg&&!b.title)) return;
+    if(!b.repeat&&localStorage.getItem("car_bc_seen")===String(b.id)) return;
+    const el=document.getElementById("bcast"), im=document.getElementById("bcImg");
+    document.getElementById("bcTitle").textContent=b.title||""; document.getElementById("bcMsg").textContent=b.msg||"";
+    if(b.img){ im.src=b.img; im.style.display="block"; } else im.style.display="none";
+    el.classList.remove("hide");
+    document.getElementById("bcClose").onclick=()=>{ el.classList.add("hide"); localStorage.setItem("car_bc_seen",String(b.id)); };
+  }catch(e){}
+}

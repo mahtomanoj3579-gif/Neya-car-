@@ -309,3 +309,12 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;bac
 #gate .btn{width:100%;margin-top:1vh}
 #gMsg{margin-top:1.2vh;min-height:2.4vh;font-size:1.9vh;font-weight:800;color:#ffd24a;line-height:1.35}
 #gMsg.bad{color:#ff5c6c}#gMsg.ok{color:var(--g)}
+
+/* admin broadcast popup */
+#bcast{position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.82)}
+#bcast.hide{display:none!important}
+#bcast .bcbox{position:relative;max-width:min(120vh,92%);max-height:94vh;overflow:auto;padding:1.4vh;border-radius:2vh;background:linear-gradient(160deg,rgba(18,40,58,.96),rgba(4,12,20,.98));border:1px solid rgba(0,255,170,.6);box-shadow:0 0 5vh rgba(0,255,170,.3);text-align:center}
+#bcast img{max-width:100%;max-height:66vh;border-radius:1.2vh;display:block;margin:0 auto}
+#bcTitle{font-size:3vh;font-weight:900;color:var(--gold);margin:1vh 0 .4vh;letter-spacing:.3vh}#bcTitle:empty{display:none}
+#bcMsg{font-size:2.2vh;color:#e8f3fa;white-space:pre-wrap;line-height:1.35;padding:0 1vh 1vh}#bcMsg:empty{display:none}
+#bcClose{position:absolute;top:-1.2vh;right:-1.2vh;z-index:2;width:6vh;height:6vh;border-radius:50%;border:2px solid #fff;background:#e01b3a;color:#fff;font-size:3vh;font-weight:900;cursor:pointer;box-shadow:0 0 2vh rgba(0,0,0,.8)}
