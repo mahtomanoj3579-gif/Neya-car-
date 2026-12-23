@@ -148,12 +148,15 @@
   <div class="toast" id="toast"></div>
 </div>
 
-<div id="gate"><div class="gbox"><img src="logo.png" class="glogo" alt=""><h2>CAR RACING</h2><div class="gsub">LOGIN · लॉगिन</div>
-<input id="gEmail" type="email" placeholder="EMAIL / ईमेल" autocomplete="off" autocapitalize="off" spellcheck="false">
-<input id="gPass" type="password" placeholder="PASSWORD / पासवर्ड" autocomplete="off">
-<input id="gToken" type="text" placeholder="TOKEN / टोकन" autocomplete="off" autocapitalize="characters" spellcheck="false">
-<button class="btn" id="gGo">ENTER GAME</button><div id="gMsg"></div></div></div>
-<div id="bcast" class="hide"><div class="bcbox"><button id="bcClose" aria-label="close">✕</button><img id="bcImg" alt=""><div id="bcTitle"></div><div id="bcMsg"></div></div></div>
+<div id="gate"><div class="gbox"><img src="logo.png" class="glogo" alt=""><h2>CAR RACING</h2>
+<div id="gForm"><div class="gsub">LOGIN · लॉगिन</div>
+<input id="gName" type="text" placeholder="NAME / अपना नाम" autocomplete="off" maxlength="20">
+<input id="gEmail" type="email" placeholder="EMAIL / अपना ईमेल" autocomplete="off" autocapitalize="off" spellcheck="false">
+<input id="gPass" type="password" placeholder="PASSWORD / अपना पासवर्ड" autocomplete="off">
+<button class="btn" id="gGo">ENTER GAME</button><div id="gMsg"></div></div>
+<div id="gBan" class="hide"><div class="gbanT">⛔ आपकी आईडी सस्पेंड कर दी गई है</div><div class="gsub">YOUR ID HAS BEEN SUSPENDED</div><div id="gBanWhy"></div><div id="gBanLeft"></div></div>
+</div></div>
+<div id="bcast" class="hide"><div class="bcbox"><button id="bcClose" aria-label="close">✕</button><img id="bcImg" alt=""><button id="bcLink" class="btn"></button></div></div>
 <script src="car_data.js"></script>
 <script src="car3d.js"></script>
 <script src="cars3d.js"></script>

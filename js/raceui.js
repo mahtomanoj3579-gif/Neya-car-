@@ -16,7 +16,7 @@ function startRace(o){
     onAgain:()=>{ if(r){ leaveRoom(); Snd.lobby(); show("s4"); } else startRace({bots:bots,fee:fee,noTraffic:o.noTraffic,endless:o.endless}); } });
   if(r){ r.onState=(id,d)=>E.setPeer(id,d); r.onFinish=(id,t)=>E.peerFinish(id,t); r.onBye=id=>E.removePeer(id); }
 }
-function recordEndless(res){ res.coins=Math.round(res.coins*vipMult()); SAVE.coins+=res.coins; if(!SAVE.bestKm||res.km>SAVE.bestKm) SAVE.bestKm=res.km; save(); renderTop(); if(res.coins) toast("🪙 +"+res.coins+" COINS ADDED"); }
+function recordEndless(res){ SAVE.endless=(SAVE.endless|0)+1; res.coins=Math.round(res.coins*vipMult()); SAVE.coins+=res.coins; if(!SAVE.bestKm||res.km>SAVE.bestKm) SAVE.bestKm=res.km; save(); renderTop(); if(res.coins) toast("🪙 +"+res.coins+" COINS ADDED"); }
 function recordMatch(res,bots,fee){
   if(fee&&res.win) SAVE.coins+=fee*(res.payers||res.total);
   const before=levelInfo(SAVE.matches).lvl; SAVE.matches++; if(res.win) SAVE.wins++; if(res.place<=3) SAVE.podiums++; if(SAVE.best==null||res.time<SAVE.best) SAVE.best=res.time;

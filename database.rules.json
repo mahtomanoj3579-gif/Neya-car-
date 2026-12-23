@@ -6,9 +6,24 @@
       "$uid": {
         ".read": true,
         ".write": "!data.exists()",
-        ".validate": "newData.hasChildren(['email','ph','token','status']) && newData.child('token').val() === '' && newData.child('status').val() === 'active'",
-        "lastLogin": { ".write": true, ".validate": "newData.isNumber()" }
+        ".validate": "newData.hasChildren(['email','ph','status','createdAt']) && newData.child('status').val() === 'active'",
+        "lastLogin": {
+          ".write": true,
+          ".validate": "newData.isNumber()"
+        },
+        "applied": {
+          ".write": true,
+          ".validate": "newData.isNumber()"
+        },
+        "stats": {
+          ".write": true,
+          ".validate": "newData.hasChildren(['coins','diamonds'])"
+        }
       }
+    },
+    "broadcast": {
+      ".read": true,
+      ".write": false
     }
   }
 }

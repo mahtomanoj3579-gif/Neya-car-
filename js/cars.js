@@ -11,5 +11,5 @@ byId("garCars").addEventListener("click",e=>{ const x=e.target.closest("[data-ca
   if(SAVE.cars.indexOf(c.id)<0){
     if(buyCar!==c.id){ buyCar=c.id; toast("TAP AGAIN TO BUY "+c.n+" · 🪙 "+fmt(c.c)+" + 💎 "+c.d); setTimeout(()=>{ if(buyCar===c.id) buyCar=""; },3000); return; }
     buyCar=""; if(SAVE.coins<c.c){ toast("NEED 🪙 "+fmt(c.c)+" — OPEN STORE",true); return; } if(SAVE.diamonds<c.d){ toast("NEED 💎 "+c.d+" — OPEN STORE",true); return; }
-    SAVE.coins-=c.c; SAVE.diamonds-=c.d; SAVE.cars.push(c.id); toast("🎉 "+c.n+" IS YOURS!"); }
+    SAVE.coins-=c.c; SAVE.diamonds-=c.d; SAVE.cars.push(c.id); (SAVE.carAt=SAVE.carAt||{})[c.id]=Date.now(); toast("🎉 "+c.n+" IS YOURS!"); }
   SAVE.car=c.id; save(); renderTop(); renderCars(); applyCar(); });
