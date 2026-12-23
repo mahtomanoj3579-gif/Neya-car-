@@ -297,3 +297,15 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;bac
 #carImg{position:absolute;left:50%;bottom:11vh;transform:translateX(-50%);width:80vh;height:50vh;z-index:3;border-radius:2vh;-webkit-mask-image:radial-gradient(ellipse at center,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse at center,#000 55%,transparent 100%)}
 #garImg{width:100%;height:30vh;display:block}
 .bigcard{width:100%;margin-top:1.2vh}
+
+/* login gate */
+#gate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,#0e2a3c,#02070c 70%)}
+#gate.hide{display:none!important}
+#gate .gbox{width:min(62vh,88%);max-height:96vh;overflow:auto;padding:2.4vh 3vh;border-radius:2vh;text-align:center;background:linear-gradient(160deg,rgba(18,40,58,.9),rgba(4,12,20,.95));border:1px solid rgba(0,255,170,.6);box-shadow:0 0 5vh rgba(0,255,170,.25),0 2vh 6vh #000}
+#gate .glogo{height:9vh;object-fit:contain}
+#gate h2{margin:.4vh 0;font-size:3.4vh;letter-spacing:.8vh;background:linear-gradient(90deg,#fff,var(--g),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+#gate .gsub{font-size:1.6vh;letter-spacing:.5vh;color:#9fb6c6;margin-bottom:1.2vh}
+#gate input{display:block;width:100%;box-sizing:border-box;margin:.8vh 0;height:6vh;border-radius:1vh;border:1px solid rgba(120,255,220,.35);background:#050d14;color:#fff;font-size:2vh;padding:0 1.6vh;text-align:center;font-weight:700}
+#gate .btn{width:100%;margin-top:1vh}
+#gMsg{margin-top:1.2vh;min-height:2.4vh;font-size:1.9vh;font-weight:800;color:#ffd24a;line-height:1.35}
+#gMsg.bad{color:#ff5c6c}#gMsg.ok{color:var(--g)}
