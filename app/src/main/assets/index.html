@@ -273,6 +273,30 @@ input[type=range]{flex:1;accent-color:#00ff88;height:3vh}
 .rrow b{width:3vh;color:var(--c)}.rrow span{flex:1;text-align:left}.rrow i{font-style:normal;color:var(--g)}
 .rrow.me{background:rgba(0,255,136,.16);border:.25vh solid var(--g)}
 .rpanel .actions{margin-top:1.8vh}
+
+/* ===== v1.0.1 premium theme ===== */
+:root{--gold:#ffc83d;--gold2:#ff9a1a}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.glass{background:linear-gradient(160deg,rgba(18,40,58,.78),rgba(4,12,20,.86))!important;border:1px solid rgba(120,255,220,.32)!important;box-shadow:0 .6vh 2.4vh rgba(0,0,0,.55),0 0 2vh rgba(0,255,170,.14),inset 0 1px 0 rgba(255,255,255,.22)!important;position:relative;overflow:hidden}
+.glass::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent);transform:skewX(-18deg);animation:sweep 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{0%,60%{left:-60%}100%{left:140%}}
+.side{transition:transform .15s,box-shadow .15s}.side:active{transform:scale(.94)}.side.on{border-color:var(--gold)!important;box-shadow:0 0 2.4vh rgba(255,200,61,.55),inset 0 0 2vh rgba(255,200,61,.15)!important}
+.btn{background:linear-gradient(#a8ffd6,var(--g) 40%,#00a85a)!important;letter-spacing:.4vh;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.btn.cyan{background:linear-gradient(#b4f9ff,var(--c) 40%,#0087a3)!important}
+.btn.gold{background:linear-gradient(#fff1a8,var(--gold) 40%,var(--gold2))!important;border-color:#fff6d0;box-shadow:0 .7vh 0 #8a5200,0 1.2vh 2.4vh rgba(0,0,0,.6),0 0 2.4vh rgba(255,190,40,.55),inset 0 .3vh .3vh rgba(255,255,255,.8)}
+.panel{background:radial-gradient(ellipse at 20% 0%,rgba(0,229,255,.12),transparent 55%),linear-gradient(160deg,rgba(12,30,44,.98),rgba(2,7,12,.99))!important;border-color:rgba(0,255,170,.7)!important;box-shadow:0 0 4vh rgba(0,255,170,.28),0 2vh 6vh #000,inset 0 0 5vh rgba(0,255,136,.06)!important}
+.panel h3{background:linear-gradient(90deg,#fff,var(--g),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;letter-spacing:.6vh}
+.cur{border-color:rgba(255,200,61,.35)!important}
+.vipchip{display:flex;align-items:center;gap:.6vh;height:5vh;padding:0 1.4vh;border-radius:3vh;font-weight:900;font-size:1.7vh;letter-spacing:.2vh;cursor:pointer;color:#3a2200;background:linear-gradient(#fff1a8,var(--gold),var(--gold2));box-shadow:0 0 2vh rgba(255,190,40,.6),inset 0 1px 0 #fff;animation:vglow 2.4s ease-in-out infinite}
+@keyframes vglow{50%{box-shadow:0 0 3.4vh rgba(255,210,80,.95),inset 0 1px 0 #fff}}
+.pname.vip{background:linear-gradient(90deg,#fff1a8,var(--gold),#fff1a8);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.avatar.vip{box-shadow:0 0 0 .35vh var(--gold),0 0 2vh rgba(255,190,40,.8)}
+.vtier{display:flex;align-items:center;gap:1.6vh;padding:1.2vh 1.6vh;margin:.8vh 0;border-radius:1.4vh;border:1px solid rgba(255,200,61,.3);background:linear-gradient(90deg,rgba(255,200,61,.1),rgba(0,0,0,.3))}
+.vtier.on{border-color:var(--gold);box-shadow:0 0 2vh rgba(255,200,61,.4)}.vtier.next{border-color:#fff8}
+.vtier .vb{font-size:3.4vh;filter:drop-shadow(0 0 6px var(--gold))}.vtier .vi{flex:1;font-weight:900;font-size:1.9vh;color:var(--gold);letter-spacing:.2vh}.vtier .vi small{display:block;color:#b8c9d6;font-weight:600;font-size:1.4vh;letter-spacing:0;margin-top:.3vh}
+.vhero{text-align:center;padding:1vh;margin-bottom:.6vh;font-size:1.7vh;color:#d9e6ee}.vhero b{display:block;font-size:3.6vh;letter-spacing:.8vh;background:linear-gradient(90deg,#fff1a8,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sw.prem{border-color:var(--gold)}.sw.prem.lock::after{content:"💎";font-size:1.8vh}
+.gsw .sep{width:.3vh;height:4vh;background:#fff4;margin:0 .6vh;align-self:center}
 </style>
 </head>
 <body>
@@ -293,7 +317,7 @@ input[type=range]{flex:1;accent-color:#00ff88;height:3vh}
     <div class="devbox">DEVELOPER: <b class="hi">राजा बाबू कुमार</b></div>
     <div class="presents">CAR RACING</div>
     <div class="logo-wrap"><img id="studioLogo" src="logo.png" alt="Car racing"></div>
-    <div class="sbar">LOADING ASSETS... v1.0.0<div class="b"><i id="splashFill"></i></div></div>
+    <div class="sbar">LOADING ASSETS... v1.0.1<div class="b"><i id="splashFill"></i></div></div>
   </section>
 
   <!-- ============ SCREEN 3 : HOME ============ -->
@@ -387,6 +411,7 @@ input[type=range]{flex:1;accent-color:#00ff88;height:3vh}
         <div class="actions" style="margin-top:1.6vh"><button class="btn" id="spinBtn" style="background:linear-gradient(#ffe08a,#ffb300 45%,#b37a00);box-shadow:0 .7vh 0 #6b4a00,0 0 14px #ffb300">SPIN · 🪙 10,000</button></div>
         <div class="meta" id="spinMsg" style="margin-top:1vh;min-height:2.2vh"></div></div></div></div></div>
 
+  <div class="modal" id="mVip"><div class="panel"><div class="x" data-close="mVip">✕</div><h3>👑 VIP CLUB</h3><div id="vipBody"></div></div></div>
   <div class="modal" id="mSet"><div class="panel"><div class="x" data-close="mSet">✕</div><h3>SETTINGS</h3><div id="setBody"></div>
     <div class="actions" style="margin-top:1.6vh"><button class="btn ghost" id="setReset">RESET TO DEFAULT</button><button class="btn" data-close="mSet">DONE</button></div></div></div>
 
@@ -424,7 +449,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], b
 /* ============================ SAVE DATA ============================ */
 const KEY="bypass_save_v2";
 const DEFSET={steer:6,ret:6,accel:6,brake:6,auto:false,cam:0,sound:true,volume:7,music:true,musicVol:7,quality:"med",fps:false,unit:"kmh",vibrate:true,swap:false};
-const DEF={profile:null,coins:0,diamonds:0,fuel:10,matches:0,wins:0,podiums:0,best:null,history:[],color:"#e10600",owned:["#e10600"],up:{engine:0,handling:0}};
+const DEF={profile:null,coins:0,diamonds:0,fuel:10,matches:0,wins:0,podiums:0,best:null,history:[],color:"#e10600",owned:["#e10600"],up:{engine:0,handling:0},vip:0,lastDaily:"",prem:[]};
 let SAVE=(function(){ let o={}; try{ o=JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){}
   return Object.assign({},JSON.parse(JSON.stringify(DEF)),o,{settings:Object.assign({},DEFSET,o.settings||{}),up:Object.assign({engine:0,handling:0},o.up||{})}); })();
 if(!Array.isArray(SAVE.owned)||!SAVE.owned.length) SAVE.owned=["#e10600"]; if(SAVE.owned.indexOf(SAVE.color)<0) SAVE.color="#e10600";
@@ -436,7 +461,7 @@ function levelInfo(m){ let lvl=1,need=3; while(m>=need){ m-=need; lvl++; need=3*
 const fmt=n=>n.toLocaleString("en-IN");
 const fmtT=t=>{ const m=Math.floor(t/60),s=t-m*60; return (m<10?"0":"")+m+":"+(s<10?"0":"")+s.toFixed(1); };
 const PAINTS=[{n:"BLACK",c:"#1b1d21"},{n:"WHITE",c:"#f5f5f5"},{n:"BLUE",c:"#1e5bff"},{n:"YELLOW",c:"#ffb300"},{n:"GREEN",c:"#00c389"},{n:"PURPLE",c:"#a259ff"},{n:"PINK",c:"#ff6ec7"},{n:"RED",c:"#e10600"}];
-const SPIN_COST=10000, DUP_REFUND=2000;
+const SPIN_COST=10000, DUP_REFUND=2000, spinCost=()=>vipDisc(SPIN_COST);
 const meName=()=>SAVE.profile?SAVE.profile.name:"PLAYER";
 
 /* ============================ UI helpers ============================ */
@@ -444,16 +469,16 @@ let toastT; function toast(msg,bad){ const t=byId("toast"); t.textContent=msg; t
 let gviewer=null;
 const openM=id=>byId(id).classList.add("show"), closeM=id=>{ byId(id).classList.remove("show"); if(id==="mGarage"&&gviewer) gviewer.stop(); };
 function topbarHTML(full){ const L=levelInfo(SAVE.matches);
-  return (full?`<div class="profile glass"><div class="avatar">🧑‍🚀</div><div class="pinfo"><div class="pname">${meName()}${meName().length<=9?"<em>[BYP]</em>":""}</div>
+  return (full?`<div class="profile glass"><div class="avatar ${vipLv()?"vip":""}">🧑‍🚀</div><div class="pinfo"><div class="pname ${vipLv()?"vip":""}">${vipLv()?"👑 ":""}${meName()}${meName().length<=9?"<em>[BYP]</em>":""}</div>
     <div class="lvl">LV ${L.lvl}<div class="xp"><i style="width:${L.cur/L.need*100}%"></i></div><span>${L.cur}/${L.need}</span></div></div></div>`:`<div></div>`)+
-  `<div class="right"><div class="cur glass"><span class="ic">🪙</span>${fmt(SAVE.coins)}<span class="plus" data-act="shop">+</span></div>
+  `<div class="right"><div class="vipchip" data-act="vip">👑 ${vipLv()?"VIP "+vipLv():"VIP"}${SAVE.lastDaily!==today()?" 🎁":""}</div><div class="cur glass"><span class="ic">🪙</span>${fmt(SAVE.coins)}<span class="plus" data-act="shop">+</span></div>
    <div class="cur glass"><span class="ic">💎</span>${fmt(SAVE.diamonds)}<span class="plus" data-act="shop">+</span></div>
    <div class="cur glass"><span class="ic">⛽</span>${SAVE.fuel}/10<span class="plus" data-act="shop">+</span></div>
    <div class="iconbtn glass" data-act="settings">⚙️</div><div class="iconbtn glass" data-act="mail">✉️<span class="dot"></span></div>
    <div class="ping"><div class="bars"><i></i><i></i><i></i><i></i></div><span class="pv">24ms</span></div></div>`; }
 function renderTop(){ $$("[data-topbar]").forEach(el=>{ el.innerHTML=topbarHTML(el.dataset.topbar==="home"); }); renderPanels(); }
 document.addEventListener("click",e=>{ const a=e.target.closest("[data-act]"); if(!a) return;
-  const k=a.dataset.act; if(k==="settings") openSettings(); else if(k==="shop") openShop(); else if(k==="mail") toast("NO NEW MAIL"); });
+  const k=a.dataset.act; if(k==="settings") openSettings(); else if(k==="shop") openShop(); else if(k==="vip") openVip(); else if(k==="mail") toast("NO NEW MAIL"); });
 $$(".modal").forEach(m=>{ const p=m.querySelector(".panel .x[data-close]"); if(!p) return; const b=document.createElement("div"); b.className="bkfix"; b.textContent="◀ BACK"; b.dataset.close=p.dataset.close; m.appendChild(b); });
 $$("[data-close]").forEach(b=>b.addEventListener("click",()=>{ const id=b.dataset.close; closeM(id); if(id==="mCreate"||id==="mLobby") leaveRoom(); }));
 setInterval(()=>$$(".pv").forEach(p=>p.textContent=(20+Math.random()*10|0)+"ms"),2500);
@@ -483,7 +508,7 @@ function renderPanels(){
     return `<div class="upgrow"><div style="flex:1">${u[1]} <span style="color:var(--g)">LV ${lv}/${UP_MAX}</span><small>${u[2]}</small><div class="lv">${Array.from({length:UP_MAX},(_,i)=>`<i class="${i<lv?"f":""}"></i>`).join("")}</div></div>
     <button class="btn ${lv>=UP_MAX?"dis":""}" data-up="${u[0]}">${lv>=UP_MAX?"MAX":"🪙 "+fmt(cs.c)+(cs.d?" + 💎 "+cs.d:"")}</button></div>`; }).join("")+`<div class="meta" style="margin-top:1vh">LEVELS 6–10 NEED 💎 DIAMONDS TOO</div>`;
 }
-const UP_MAX=10, upCost=lv=>({c:lv<5?500*(lv+1):2500+(lv-4)*1000,d:lv<5?0:(lv-4)*5});
+const UP_MAX=10, upCost=lv=>({c:vipDisc(lv<5?500*(lv+1):2500+(lv-4)*1000),d:lv<5?0:(lv-4)*5});
 byId("panelUpg").addEventListener("click",e=>{ const b=e.target.closest("[data-up]"); if(!b) return; const k=b.dataset.up, lv=SAVE.up[k], cs=upCost(lv);
   if(lv>=UP_MAX) return; if(SAVE.coins<cs.c){ toast("NOT ENOUGH COINS — OPEN STORE",true); return; } if(SAVE.diamonds<cs.d){ toast("NEED 💎 "+cs.d+" DIAMONDS — OPEN STORE",true); return; }
   SAVE.coins-=cs.c; SAVE.diamonds-=cs.d; SAVE.up[k]++; save(); renderTop(); toast("UPGRADED! LV "+SAVE.up[k]); });
@@ -500,13 +525,17 @@ byId("panelBack").addEventListener("click",()=>{ if(side!=="home") selectSide(si
 /* ============================ GARAGE + PAINT SPIN ============================ */
 let spinning=false, spinRot=0;
 function renderGarage(){
-  byId("garSw").innerHTML=PAINTS.map(p=>{ const own=SAVE.owned.indexOf(p.c)>=0; return `<div class="sw ${p.c===SAVE.color?"on":""} ${own?"":"lock"}" data-c="${p.c}" title="${p.n}" style="background:${p.c}"></div>`; }).join("");
+  byId("garSw").innerHTML=PAINTS.map(p=>{ const own=SAVE.owned.indexOf(p.c)>=0; return `<div class="sw ${p.c===SAVE.color?"on":""} ${own?"":"lock"}" data-c="${p.c}" title="${p.n}" style="background:${p.c}"></div>`; }).join("")+`<div class="sep"></div>`+PREM.map(p=>{ const own=SAVE.owned.indexOf(p.c)>=0; return `<div class="sw prem ${p.c===SAVE.color?"on":""} ${own?"":"lock"}" data-c="${p.c}" title="${p.n} · 💎 ${p.d}" style="background:${p.c}"></div>`; }).join("");
   const sp=Math.min(100,55+SAVE.up.engine*4.5), hd=Math.min(100,52+SAVE.up.handling*4.8), bo=72;
   byId("garStats").innerHTML=[["TOP SPEED",sp],["HANDLING",hd],["BOOST",bo],["OWNED PAINTS",SAVE.owned.length/PAINTS.length*100]].map(a=>`<div class="stat"><span>${a[0]}</span><div class="b"><i style="width:${a[1]}%"></i></div></div>`).join("");
-  const all=PAINTS.every(p=>SAVE.owned.indexOf(p.c)>=0); byId("spinBtn").classList.toggle("dis",all||spinning); byId("spinBtn").textContent=all?"ALL PAINTS OWNED":"SPIN · 🪙 "+fmt(SPIN_COST);
+  const all=PAINTS.every(p=>SAVE.owned.indexOf(p.c)>=0); byId("spinBtn").classList.toggle("dis",all||spinning); byId("spinBtn").textContent=all?"ALL PAINTS OWNED":"SPIN · 🪙 "+fmt(spinCost());
 }
+let buyPrem="";
 byId("garSw").addEventListener("click",e=>{ const x=e.target.closest(".sw"); if(!x) return; const c=x.dataset.c;
-  if(SAVE.owned.indexOf(c)<0){ toast("LOCKED — WIN THIS COLOR IN THE SPIN",true); return; }
+  if(SAVE.owned.indexOf(c)<0){ const pm=PREM.find(p=>p.c===c);
+    if(pm){ if(buyPrem!==c){ buyPrem=c; toast("TAP AGAIN TO BUY "+pm.n+" · 💎 "+pm.d); setTimeout(()=>{ if(buyPrem===c) buyPrem=""; },3000); return; }
+      buyPrem=""; if(SAVE.diamonds<pm.d){ toast("NEED 💎 "+pm.d+" — OPEN STORE",true); return; } SAVE.diamonds-=pm.d; SAVE.owned.push(c); SAVE.color=c; save(); renderTop(); if(viewer) viewer.setColor(c); if(gviewer) gviewer.setColor(c); renderGarage(); toast("🎉 "+pm.n+" PAINT BOUGHT"); return; }
+    toast("LOCKED — WIN THIS COLOR IN THE SPIN",true); return; }
   SAVE.color=c; save(); if(viewer) viewer.setColor(c); if(gviewer) gviewer.setColor(c); renderGarage(); });
 function drawSpin(){ const cv=byId("spinCv"),x=cv.getContext("2d"),R=cv.width/2,n=PAINTS.length,a=Math.PI*2/n; x.clearRect(0,0,cv.width,cv.height);
   PAINTS.forEach((p,i)=>{ const c0=-Math.PI/2+i*a-a/2, c1=c0+a; x.beginPath(); x.moveTo(R,R); x.arc(R,R,R-4,c0,c1); x.closePath(); x.fillStyle=p.c; x.fill(); x.strokeStyle="#ffb300"; x.lineWidth=5; x.stroke();
@@ -516,8 +545,8 @@ function openGarage(){ if(viewer) viewer.stop(); renderGarage(); byId("spinMsg")
   if(gviewer){ gviewer.setColor(SAVE.color); requestAnimationFrame(()=>gviewer.start()); } }
 byId("spinBtn").addEventListener("click",()=>{
   if(spinning) return; if(PAINTS.every(p=>SAVE.owned.indexOf(p.c)>=0)) return;
-  if(SAVE.coins<SPIN_COST){ toast("NEED 🪙 10,000 — OPEN STORE",true); return; }
-  SAVE.coins-=SPIN_COST; save(); renderTop(); spinning=true; renderGarage();
+  if(SAVE.coins<spinCost()){ toast("NEED 🪙 "+fmt(spinCost())+" — OPEN STORE",true); return; }
+  SAVE.coins-=spinCost(); save(); renderTop(); spinning=true; renderGarage();
   const i=Math.floor(Math.random()*PAINTS.length), jitter=(Math.random()-.5)*30; spinRot+=360*6+((360-(spinRot%360))%360)-i*(360/PAINTS.length)+jitter;
   const cv=byId("spinCv"); cv.style.transform="rotate("+spinRot+"deg)"; byId("spinMsg").textContent="SPINNING...";
   setTimeout(()=>{ spinning=false; const p=PAINTS[i];
@@ -565,12 +594,35 @@ byId("setBody").addEventListener("click",e=>{
   const t=e.target.closest(".tog"); if(t){ const k=t.dataset.t; SAVE.settings[k]=!SAVE.settings[k]; t.classList.toggle("on",SAVE.settings[k]); save(); Snd.refresh(); } });
 byId("setReset").addEventListener("click",()=>{ SAVE.settings=Object.assign({},DEFSET); save(); openSettings(); toast("SETTINGS RESET"); });
 
+
+/* ============================ VIP ============================ */
+const VIP=[null,{c:5000,d:10},{c:20000,d:30},{c:60000,d:80},{c:150000,d:200},{c:400000,d:500}];
+const VIP_NAME=["","BRONZE","SILVER","GOLD","PLATINUM","DIAMOND"];
+const vipLv=()=>SAVE.vip||0, vipMult=()=>1+.2*vipLv(), vipDisc=c=>Math.round(c*(1-.08*vipLv()));
+const PREM=[{n:"GOLD",c:"#ffc83d",d:150},{n:"NEON CYAN",c:"#00e5ff",d:120},{n:"ORANGE",c:"#ff6a00",d:100},{n:"SILVER",c:"#c4ccd4",d:100},{n:"LIME",c:"#9dff00",d:120}];
+const today=()=>new Date().toISOString().slice(0,10);
+function dailyReward(){ const v=vipLv(); return {c:200+v*800,d:v*3}; }
+function openVip(){ renderVip(); openM("mVip"); }
+function renderVip(){ const v=vipLv(), dr=dailyReward(), can=SAVE.lastDaily!==today();
+  byId("vipBody").innerHTML=`<div class="vhero">${v?"👑 YOU ARE <b>VIP "+v+" · "+VIP_NAME[v]+"</b>":"BECOME A VIP DRIVER<b>👑 VIP</b>"}<span>🪙 +${v*20}% ENDLESS COINS · 🔧 −${v*8}% UPGRADE &amp; SPIN COST</span></div>
+  <div class="vtier on" style="border-color:#6cf"><div class="vb">🎁</div><div class="vi">DAILY REWARD<small>🪙 ${fmt(dr.c)}${dr.d?" + 💎 "+dr.d:""} · ONCE A DAY${v?"":" · VIP = BIGGER"}</small></div><button class="btn gold ${can?"":"dis"}" id="vipDaily">${can?"CLAIM":"CLAIMED ✔"}</button></div>`+
+  VIP.map((t,i)=>{ if(!t) return ""; const own=v>=i, nx=v+1===i;
+    return `<div class="vtier ${own?"on":""} ${nx?"next":""}"><div class="vb">${"👑".repeat(Math.min(i,2))||"👑"}</div><div class="vi">VIP ${i} · ${VIP_NAME[i]}<small>+${i*20}% COINS · −${i*8}% COSTS · DAILY 🪙 ${fmt(200+i*800)} + 💎 ${i*3}</small></div>
+    ${own?`<div class="meta" style="color:var(--gold)">ACTIVE ✔</div>`:nx?`<button class="btn gold" data-vipbuy="${i}">🪙 ${fmt(t.c)} + 💎 ${t.d}</button>`:`<div class="meta">🔒 UNLOCK VIP ${i-1} FIRST</div>`}</div>`; }).join("");
+}
+byId("vipBody").addEventListener("click",e=>{
+  if(e.target.closest("#vipDaily")){ if(SAVE.lastDaily===today()) return; const r=dailyReward(); SAVE.coins+=r.c; SAVE.diamonds+=r.d; SAVE.lastDaily=today(); save(); renderTop(); renderVip(); toast("🎁 +"+fmt(r.c)+" 🪙"+(r.d?" +"+r.d+" 💎":"")); return; }
+  const b=e.target.closest("[data-vipbuy]"); if(!b) return; const i=+b.dataset.vipbuy, t=VIP[i];
+  if(SAVE.coins<t.c||SAVE.diamonds<t.d){ toast("NEED 🪙 "+fmt(t.c)+" + 💎 "+t.d+" — OPEN STORE",true); return; }
+  SAVE.coins-=t.c; SAVE.diamonds-=t.d; SAVE.vip=i; save(); renderTop(); renderVip(); toast("👑 VIP "+i+" UNLOCKED!"); });
 /* ============================ SHOP ============================ */
 const PAY_CODE="8409821498";            // secret unlock code (anyone reading the app files can see it)
 const ITEMS=[{id:"coins",ic:"🪙",nm:"Gold Coins",sub:"1,000 coins per pack · 1 AD",ads:1,price:10,give:p=>SAVE.coins+=1000*p},
   {id:"dia",ic:"💎",nm:"Blue Diamonds",sub:"50 diamonds per pack · 2 ADS",ads:2,price:49,give:p=>SAVE.diamonds+=50*p},
   {id:"fuel",ic:"⛽",nm:"Fuel Refill",sub:"+5 fuel per pack · 1 AD",ads:1,price:5,give:p=>SAVE.fuel+=5*p},
-  {id:"coinsxl",ic:"💰",nm:"Mega Coins",sub:"10,000 coins per pack · 5 ADS",ads:5,price:90,give:p=>SAVE.coins+=10000*p}];
+  {id:"coinsxl",ic:"💰",nm:"Mega Coins",sub:"10,000 coins per pack · 5 ADS",ads:5,price:90,give:p=>SAVE.coins+=10000*p},
+  {id:"vault",ic:"🏦",nm:"Coin Vault",sub:"50,000 coins per pack · 20 ADS",ads:20,price:399,give:p=>SAVE.coins+=50000*p},
+  {id:"diaxl",ic:"💠",nm:"Diamond Chest",sub:"300 diamonds per pack · 10 ADS",ads:10,price:249,give:p=>SAVE.diamonds+=300*p}];
 let cart={};
 function openShop(){ cart={}; renderShop(); openM("mShop"); }
 function renderShop(){
@@ -674,7 +726,7 @@ function startRace(o){
     onAgain:()=>{ if(r){ leaveRoom(); Snd.lobby(); show("s4"); } else startRace({bots:bots,fee:fee,noTraffic:o.noTraffic,endless:o.endless}); } });
   if(r){ r.onState=(id,d)=>E.setPeer(id,d); r.onFinish=(id,t)=>E.peerFinish(id,t); r.onBye=id=>E.removePeer(id); }
 }
-function recordEndless(res){ SAVE.coins+=res.coins; if(!SAVE.bestKm||res.km>SAVE.bestKm) SAVE.bestKm=res.km; save(); renderTop(); if(res.coins) toast("🪙 +"+res.coins+" COINS ADDED"); }
+function recordEndless(res){ res.coins=Math.round(res.coins*vipMult()); SAVE.coins+=res.coins; if(!SAVE.bestKm||res.km>SAVE.bestKm) SAVE.bestKm=res.km; save(); renderTop(); if(res.coins) toast("🪙 +"+res.coins+" COINS ADDED"); }
 function recordMatch(res,bots,fee){
   if(fee&&res.win) SAVE.coins+=fee*(res.payers||res.total);
   const before=levelInfo(SAVE.matches).lvl; SAVE.matches++; if(res.win) SAVE.wins++; if(res.place<=3) SAVE.podiums++; if(SAVE.best==null||res.time<SAVE.best) SAVE.best=res.time;
@@ -701,7 +753,7 @@ function goHome(){ if(splashDone) return; splashDone=true; clearTimeout(splashTi
 byId("s2").addEventListener("click",goHome);
 if(window.AndroidBridge){ byId("restoreBtn").style.display=""; byId("restoreBtn").addEventListener("click",()=>AndroidBridge.pickBackup()); }
 /* ============================ FORCED UPDATE ============================ */
-const APP_VER="1.0.0";
+const APP_VER="1.0.1";
 const STORE_PAGE="https://darkrootstore.vercel.app/app.html?id=app_1795971106801_967", STORE_ID="app_1795971106801_967";
 const STORE_API="https://mjhuwxmpbxmqgtfkqvsc.supabase.co/functions/v1/store-api/v1", STORE_KEY="";   // paste the DarkRoot Store API key here
 const vnum=v=>String(v).replace(/^[^\d]*/,"").split(".").map(Number).reduce((a,n,i)=>a+(n||0)/Math.pow(1000,i),0);

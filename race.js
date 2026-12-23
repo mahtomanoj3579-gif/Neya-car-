@@ -202,6 +202,16 @@ function Engine(cv,cfg){
 
   /* ---------------- render ---------------- */
   const segAt=z=>segs[Math.floor(z/segLen)%segs.length];
+  let carY=0,carW=0;
+  function drawShadow(x,y,cw){ ctx.save(); ctx.fillStyle="rgba(0,0,0,.45)"; ctx.beginPath(); ctx.ellipse(x,y,cw*.62,cw*.09,0,0,7); ctx.fill(); ctx.restore(); }
+  function fx(sp){
+    // sun glare
+    const g=ctx.createRadialGradient(W*.72,H*.12,0,W*.72,H*.12,H*.7); g.addColorStop(0,"rgba(255,240,200,.45)"); g.addColorStop(1,"rgba(255,240,200,0)"); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    // vignette
+    const v=ctx.createRadialGradient(W/2,H/2,H*.45,W/2,H/2,H*1.05); v.addColorStop(0,"rgba(0,0,0,0)"); v.addColorStop(1,"rgba(0,0,0,"+(.45+sp*.25)+")"); ctx.fillStyle=v; ctx.fillRect(0,0,W,H);
+    // top/bottom cinematic tint
+    const t=ctx.createLinearGradient(0,H*.7,0,H); t.addColorStop(0,"rgba(0,20,40,0)"); t.addColorStop(1,"rgba(0,20,40,.25)"); ctx.fillStyle=t; ctx.fillRect(0,H*.7,W,H*.3);
+  }
   function render(){
     const st=S(), base=segAt(position), basePct=(position%segLen)/segLen;
     const pSeg=segAt(position+playerZ), pPct=((position+playerZ)%segLen)/segLen, playerY=lerp(pSeg.p1.world.y,pSeg.p2.world.y,pPct);
@@ -239,7 +249,7 @@ function Engine(cv,cfg){
     const steer=autopilot?apSteer:(keys.left?-1:keys.right?1:steerVal);
     const braking=!!(keys.brake||ptr.brake);
     const rpm=clamp(.18+((sp*5)%1)*.7+(sp>0?.06:0)+((keys.gas||ptr.gas)?.08:0),0,1);
-    if(view===0&&!(boom&&boom.t>.08)&&!(invul>0&&frame%8<4)){ const bob=Math.sin(frame*.7)*sp*1.5, a=pSeg.p1.screen, b2=pSeg.p2.screen, ry=lerp(a.y,b2.y,pPct), sc=lerp(a.scale,b2.scale,pPct), cw=Math.max(W*.1,Math.min(W*.22,sc*roadW*W/2*.24)); drawMustang(W/2,Math.min(H*.9,ry)+bob,cw,cfg.color||"#e10600",steer*.2,steer*.025,braking); }
+    if(view===0&&!(boom&&boom.t>.08)&&!(invul>0&&frame%8<4)){ const sc=lerp(pSeg.p1.screen.scale,pSeg.p2.screen.scale,pPct), cwT=Math.max(W*.1,Math.min(W*.22,sc*roadW*W/2*.24)); carW+=(cwT-carW)*.1; const cw=carW; carY+=(H*.84-carY)*.2; drawShadow(W/2,carY+cw*.02,cw); drawMustang(W/2,carY,cw,cfg.color||"#e10600",steer*.2,steer*.025,braking); }
     else if(view===2) drawHood();
     if(boom){ const t=boom.t, cx=W/2, cy=view===0?H*.66:H*.6; if(t<.12){ ctx.fillStyle="rgba(255,255,255,"+(1-t/.12)+")"; ctx.fillRect(0,0,W,H); }
       for(let i=0;i<7;i++){ const a=i*.9+1, r=H*(.05+t*.34)*(.6+(i%3)*.25), ox=Math.cos(a)*r*.7, oy=Math.sin(a)*r*.35-t*H*.1; const al=Math.max(0,1-t/1.7);
@@ -248,6 +258,7 @@ function Engine(cv,cfg){
       boom.p.forEach(p=>{ const px=cx+p.vx*t*W*.5, py=cy+p.vy*t*H*.5+4.5*t*t*H*.5; ctx.fillStyle=p.c; ctx.fillRect(px,py,p.s,p.s); }); }
     if(sparks.length){ ctx.fillStyle="#ffd54a"; sparks.forEach(p=>{ ctx.fillRect(p.x,p.y,3,3); }); }
     ctx.restore();
+    fx(sp);
     if(view===1){ drawCockpit(sp,rpm,steer); } else if(mode==="race"){ drawGauges(sp,rpm); }
     if(st.fps&&mode==="race"){ ctx.fillStyle="#0f0"; ctx.font="700 14px monospace"; ctx.textAlign="left"; ctx.fillText(fps+" FPS",W*.09,H*.1); }
   }
@@ -255,6 +266,7 @@ function Engine(cv,cfg){
   /* ---------------- logic ---------------- */
   let apSteer=0;
   function reset(){
+    carY=H*.84; carW=W*.16;
     buildTrack(); makeTraffic();
     const nm=(names.length||(cfg.peersInit&&cfg.peersInit.length))?names:(cfg.noBotsDefault?[]:["RIVAL-X","NEON-7","GHOST"]);
     const nPeers=(cfg.peersInit||[]).length, N=Math.min(20,nm.length+nPeers+1), me0=gridSlot(N-1);
