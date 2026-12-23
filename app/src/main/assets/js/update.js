@@ -1,6 +1,6 @@
 "use strict";
 /* ============================ FORCED UPDATE ============================ */
-const APP_VER="1.0.2";
+const APP_VER="1.0.1";
 const STORE_PAGE="https://darkrootstore.vercel.app/app.html?id=app_1795971106801_967", STORE_ID="app_1795971106801_967";
 const STORE_API="https://mjhuwxmpbxmqgtfkqvsc.supabase.co/functions/v1/store-api/v1", STORE_KEY="";   // paste the DarkRoot Store API key here
 const vnum=v=>String(v).replace(/^[^\d]*/,"").split(".").map(Number).reduce((a,n,i)=>a+(n||0)/Math.pow(1000,i),0);

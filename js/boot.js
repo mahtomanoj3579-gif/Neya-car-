@@ -1,7 +1,7 @@
 "use strict";
 /* ============================ BOOT ============================ */
 renderTop();
-if(window.Car3D&&Car3D.ok){ viewer=Car3D.createViewer(byId("carCv")); if(viewer){ viewer.setColor(SAVE.color); viewer.dist=12.4; } }
+if(window.Car3D&&Car3D.ok){ viewer=Car3D.createViewer(byId("carCv")); if(viewer){ viewer.setColor(SAVE.color); viewer.setModel(SAVE.car||"mustang"); viewer.dist=12.4; } }
 try{ BypassRace.attract(byId("fxLoad")); }catch(e){ console.warn(e); }
 (function loading(){
   const DURATION=10000,t0=Date.now(),fill=byId("loadFill"),txt=byId("loadTxt");

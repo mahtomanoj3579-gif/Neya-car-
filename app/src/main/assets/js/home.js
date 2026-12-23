@@ -18,7 +18,7 @@ byId("panelUpg").addEventListener("click",e=>{ const b=e.target.closest("[data-u
 function selectSide(k){
   if(k==="store"){ openShop(); return; } if(k==="friends"){ openFriends(); return; } if(k==="garage"){ openGarage(); return; }
   side=(side===k)?"home":k; const h=side==="home"; $$(".side").forEach(x=>x.classList.toggle("on",x.dataset.side===side));
-  byId("carCv").classList.toggle("hide",!h); byId("carImg").classList.toggle("hide",!h||curCar().id==="mustang"); byId("showroom").classList.toggle("hide",!h); byId("beam").classList.toggle("hide",!h);
+  byId("carCv").classList.toggle("hide",!h); byId("showroom").classList.toggle("hide",!h); byId("beam").classList.toggle("hide",!h);
   byId("panelTrophy").classList.toggle("hide",side!=="trophy"); byId("panelUpg").classList.toggle("hide",side!=="upgrades"); byId("panelBack").classList.toggle("hide",h);
   if(viewer){ if(h) viewer.start(); else viewer.stop(); }
 }

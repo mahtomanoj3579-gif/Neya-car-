@@ -25,7 +25,7 @@
     <div class="devbox">DEVELOPER: <b class="hi">राजा बाबू कुमार</b></div>
     <div class="presents">CAR RACING</div>
     <div class="logo-wrap"><img id="studioLogo" src="logo.png" alt="Car racing"></div>
-    <div class="sbar">LOADING ASSETS... v1.0.2<div class="b"><i id="splashFill"></i></div></div>
+    <div class="sbar">LOADING ASSETS... v1.0.1<div class="b"><i id="splashFill"></i></div></div>
   </section>
 
   <!-- ============ SCREEN 3 : HOME ============ -->
@@ -35,7 +35,7 @@
     <div class="showroom" id="showroom">
       <div class="pedestal"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div></div>
     </div>
-    <canvas id="carCv"></canvas><img id="carImg" class="hide" alt="">
+    <canvas id="carCv"></canvas>
     <div class="topbar" data-topbar="home"></div>
     <nav class="sidebar">
       <div class="side glass" data-side="garage"><div class="ic">🏎️</div>GARAGE</div>
@@ -115,7 +115,7 @@
     <div class="actions" style="margin-top:1vh"><button class="btn ghost" id="restoreBtn" style="display:none">⟲ RESTORE OLD DATA (BACKUP FILE)</button></div></div></div>
 
   <div class="modal" id="mGarage"><div class="panel" style="width:min(150vh,96%)"><div class="x" data-close="mGarage">✕</div><h3>🏎️ GARAGE</h3>
-    <div class="gar"><div class="gl"><canvas id="garCv"></canvas><img id="garImg" class="hide" alt=""><div class="carrow" id="garCars"></div><div class="gsw" id="garSw"></div>
+    <div class="gar"><div class="gl"><canvas id="garCv"></canvas><div class="carrow" id="garCars"></div><div class="gsw" id="garSw"></div>
       <div id="garStats"></div></div>
       <div class="gr"><div class="meta" style="margin-bottom:1.4vh">PAINT SPIN — WIN NEW COLORS</div>
         <div class="spinbox"><div class="spinptr"></div><canvas id="spinCv" width="500" height="500"></canvas><div class="spinhub">🎨</div></div>
@@ -150,6 +150,7 @@
 
 <script src="car_data.js"></script>
 <script src="car3d.js"></script>
+<script src="cars3d.js"></script>
 <script src="race.js"></script>
 <script src="net.js"></script>
 <script src="js/core.js"></script>

@@ -33,6 +33,10 @@ let IDX = new Uint16Array(bin.buffer.slice(nv*9,nv*9+nt*6));
   D.meta.push({g:"tail",v:16,t:I.length/3,vo:nv,to:nt});
 })();
 
+const MODELS={ mustang:{POS:POS,NOR:NOR,IDX:IDX,meta:D.meta,q:D.q,cx:.1,cy:1.25,cz:.2,sw:.56,sb:.88} };
+out.models=MODELS;
+out.register=function(id,m){ MODELS[id]=m; };
+
 /* ---- materials ---- */
 const MAT = {
   paint:  {c:[.8,.05,.05], spec:1.0, shin:110, refl:.55, emis:0},
@@ -48,7 +52,11 @@ const MAT = {
   metal:  {c:[.25,.27,.3], spec:.8, shin:50, refl:.6, emis:0},
   disc:   {c:[.5,.5,.52], spec:.6, shin:40, refl:.5, emis:0},
   caliper:{c:[.8,.04,.04], spec:.5, shin:40, refl:.2, emis:0},
-  tail:   {c:[1,.05,.08], spec:.3, shin:30, refl:.1, emis:1.0}
+  tail:   {c:[1,.05,.08], spec:.3, shin:30, refl:.1, emis:1.0},
+  tailr:  {c:[.55,.02,.04], spec:.5, shin:60, refl:.2, emis:.7},
+  gold:   {c:[.9,.62,.15], spec:1.0, shin:80, refl:.9, emis:0},
+  lightY: {c:[1,.8,.1], spec:0, shin:1, refl:0, emis:1.3},
+  trim:   {c:[.12,.12,.13], spec:.3, shin:20, refl:.1, emis:0}
 };
 
 /* ---- tiny matrix helpers (column-major) ---- */
@@ -88,33 +96,39 @@ function Renderer(canvas, opts){
   if(!gl.getProgramParameter(p,gl.LINK_STATUS)) throw new Error("link");
   this.p=p; gl.useProgram(p);
   this.u={}; ["uVP","uM","uQ","uCol","uCam","uSpec","uShin","uRefl","uEmis"].forEach(n=>this.u[n]=gl.getUniformLocation(p,n));
-  const bp=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,bp); gl.bufferData(gl.ARRAY_BUFFER,POS,gl.STATIC_DRAW);
-  const aP=gl.getAttribLocation(p,"aP"); gl.enableVertexAttribArray(aP); gl.vertexAttribPointer(aP,3,gl.SHORT,false,0,0);
-  const bn=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,bn); gl.bufferData(gl.ARRAY_BUFFER,NOR,gl.STATIC_DRAW);
-  const aN=gl.getAttribLocation(p,"aN"); gl.enableVertexAttribArray(aN); gl.vertexAttribPointer(aN,3,gl.BYTE,true,0,0);
-  const bi=gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,bi); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,IDX,gl.STATIC_DRAW);
+  this.aP=gl.getAttribLocation(p,"aP"); this.aN=gl.getAttribLocation(p,"aN"); gl.enableVertexAttribArray(this.aP); gl.enableVertexAttribArray(this.aN); this.bufs={};
   gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
 }
+Renderer.prototype.bind=function(id){
+  const gl=this.gl, m=MODELS[id]||MODELS.mustang; let b=this.bufs[id];
+  if(!b){ b={p:gl.createBuffer(),n:gl.createBuffer(),i:gl.createBuffer()};
+    gl.bindBuffer(gl.ARRAY_BUFFER,b.p); gl.bufferData(gl.ARRAY_BUFFER,m.POS,gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER,b.n); gl.bufferData(gl.ARRAY_BUFFER,m.NOR,gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.i); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,m.IDX,gl.STATIC_DRAW); this.bufs[id]=b; }
+  gl.bindBuffer(gl.ARRAY_BUFFER,b.p); gl.vertexAttribPointer(this.aP,3,gl.SHORT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,b.n); gl.vertexAttribPointer(this.aN,3,gl.BYTE,true,0,0);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.i); return m; };
 Renderer.prototype.draw=function(o){
   // o: {color, yaw, pitch, roll, dist, fov, camY, braking}
   const gl=this.gl, u=this.u, c=this.canvas;
+  const mdl0=this.bind(o.model||"mustang"), meta=mdl0.meta;
   gl.viewport(0,0,c.width,c.height); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  const cx=0.1, cy=1.25, cz=0.2;
+  const cx=mdl0.cx, cy=mdl0.cy, cz=mdl0.cz;
   const mdl=M.model(o.yaw||0,o.pitch||0,o.roll||0,cx,cy,cz);
   const dist=o.dist||16, el=o.elev||0.18;
   const eye=[0,Math.sin(el)*dist,Math.cos(el)*dist];
   const vp=M.mul(M.persp((o.fov||30)*Math.PI/180,c.width/c.height,1,80),M.look(eye,[0,0,0],[0,1,0]));
   gl.uniformMatrix4fv(u.uVP,false,vp); gl.uniformMatrix4fv(u.uM,false,mdl);
-  gl.uniform1f(u.uQ,1/D.q); gl.uniform3fv(u.uCam,eye);
+  gl.uniform1f(u.uQ,1/mdl0.q); gl.uniform3fv(u.uCam,eye);
   const paint=hex(o.color||"#e10600");
-  D.meta.forEach(g=>{
+  meta.forEach(g=>{
     if(g.g==="tail") return;
     const m=MAT[g.g]||MAT.metal; const col=(g.g==="paint")?paint:m.c;
     gl.uniform3fv(u.uCol,col); gl.uniform1f(u.uSpec,m.spec); gl.uniform1f(u.uShin,m.shin); gl.uniform1f(u.uRefl,m.refl); gl.uniform1f(u.uEmis,m.emis);
     gl.drawElements(gl.TRIANGLES,g.t*3,gl.UNSIGNED_SHORT,g.to*3*2);
   });
-  if(o.rear){ // glowing tail-light bars, drawn on top (rear view only)
-    const g=D.meta.find(x=>x.g==="tail"), m=MAT.tail;
+  if(o.rear&&meta.find(x=>x.g==="tail")){ // glowing tail-light bars, drawn on top (rear view only)
+    const g=meta.find(x=>x.g==="tail"), m=MAT.tail;
     gl.disable(gl.DEPTH_TEST);
     gl.uniform3fv(u.uCol,o.braking?[1,.12,.15]:[.75,.03,.06]); gl.uniform1f(u.uSpec,0); gl.uniform1f(u.uShin,1); gl.uniform1f(u.uRefl,0); gl.uniform1f(u.uEmis,o.braking?1.5:.9);
     gl.drawElements(gl.TRIANGLES,g.t*3,gl.UNSIGNED_SHORT,g.to*3*2);
@@ -125,10 +139,10 @@ Renderer.prototype.draw=function(o){
 /* ---- showroom turntable viewer ---- */
 out.createViewer=function(canvas){
   let r; try{ r=new Renderer(canvas); }catch(e){ console.warn("Car3D viewer:",e); return null; }
-  const v={ color:out.color, yaw:0.6, auto:true, running:false, raf:0, last:0, dist:15.5, elev:.2,
-    setColor(c){ this.color=c; },
+  const v={ color:out.color, yaw:0.6, auto:true, running:false, raf:0, last:0, dist:15.5, elev:.2, model:"mustang",
+    setColor(c){ this.color=c; }, setModel(m){ this.model=m; },
     resize(){ const s=Math.min(window.devicePixelRatio||1,1.5); const w=Math.max(64,Math.round(canvas.clientWidth*s)), h=Math.max(64,Math.round(canvas.clientHeight*s)); if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;} },
-    start(){ if(this.running) return; this.running=true; this.last=performance.now(); const loop=t=>{ if(!this.running) return; const dt=(t-this.last)/1000; this.last=t; if(this.auto) this.yaw+=dt*0.7; this.resize(); r.draw({color:this.color,yaw:this.yaw,pitch:0,dist:this.dist,elev:this.elev,fov:28}); this.raf=requestAnimationFrame(loop); }; this.raf=requestAnimationFrame(loop); },
+    start(){ if(this.running) return; this.running=true; this.last=performance.now(); const loop=t=>{ if(!this.running) return; const dt=(t-this.last)/1000; this.last=t; if(this.auto) this.yaw+=dt*0.7; this.resize(); r.draw({model:this.model,color:this.color,yaw:this.yaw,pitch:0,dist:this.dist,elev:this.elev,fov:28}); this.raf=requestAnimationFrame(loop); }; this.raf=requestAnimationFrame(loop); },
     stop(){ this.running=false; cancelAnimationFrame(this.raf); }
   };
   // drag to rotate
@@ -144,16 +158,27 @@ out.createViewer=function(canvas){
 let sprR=null, sprCv=null;
 out.sprite=function(o){
   if(!sprR){ try{ sprCv=document.createElement("canvas"); sprCv.width=520; sprCv.height=300; sprR=new Renderer(sprCv,{keep:true}); }catch(e){ out.ok=false; return null; } }
-  sprR.draw({rear:true,braking:o.braking,color:o.color,yaw:(o.yaw||0),pitch:o.pitch||0,roll:o.roll||0,dist:o.dist||11.5,elev:o.elev||.2,fov:30});
+  sprR.draw({model:o.model,rear:true,braking:o.braking,color:o.color,yaw:(o.yaw||0),pitch:o.pitch||0,roll:o.roll||0,dist:o.dist||11.5,elev:o.elev||.2,fov:30});
   return sprCv;
 };
 const cache={};
-out.spriteCached=function(color){
-  if(cache[color]) return cache[color];
-  const s=out.sprite({color:color}); if(!s) return null;
+out.spriteCached=function(color,model){ model=model||"mustang"; const ck=model+color;
+  if(cache[ck]) return cache[ck];
+  const s=out.sprite({color:color,model:model}); if(!s) return null;
   const c=document.createElement("canvas"); c.width=s.width; c.height=s.height; c.getContext("2d").drawImage(s,0,0);
-  return cache[color]=c;
+  return cache[ck]=c;
 };
+/* 3/4 view thumbnail (data URL) */
+const thumbs={};
+out.thumb=function(model,color){ const k=model+color; if(thumbs[k]) return thumbs[k];
+  if(!sprR) out.sprite({model:model,color:color}); if(!sprR) return "";
+  sprR.draw({model:model,color:color,yaw:.62,pitch:0,dist:out.thumbDist||17,elev:.16,fov:30}); return thumbs[k]=sprCv.toDataURL("image/png"); };
+/* measured sprite geometry (fraction of body width / ground line) */
+out.sprInfo=function(model,color){ const m=MODELS[model||"mustang"]; if(m.sw) return m;
+  const c=out.spriteCached(color||"#e10600",model); if(!c) return {sw:.56,sb:.88};
+  const d=c.getContext("2d").getImageData(0,0,c.width,c.height).data; let x0=c.width,x1=0,y1=0;
+  for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++) if(d[(y*c.width+x)*4+3]>40){ if(x<x0)x0=x; if(x>x1)x1=x; if(y>y1)y1=y; }
+  m.sw=Math.max(.3,(x1-x0)/c.width); m.sb=(y1+1)/c.height; return m; };
 out.ok=true;
 return out;
 })();

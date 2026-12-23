@@ -19,6 +19,7 @@ function drawSpin(){ const cv=byId("spinCv"),x=cv.getContext("2d"),R=cv.width/2,
     x.save(); x.translate(R,R); x.rotate(i*a); x.fillStyle=(p.n==="WHITE"||p.n==="YELLOW"||p.n==="PINK")?"#111":"#fff"; x.font="900 30px Arial"; x.textAlign="center"; x.fillText(p.n,0,-R*.64); x.restore(); }); }
 function openGarage(){ if(viewer) viewer.stop(); renderGarage(); byId("spinMsg").textContent=""; openM("mGarage");
   if(!gviewer&&window.Car3D&&Car3D.ok){ gviewer=Car3D.createViewer(byId("garCv")); if(gviewer) gviewer.dist=11.8; }
+  applyCar();
   if(gviewer){ gviewer.setColor(SAVE.color); requestAnimationFrame(()=>gviewer.start()); } }
 byId("spinBtn").addEventListener("click",()=>{
   if(spinning) return; if(PAINTS.every(p=>SAVE.owned.indexOf(p.c)>=0)) return;
