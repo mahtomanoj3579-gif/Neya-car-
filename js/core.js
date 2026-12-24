@@ -24,7 +24,7 @@ let toastT; function toast(msg,bad){ const t=byId("toast"); t.textContent=msg; t
 let gviewer=null;
 const openM=id=>byId(id).classList.add("show"), closeM=id=>{ byId(id).classList.remove("show"); if(id==="mGarage"&&gviewer) gviewer.stop(); if(id==="mProf"&&typeof pviewer!=="undefined"&&pviewer) pviewer.stop(); };
 function topbarHTML(full){ const L=levelInfo(SAVE.matches);
-  return (full?`<div class="profile glass" data-act="profile"><div class="avatar ${vipLv()?"vip":""}">🧑‍🚀</div><div class="pinfo"><div class="pname ${vipLv()?"vip":""}">${vipLv()?"👑 ":""}${meName()}${meName().length<=9?"<em>[BYP]</em>":""}</div>
+  return (full?`<div class="profile glass" data-act="profile"><div class="avatar ${vipLv()?"vip":""}">🧑‍🚀</div><div class="pinfo"><div class="pname ${vipLv()?"vip":""}">${vipLv()?"👑 ":""}${meName()}${vbHTML(SAVE.vb)}<em>${SAVE.club?"["+esc(SAVE.club)+"]":""}</em></div>
     <div class="lvl">LV ${L.lvl}<div class="xp"><i style="width:${L.cur/L.need*100}%"></i></div><span>${L.cur}/${L.need}</span></div></div></div>`:`<div></div>`)+
   `<div class="right"><div class="vipchip" data-act="vip">👑 ${vipLv()?"VIP "+vipLv():"VIP"}${SAVE.lastDaily!==today()?" 🎁":""}</div><div class="cur glass"><span class="ic">🪙</span>${fmt(SAVE.coins)}<span class="plus" data-act="shop">+</span></div>
    <div class="cur glass"><span class="ic">💎</span>${fmt(SAVE.diamonds)}<span class="plus" data-act="shop">+</span></div>
@@ -50,3 +50,6 @@ function show(id){
   const P=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2+.6,s:Math.random()*.0009+.0003,c:Math.random()>.5?"0,255,136":"0,229,255"}));
   window.__fx2=v=>{ on=v; if(v) draw(); };
   function draw(){ if(!on) return; x.clearRect(0,0,c.width,c.height); P.forEach(p=>{ p.y-=p.s*1.4; if(p.y<0){p.y=1;p.x=Math.random()} x.beginPath(); x.arc(p.x*c.width,p.y*c.height,p.r,0,7); x.fillStyle="rgba("+p.c+",.8)"; x.fill(); }); requestAnimationFrame(draw); } })();
+
+/* V-Badge: switched ON/OFF per player from the Game Control app (users/<id>/vbadge) */
+function vbHTML(on){ return on?'<b class="vbadge" title="Verified">✔</b>':""; }

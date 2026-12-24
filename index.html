@@ -7,15 +7,17 @@
 <title>Car Racing</title>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/profile.css">
+<link rel="stylesheet" href="css/winter.css">
 </head>
 <body>
 <div id="stage">
+  <canvas id="snow"></canvas>
 
   <!-- ============ SCREEN 1 : LOADING (cockpit road view) ============ -->
   <section class="screen active" id="s1">
     <canvas id="fxLoad"></canvas><div class="shade"></div>
     <div class="devbox">DEVELOPER: <b class="hi">राजा बाबू कुमार</b></div>
-    <div class="title"><span>BYPASS</span> RACING<small>ONLINE MULTIPLAYER</small></div>
+    <div class="title"><span>CAR</span> RACING<small>WINTER EDITION</small></div>
     <div class="loadwrap"><div class="loadtxt" id="loadTxt">LOADING... 0%</div><div class="bar"><div class="fill" id="loadFill"></div></div></div>
     <div class="credit">DEVELOPED BY <b>RAJA BABU KUMAR</b> · <span class="hi">राजा बाबू कुमार</span></div>
   </section>
@@ -39,16 +41,25 @@
     <canvas id="carCv"></canvas>
     <div class="topbar" data-topbar="home"></div>
     <nav class="sidebar">
+      <div class="side glass" data-side="friends"><div class="ic">➕</div>ADD FRIEND</div>
+      <div class="side glass" data-side="store"><div class="ic">🛒</div>STORE<em class="hot">WINTER SALE</em></div>
       <div class="side glass" data-side="garage"><div class="ic">🏎️</div>GARAGE</div>
-      <div class="side glass" data-side="upgrades"><div class="ic">🔧</div>UPGRADES</div>
-      <div class="side glass" data-side="store"><div class="ic">🛒</div>STORE</div>
-      <div class="side glass" data-side="trophy"><div class="ic">🏆</div>TROPHY</div>
-      <div class="side glass" data-side="friends"><div class="ic">👥</div>FRIENDS</div>
+      <div class="side glass" data-side="inventory"><div class="ic">🎒</div>INVENTORY</div>
+      <div class="side glass" data-side="upgrades"><div class="ic">🔧</div>TUNING</div>
+      <div class="side glass" data-side="guild"><div class="ic">🛡️</div>GUILD</div>
     </nav>
+    <nav class="sidebar sbR">
+      <div class="side glass" data-side="trophy"><div class="ic">🎁</div>EVENTS<em class="hot">WINTER FEST</em></div>
+      <div class="side glass" data-side="mail"><div class="ic">✉️</div>MAIL</div>
+      <div class="side glass" data-side="board"><div class="ic">🏆</div>LEADERBOARD</div>
+      <div class="side glass" data-side="pass"><div class="ic">❄️</div>FROST PASS</div>
+    </nav>
+    <div class="chatbar glass"><span>💬</span><b id="chatTxt">GLOBAL: WELCOME TO THE SNOW TRACK!</b><i id="micB">🎤</i><i id="spkB">🎧</i></div>
+    <div class="modecard glass"><div class="mh">MODE SELECT</div><div class="mn">CS TEAM RACE · 4v4</div><div class="mimg"></div><button class="btn sm" id="modeChange">CHANGE</button></div>
     <div class="cpanel hide" id="panelTrophy"></div>
     <div class="cpanel hide" id="panelUpg"></div>
     <div class="pback hide" id="panelBack" style="left:17.6vh;top:13.6vh;z-index:30">◀ BACK TO HOME</div>
-    <div class="playzone"><div class="sm">MULTIPLAYER LOBBY</div><button class="btn playbtn" id="playNow">PLAY NOW</button><div class="sm2">RACE</div></div>
+    <div class="playzone"><div class="sm">RANKED RACE</div><button class="btn playbtn" id="playNow">START</button></div>
   </section>
 
   <!-- ============ SCREEN 4 : GAME MODE ============ -->
@@ -58,12 +69,12 @@
     <div class="topbar" data-topbar="mode"></div>
     <div class="h4">CHOOSE GAME MODE</div>
     <div class="cards">
-      <div class="card c1"><h2>OFFLINE · ENDLESS</h2><div class="big">🏁</div><div class="sub">ENDLESS ROAD · NEVER ENDS · FREE</div><div class="pts">🪙 COLLECT GOLD COINS<br>🚗 MORE ENEMY CARS AS YOU GO<br>💥 CRASH = BLAST = GAME OVER<br>✔ COINS GO TO YOUR WALLET</div><button class="btn cyan" id="playOffline">PLAY OFFLINE</button></div>
-      <div class="card c2"><h2>ONLINE ARENA</h2><div class="big">🏆</div><div class="sub">RACE vs OTHER DRIVERS · WIN COINS</div>
+      <div class="card c1"><h2>OFFLINE MODE</h2><div class="big">🏁</div><div class="sub">NO INTERNET · PRACTICE · ENDLESS ROAD</div><div class="pts">🪙 COLLECT GOLD COINS<br>🚗 MORE ENEMY CARS AS YOU GO<br>💥 CRASH = BLAST = GAME OVER<br>✔ COINS GO TO YOUR WALLET</div><button class="btn cyan" id="playOffline">PLAY OFFLINE</button></div>
+      <div class="card c2"><h2>CS TEAM RACE 4v4</h2><div class="big">🏆</div><div class="sub">ROUND-BASED SPEED BATTLE · WIN COINS</div>
         <div class="lbl">TOTAL CARS</div><div class="chips" id="arenaN"><div class="chip active" data-v="4">4</div><div class="chip" data-v="5">5</div><div class="chip" data-v="10">10</div><div class="chip" data-v="20">20</div></div>
         <div class="lbl">ENTRY STAKE 🪙</div><div class="chips" id="arenaFee"><div class="chip active" data-v="0">FREE</div><div class="chip" data-v="1500">1500</div><div class="chip" data-v="2000">2000</div><div class="chip" data-v="5000">5000</div></div>
         <div class="pts" id="arenaInfo" style="color:#ffc933;margin-top:1.4vh"></div><button class="btn" id="playArena" style="background:linear-gradient(#ffe08a,#ffb300 45%,#b37a00);box-shadow:0 .7vh 0 #6b4a00,0 0 14px #ffb300">PLAY ARENA</button></div>
-      <div class="card c3"><h2>FRIENDS / CUSTOM</h2><div class="big" style="font-size:5.6vh">👥</div><div class="sub">PLAY WITH FRIENDS · OPTIONAL BOTS · NO TRAFFIC</div>
+      <div class="card c3"><h2>CUSTOM ROOM</h2><div class="big" style="font-size:5.6vh">👥</div><div class="sub">PLAY WITH FRIENDS · OPTIONAL BOTS · NO TRAFFIC</div>
         <button class="btn sm" id="openMake">➕ CREATE ROOM (GIVE CODE)</button>
         <button class="btn cyan sm bigcard" id="openJoin">🔑 JOIN ROOM (ENTER CODE)</button></div>
     </div>
@@ -92,6 +103,7 @@
     <canvas id="raceCv"></canvas>
     <div id="raceExit" class="rbtn glass">✕</div><div id="racePauseBtn" class="rbtn glass">⏸</div><div id="raceMusicBtn" class="rbtn glass">🎵</div>
     <div id="songPick" class="glass"></div>
+    <div id="raceVb" class="vbtag" style="display:none"><b class="vbadge">✔</b> <span id="raceVbN"></span></div>
     <div class="rhud rtop"><span id="racePos">1/4</span><span id="raceTime">00:00.0</span></div>
     <div id="raceProg"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="rhud rspeed"><span id="raceSpeed">0</span><small id="raceUnit">KM/H</small></div>
@@ -198,6 +210,7 @@
 <script src="js/raceui.js"></script>
 <script src="js/update.js"></script>
 <script src="js/profile.js"></script>
+<script src="js/snow.js"></script>
 <script src="js/gate.js"></script>
 
 </body>

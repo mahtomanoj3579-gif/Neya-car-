@@ -204,12 +204,12 @@ public class MainActivity extends Activity {
         runOnUiThread(() -> {
             if (adStarted || adEnded) return;
             adStarted = true;
-            adLeft = 20;
+            adLeft = 30;
             adH.post(new Runnable() {
                 @Override public void run() {
                     if (adEnded) return;
-                    if (adLeft <= 0) { adFinished = true; adHead.setText("AD DONE - tap CLOSE to claim reward"); if (adClose != null) { adClose.setAlpha(1f); adClose.setText("  X CLOSE & CLAIM  "); } return; }
-                    adHead.setText("AD PLAYING... " + adLeft + "s  (close unlocks after 20s)");
+                    if (adLeft <= 0) { adFinished = true; adHead.setText("AD DONE - tap CANCEL to claim reward"); if (adClose != null) { adClose.setVisibility(View.VISIBLE); adClose.setAlpha(1f); adClose.setText("  X CANCEL  "); } return; }
+                    adHead.setText("AD PLAYING... " + adLeft + "s  (CANCEL button appears after 30s)");
                     adLeft--;
                     adH.postDelayed(this, 1000);
                 }
@@ -284,7 +284,7 @@ public class MainActivity extends Activity {
         close.setText("  X CLOSE  ");
         close.setTextColor(Color.parseColor("#ff6b86"));
         close.setTextSize(15);
-        close.setAlpha(0.3f);
+        close.setAlpha(1f); close.setVisibility(View.INVISIBLE);
         adClose = close;
         close.setOnClickListener(v -> { if (adFinished) adResult("ok"); });
         bar.addView(close);

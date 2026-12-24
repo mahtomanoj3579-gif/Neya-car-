@@ -16,7 +16,7 @@ byId("panelUpg").addEventListener("click",e=>{ const b=e.target.closest("[data-u
   if(lv>=UP_MAX) return; if(SAVE.coins<cs.c){ toast("NOT ENOUGH COINS — OPEN STORE",true); return; } if(SAVE.diamonds<cs.d){ toast("NEED 💎 "+cs.d+" DIAMONDS — OPEN STORE",true); return; }
   SAVE.coins-=cs.c; SAVE.diamonds-=cs.d; SAVE.up[k]++; save(); renderTop(); toast("UPGRADED! LV "+SAVE.up[k]); });
 function selectSide(k){
-  if(k==="store"){ openShop(); return; } if(k==="friends"){ openFriends(); return; } if(k==="garage"){ openGarage(); return; }
+  if(k==="store"){ openShop(); return; } if(k==="inventory"){ openGarage(); return; } if(k==="guild"){ openProfile("me"); return; } if(k==="mail"){ toast("NO NEW MAIL"); return; } if(k==="board"){ openProfile("top"); return; } if(k==="pass"){ openVip(); return; } if(k==="friends"){ openFriends(); return; } if(k==="garage"){ openGarage(); return; }
   side=(side===k)?"home":k; const h=side==="home"; $$(".side").forEach(x=>x.classList.toggle("on",x.dataset.side===side));
   byId("carCv").classList.toggle("hide",!h); byId("showroom").classList.toggle("hide",!h); byId("beam").classList.toggle("hide",!h);
   byId("panelTrophy").classList.toggle("hide",side!=="trophy"); byId("panelUpg").classList.toggle("hide",side!=="upgrades"); byId("panelBack").classList.toggle("hide",h);
@@ -24,3 +24,7 @@ function selectSide(k){
 }
 $$(".side").forEach(s=>s.addEventListener("click",()=>selectSide(s.dataset.side)));
 byId("panelBack").addEventListener("click",()=>{ if(side!=="home") selectSide(side); });
+
+byId("modeChange").addEventListener("click",()=>show("s4"));
+byId("micB").addEventListener("click",e=>{ e.target.classList.toggle("off"); e.target.textContent=e.target.classList.contains("off")?"🔇":"🎤"; });
+byId("spkB").addEventListener("click",e=>{ e.target.classList.toggle("off"); e.target.style.opacity=e.target.classList.contains("off")?.4:1; });

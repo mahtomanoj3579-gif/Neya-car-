@@ -28,3 +28,6 @@ byId("backBtn").addEventListener("click",()=>show("s3"));
 byId("playOffline").addEventListener("click",()=>startRace({endless:true}));
 byId("playArena").addEventListener("click",()=>{ if(arenaFee&&SAVE.coins<arenaFee){ toast("NOT ENOUGH COINS — OPEN STORE",true); return; }
   const pool=BOT_POOL.slice().sort(()=>Math.random()-.5); startRace({bots:pool.slice(0,arenaN-1),fee:arenaFee}); });
+
+/* V-Badge nameplate on the race HUD */
+setInterval(()=>{ const e=byId("raceVb"); if(!e) return; const on=!!SAVE.vb; e.style.display=on?"flex":"none"; if(on) byId("raceVbN").textContent=meName(); },1500);

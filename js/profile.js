@@ -29,20 +29,20 @@ function copyText(t){ try{ if(navigator.clipboard&&navigator.clipboard.writeText
 
 function openProfile(mode){ PF.mode=mode||"me"; PF.tab="stats"; openM("mProf"); loadProfile(); }
 async function loadProfile(){
-  const own=PF.mode==="me"; PF.rank=0; PF.likes=0; PF.champ=null;
+  const own=PF.mode==="me"; PF.vb=false; PF.rank=0; PF.likes=0; PF.champ=null;
   PF.p=own?ownProfile():null; if(own) renderProfile(); else byId("pfName").textContent="LOADING…";
   if(!GATE_ON){ if(!own){ PF.p=ownProfile(); renderProfile(); toast("ONLINE LEADERBOARD NOT SET",true); } return; }
   try{ const top=await boardTop(50);
     if(own){ const i=GU?top.findIndex(t=>t.key===GU.key):-1; PF.rank=i>=0?i+1:(top.length>=50?51:top.length+1); PF.likes=i>=0?top[i].likes:0;
       if(i<0&&GU){ try{ const r=await fetch(gBase()+"/board/"+encodeURIComponent(GU.key)+"/likes.json"); const l=await r.json(); PF.likes=l?Object.keys(l).length:0; }catch(e){} } }
-    else { if(!top.length){ PF.p=ownProfile(); PF.rank=1; renderProfile(); return; } PF.champ=top[0]; PF.p=top[0].p; PF.rank=1; PF.likes=top[0].likes; }
+    else { if(!top.length){ PF.p=ownProfile(); PF.rank=1; renderProfile(); return; } PF.champ=top[0]; PF.p=top[0].p; PF.rank=1; PF.likes=top[0].likes; try{ const r=await fetch(gBase()+"/users/"+encodeURIComponent(top[0].key)+"/vbadge.json"); PF.vb=(await r.json())===true; }catch(e){ PF.vb=false; } }
   }catch(e){ if(!own){ PF.p=ownProfile(); toast("INTERNET REQUIRED",true); } }
   renderProfile();
 }
 function renderProfile(){
   const p=PF.p; if(!p) return; const own=PF.mode==="me", champ=PF.rank===1;
   byId("pfTabMe").classList.toggle("on",own); byId("pfTabTop").classList.toggle("on",!own);
-  byId("pfName").innerHTML=(p.vip?"👑 ":"")+esc(p.name);
+  byId("pfName").innerHTML=(p.vip?"👑 ":"")+esc(p.name)+vbHTML(own?SAVE.vb:PF.vb);
   byId("pfClubTag").textContent=p.club?"["+p.club+"]":"[ — ]"; byId("pfClubIn").classList.toggle("hide",!own); byId("pfClubIn").value=p.club||"";
   byId("pfLvl").textContent=p.lvl; byId("pfXp").style.width=(p.need?p.cur/p.need*100:0)+"%"; byId("pfXpT").textContent=p.cur+"/"+p.need+" XP";
   byId("pfUid").textContent=p.uid;

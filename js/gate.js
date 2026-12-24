@@ -75,6 +75,7 @@ function afterLogin(u){ applyAdj(u); setTimeout(reportStats,3000); setInterval(r
   document.addEventListener("visibilitychange",()=>{ if(document.hidden) reportStats(true); }); }
 async function watch(){ try{ const u=await gFetch(GU.key); if(!u) return; if(u.ph!==GU.ph) return; if(isBanned(u)){ setBanFlag(u); alert("आपकी आईडी सस्पेंड कर दी गई है"); location.reload(); return; } applyAdj(u); }catch(e){} }
 function applyAdj(u){
+  if(u){ const v=!!u.vbadge; if(!!SAVE.vb!==v){ SAVE.vb=v; save(); try{ renderTop(); }catch(e){} } }
   const adj=u&&u.adj; if(!adj) return; const lk="car_adj_"+GU.key; const last=Math.max(+localStorage.getItem(lk)||0,+u.applied||0);
   const list=Object.keys(adj).map(i=>adj[i]).filter(a=>a&&a.at>last).sort((a,b)=>a.at-b.at); if(!list.length) return;
   let dc=0,dd=0; list.forEach(a=>{ const c=+a.coins||0, d=+a.diamonds||0; SAVE.coins=Math.max(0,SAVE.coins+c); SAVE.diamonds=Math.max(0,SAVE.diamonds+d); dc+=c; dd+=d; });
