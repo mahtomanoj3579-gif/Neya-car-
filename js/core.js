@@ -33,7 +33,7 @@ function topbarHTML(full){ const L=levelInfo(SAVE.matches);
    <div class="ping"><div class="bars"><i></i><i></i><i></i><i></i></div><span class="pv">24ms</span></div></div>`; }
 function renderTop(){ $$("[data-topbar]").forEach(el=>{ el.innerHTML=topbarHTML(el.dataset.topbar==="home"); }); renderPanels(); }
 document.addEventListener("click",e=>{ const a=e.target.closest("[data-act]"); if(!a) return;
-  const k=a.dataset.act; if(k==="settings") openSettings(); else if(k==="shop") openShop(); else if(k==="vip") openVip(); else if(k==="profile") openProfile("me"); else if(k==="mail") toast("NO NEW MAIL"); });
+  const k=a.dataset.act; if(k==="settings") openSettings(); else if(k==="shop") openShop(); else if(k==="vip") openVip(); else if(k==="profile") openProfile("me"); else if(k==="mail") openMail(); });
 $$(".modal").forEach(m=>{ const p=m.querySelector(".panel .x[data-close]"); if(!p) return; const b=document.createElement("div"); b.className="bkfix"; b.textContent="◀ BACK"; b.dataset.close=p.dataset.close; m.appendChild(b); });
 $$("[data-close]").forEach(b=>b.addEventListener("click",()=>{ const id=b.dataset.close; closeM(id); if(id==="mCreate"||id==="mLobby") leaveRoom(); }));
 setInterval(()=>$$(".pv").forEach(p=>p.textContent=(20+Math.random()*10|0)+"ms"),2500);

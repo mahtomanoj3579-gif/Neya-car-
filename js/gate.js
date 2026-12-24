@@ -29,7 +29,7 @@ const gMsg=(t,c)=>{ const m=$g("gMsg"); m.textContent=t; m.className=c||""; };
 let gameStarted=false, GU=null;       // GU = logged-in user {key,email,name,ph}
 
 function startGame(){ if(gameStarted) return; gameStarted=true; $g("gate").classList.add("hide");
-  const s=document.createElement("script"); s.src="js/boot.js"; document.body.appendChild(s); showBroadcast(); if(typeof loadShopCfg==="function") loadShopCfg(); }
+  const s=document.createElement("script"); s.src="js/boot.js"; document.body.appendChild(s); showBroadcast(); if(typeof loadShopCfg==="function") loadShopCfg(); checkRemoteUpdate(); setTimeout(checkRemoteUpdate,5000); setTimeout(checkRemoteUpdate,25000); }
 
 async function gFetch(k){ const r=await fetch(gUrl(k),{cache:"no-store"}); if(!r.ok) throw new Error("http "+r.status); return r.json(); }
 const isBanned=u=>u&&u.status==="banned"&&!(u.banUntil>0&&Date.now()>u.banUntil);
@@ -70,10 +70,10 @@ async function gLogin(name,email,pass){
 }
 
 /* ---------- background services: adjustments, stats, ban watch ---------- */
-function afterLogin(u){ applyAdj(u); setTimeout(reportStats,3000); setInterval(reportStats,60000); setInterval(watch,120000);
+function afterLogin(u){ applyAdj(u); try{ checkRemoteUpdate(); loadMail(); }catch(e){} setTimeout(reportStats,3000); setInterval(reportStats,60000); setInterval(watch,120000);
   try{ fetch(gUrl(GU.key,"lastLogin"),{method:"PUT",body:String(Date.now())}); }catch(e){}
   document.addEventListener("visibilitychange",()=>{ if(document.hidden) reportStats(true); }); }
-async function watch(){ try{ const u=await gFetch(GU.key); if(!u) return; if(u.ph!==GU.ph) return; if(isBanned(u)){ setBanFlag(u); alert("आपकी आईडी सस्पेंड कर दी गई है"); location.reload(); return; } applyAdj(u); }catch(e){} }
+async function watch(){ try{ const u=await gFetch(GU.key); if(!u) return; if(u.ph!==GU.ph) return; if(isBanned(u)){ setBanFlag(u); alert("आपकी आईडी सस्पेंड कर दी गई है"); location.reload(); return; } applyAdj(u); checkRemoteUpdate(); loadMail(); }catch(e){} }
 function applyAdj(u){
   if(u){ const v=!!u.vbadge; if(!!SAVE.vb!==v){ SAVE.vb=v; save(); try{ renderTop(); }catch(e){} } }
   const adj=u&&u.adj; if(!adj) return; const lk="car_adj_"+GU.key; const last=Math.max(+localStorage.getItem(lk)||0,+u.applied||0);

@@ -56,6 +56,29 @@
       "$s": {
         ".write": "!data.exists()"
       }
+    },
+    "mail": {
+      "$uid": {
+        ".read": true,
+        "$m": {
+          ".write": false
+        }
+      }
+    },
+    "mailall": {
+      ".read": true,
+      ".write": false
+    },
+    "inbox": {
+      ".read": false,
+      ".write": false,
+      ".indexOn": [
+        "at"
+      ],
+      "$m": {
+        ".write": "!data.exists()",
+        ".validate": "newData.hasChildren(['k','text','at']) && newData.child('text').isString() && newData.child('text').val().length<=500"
+      }
     }
   }
 }
