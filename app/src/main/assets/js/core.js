@@ -22,9 +22,9 @@ const meName=()=>SAVE.profile?SAVE.profile.name:"PLAYER";
 /* ============================ UI helpers ============================ */
 let toastT; function toast(msg,bad){ const t=byId("toast"); t.textContent=msg; t.className="toast show"+(bad?" bad":""); clearTimeout(toastT); toastT=setTimeout(()=>t.className="toast",2300); }
 let gviewer=null;
-const openM=id=>byId(id).classList.add("show"), closeM=id=>{ byId(id).classList.remove("show"); if(id==="mGarage"&&gviewer) gviewer.stop(); };
+const openM=id=>byId(id).classList.add("show"), closeM=id=>{ byId(id).classList.remove("show"); if(id==="mGarage"&&gviewer) gviewer.stop(); if(id==="mProf"&&typeof pviewer!=="undefined"&&pviewer) pviewer.stop(); };
 function topbarHTML(full){ const L=levelInfo(SAVE.matches);
-  return (full?`<div class="profile glass"><div class="avatar ${vipLv()?"vip":""}">🧑‍🚀</div><div class="pinfo"><div class="pname ${vipLv()?"vip":""}">${vipLv()?"👑 ":""}${meName()}${meName().length<=9?"<em>[BYP]</em>":""}</div>
+  return (full?`<div class="profile glass" data-act="profile"><div class="avatar ${vipLv()?"vip":""}">🧑‍🚀</div><div class="pinfo"><div class="pname ${vipLv()?"vip":""}">${vipLv()?"👑 ":""}${meName()}${meName().length<=9?"<em>[BYP]</em>":""}</div>
     <div class="lvl">LV ${L.lvl}<div class="xp"><i style="width:${L.cur/L.need*100}%"></i></div><span>${L.cur}/${L.need}</span></div></div></div>`:`<div></div>`)+
   `<div class="right"><div class="vipchip" data-act="vip">👑 ${vipLv()?"VIP "+vipLv():"VIP"}${SAVE.lastDaily!==today()?" 🎁":""}</div><div class="cur glass"><span class="ic">🪙</span>${fmt(SAVE.coins)}<span class="plus" data-act="shop">+</span></div>
    <div class="cur glass"><span class="ic">💎</span>${fmt(SAVE.diamonds)}<span class="plus" data-act="shop">+</span></div>
@@ -33,7 +33,7 @@ function topbarHTML(full){ const L=levelInfo(SAVE.matches);
    <div class="ping"><div class="bars"><i></i><i></i><i></i><i></i></div><span class="pv">24ms</span></div></div>`; }
 function renderTop(){ $$("[data-topbar]").forEach(el=>{ el.innerHTML=topbarHTML(el.dataset.topbar==="home"); }); renderPanels(); }
 document.addEventListener("click",e=>{ const a=e.target.closest("[data-act]"); if(!a) return;
-  const k=a.dataset.act; if(k==="settings") openSettings(); else if(k==="shop") openShop(); else if(k==="vip") openVip(); else if(k==="mail") toast("NO NEW MAIL"); });
+  const k=a.dataset.act; if(k==="settings") openSettings(); else if(k==="shop") openShop(); else if(k==="vip") openVip(); else if(k==="profile") openProfile("me"); else if(k==="mail") toast("NO NEW MAIL"); });
 $$(".modal").forEach(m=>{ const p=m.querySelector(".panel .x[data-close]"); if(!p) return; const b=document.createElement("div"); b.className="bkfix"; b.textContent="◀ BACK"; b.dataset.close=p.dataset.close; m.appendChild(b); });
 $$("[data-close]").forEach(b=>b.addEventListener("click",()=>{ const id=b.dataset.close; closeM(id); if(id==="mCreate"||id==="mLobby") leaveRoom(); }));
 setInterval(()=>$$(".pv").forEach(p=>p.textContent=(20+Math.random()*10|0)+"ms"),2500);

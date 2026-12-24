@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#04070d">
 <title>Car Racing</title>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/profile.css">
 </head>
 <body>
 <div id="stage">
@@ -122,6 +123,28 @@
         <div class="actions" style="margin-top:1.6vh"><button class="btn" id="spinBtn" style="background:linear-gradient(#ffe08a,#ffb300 45%,#b37a00);box-shadow:0 .7vh 0 #6b4a00,0 0 14px #ffb300">SPIN · 🪙 10,000</button></div>
         <div class="meta" id="spinMsg" style="margin-top:1vh;min-height:2.2vh"></div></div></div></div></div>
 
+  <div class="modal" id="mProf"><div class="pf">
+    <div class="pf-top"><button class="pf-back" data-close="mProf">◀</button><div class="pf-title">PLAYER PROFILE<small>CAR RACING · REGION</small></div>
+      <div class="pf-tabs"><button id="pfTabMe">MY PROFILE</button><button id="pfTabTop">🏆 TOP #1 CHAMPION</button></div></div>
+    <div class="pf-body">
+      <div class="pf-card pf-left">
+        <div class="pf-av"><span>🏎</span><em id="pfLvl">1</em></div>
+        <div class="pf-nick" id="pfName"></div>
+        <div class="pf-club"><span id="pfClubTag"></span><input id="pfClubIn" maxlength="4" placeholder="CLUB" autocomplete="off"></div>
+        <div class="pf-lvl"><div class="pf-xp"><i id="pfXp"></i></div><small id="pfXpT"></small></div>
+        <div class="pf-uid">UID <b id="pfUid"></b><button id="pfCopy" aria-label="copy">⧉</button></div>
+        <div class="pf-like"><span>❤ <b id="pfLikes">0</b></span><button id="pfRespect" class="btn gold sm">❤ RESPECT</button></div>
+      </div>
+      <div class="pf-stage">
+        <div class="pf-crown" id="pfCrown"><i>👑</i><b id="pfCrownT">TOP REGION #1</b></div>
+        <div class="pf-beam"></div>
+        <div class="pf-podium"><i></i><i></i><i></i></div>
+        <canvas id="profCv" width="720" height="380"></canvas>
+        <div class="pf-carname" id="pfCar"></div>
+        <div class="pf-banner" id="pfBanner"></div>
+      </div>
+      <div class="pf-card pf-right"><div class="pf-rtabs"><button id="pfTabStats">STATS</button><button id="pfTabCars">🚗 CARS / GARAGE</button></div><div id="pfRight"></div></div>
+    </div></div></div>
   <div class="modal" id="mVip"><div class="panel"><div class="x" data-close="mVip">✕</div><h3>👑 VIP CLUB</h3><div id="vipBody"></div></div></div>
   <div class="modal" id="mSet"><div class="panel"><div class="x" data-close="mSet">✕</div><h3>SETTINGS</h3><div id="setBody"></div>
     <div class="actions" style="margin-top:1.6vh"><button class="btn ghost" id="setReset">RESET TO DEFAULT</button><button class="btn" data-close="mSet">DONE</button></div></div></div>
@@ -174,6 +197,7 @@
 <script src="js/room.js"></script>
 <script src="js/raceui.js"></script>
 <script src="js/update.js"></script>
+<script src="js/profile.js"></script>
 <script src="js/gate.js"></script>
 
 </body>

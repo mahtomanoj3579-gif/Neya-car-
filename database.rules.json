@@ -24,6 +24,38 @@
     "broadcast": {
       ".read": true,
       ".write": false
+    },
+    "board": {
+      ".read": true,
+      ".indexOn": [
+        "score"
+      ],
+      "$uid": {
+        "score": {
+          ".write": true
+        },
+        "p": {
+          ".write": true
+        },
+        "likes": {
+          "$l": {
+            ".write": "!data.exists()"
+          }
+        }
+      }
+    },
+    "config": {
+      ".read": true,
+      ".write": false
+    },
+    "sales": {
+      ".read": false,
+      ".indexOn": [
+        "at"
+      ],
+      "$s": {
+        ".write": "!data.exists()"
+      }
     }
   }
 }
