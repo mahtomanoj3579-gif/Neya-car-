@@ -55,7 +55,7 @@
       <div class="side glass" data-side="pass"><div class="ic">❄️</div>PASS</div>
     </nav>
     <div class="regtop glass" id="regTop"><b>🌍 REGION TOP</b><span id="rt1">—</span><span id="rt2">—</span><span id="rt3">—</span></div>
-    <div class="sqslot" id="sq0"></div><div class="sqslot" id="sq1"></div><div class="sqslot" id="sq2"></div>
+    <div class="sqslot" id="sq0"></div><div class="sqslot" id="sq1"></div><div class="sqslot" id="sq2"></div><div class="sqslot" id="sq3"></div>
     <div class="chatbar glass"><span>💬</span><b id="chatTxt">GLOBAL: WELCOME TO THE SNOW TRACK!</b><i id="micB">🎤</i><i id="spkB">🎧</i></div>
     <div class="modecard glass"><div class="mh">MODE SELECT</div><div class="mn">CS TEAM RACE · 4v4</div><div class="mimg"></div><button class="btn sm" id="modeChange">CHANGE</button></div>
     <div class="cpanel hide" id="panelTrophy"></div>
@@ -103,6 +103,7 @@
   <!-- ============ SCREEN 5 : RACE ============ -->
   <section class="screen" id="s5">
     <canvas id="raceCv"></canvas>
+    <div id="ctlBar"><span id="ctlTxt">कंट्रोल को खींचें · चुनकर साइज़ बदलें</span><input type="range" id="ctlSize" min="50" max="180" value="100" disabled><button class="btn ghost" id="ctlReset">RESET</button><button class="btn ghost" id="ctlCancel">CANCEL</button><button class="btn" id="ctlSave">💾 SAVE</button></div>
     <div id="raceExit" class="rbtn glass">✕</div><div id="racePauseBtn" class="rbtn glass">⏸</div><div id="raceMusicBtn" class="rbtn glass">🎵</div>
     <div id="songPick" class="glass"></div>
     <div class="vcbar"><i id="vcMic">🎤</i><i id="vcSpk">🔊</i></div>
@@ -131,7 +132,7 @@
     <div class="actions" style="margin-top:1vh"><button class="btn ghost" id="restoreBtn" style="display:none">⟲ RESTORE OLD DATA (BACKUP FILE)</button></div></div></div>
 
   <div class="modal" id="mGarage"><div class="panel" style="width:min(150vh,96%)"><div class="x" data-close="mGarage">✕</div><h3>🏎️ GARAGE</h3>
-    <div class="gar"><div class="gl"><canvas id="garCv"></canvas><div class="carrow" id="garCars"></div><div class="gsw" id="garSw"></div>
+    <div class="gar"><div class="gl"><canvas id="garCv"></canvas><div class="gsw" id="garSw"></div>
       <div id="garStats"></div></div>
       <div class="gr"><div class="meta" style="margin-bottom:1.4vh">PAINT SPIN — WIN NEW COLORS</div>
         <div class="spinbox"><div class="spinptr"></div><canvas id="spinCv" width="500" height="500"></canvas><div class="spinhub">🎨</div></div>
@@ -192,6 +193,17 @@
       <div class="frfoot"><button class="btn sm" id="sqLeave" style="display:none">LEAVE SQUAD</button><span id="frMy"></span></div></div>
     <div class="modal" id="mFp"><div class="panel" style="width:min(70vh,92%)"><div class="x" data-close="mFp">✕</div><div id="fpBody"></div></div></div>
     <div class="invpop glass" id="invPop"><b id="invTxt"></b><div><button class="btn sm" id="invYes">ACCEPT</button><button class="btn sm dark" id="invNo">DECLINE</button></div></div>
+  <div class="modal" id="mBag"><div class="panel" style="width:min(150vh,96%)"><div class="x" data-close="mBag">✕</div><h3>🎒 MY BAG — CARS</h3>
+    <div class="bag"><div class="bl"><img id="bagImg" alt=""><div id="bagName"></div><div id="bagInfo"></div><div id="bagStats"></div></div><div class="br" id="bagGrid"></div></div>
+    <div class="actions" style="margin-top:1.4vh"><button class="btn" id="bagBuy">BUY</button></div></div></div>
+
+  <div class="modal" id="mAcct" style="z-index:160"><div class="panel" style="width:min(74vh,92%)"><div class="x" data-close="mAcct">✕</div><h3>👤 अकाउंट बदलें</h3>
+    <div class="meta" style="margin-bottom:1vh;line-height:1.5">पुराना पासवर्ड याद न हो तो भी चलेगा। नया ईमेल + पासवर्ड से दूसरे फ़ोन में लॉगिन करें, यही आईडी खुलेगी।</div>
+    <input class="tin" id="acName" maxlength="14" placeholder="नाम / Name" autocomplete="off">
+    <input class="tin" id="acMail" type="email" placeholder="ईमेल / Email" autocomplete="off">
+    <input class="tin" id="acPass" type="password" maxlength="30" placeholder="नया पासवर्ड (ज़रूरी) / New password" autocomplete="off">
+    <div class="err" id="acErr"></div><div class="actions"><button class="btn" id="acSave">💾 SAVE</button></div></div></div>
+
   <div class="toast" id="toast"></div>
 </div>
 
@@ -226,6 +238,9 @@
 <script src="js/mail.js"></script>
 <script src="js/social.js"></script>
 <script src="js/voice.js"></script>
+<script src="js/bag.js"></script>
+<script src="js/acct.js"></script>
+<script src="js/ctl.js"></script>
 <script src="js/gate.js"></script>
 
 </body>

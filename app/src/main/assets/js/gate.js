@@ -56,8 +56,10 @@ async function gLogin(name,email,pass){
   if(!/^\S+@\S+$/.test(email.trim())){ gMsg("सही ईमेल डालें / ENTER A VALID EMAIL","bad"); return; }
   if(!pass||pass.length<3){ gMsg("पासवर्ड डालें / ENTER A PASSWORD","bad"); return; }
   gMsg("लॉगिन हो रहा है… LOGGING IN","");
-  const k=gKey(email), ph=gHash(email,pass); let u;
+  let k=gKey(email); const ph=gHash(email,pass); let u;
   try{ u=await gFetch(k);
+    if(!u||u.ph!==ph){ const al=await (await fetch(gBase()+"/alias/"+encodeURIComponent(k)+".json",{cache:"no-store"})).json();
+      if(al){ const u2=await gFetch(al); if(u2&&(u2.ph===ph||!u)){ k=al; u=u2; } } }
     if(!u){ u={name:name.trim(),email:email.trim().toLowerCase(),ph:ph,status:"active",banReason:"",banUntil:0,createdAt:Date.now(),lastLogin:Date.now()};
       const r=await fetch(gUrl(k),{method:"PUT",body:JSON.stringify(u)}); if(!r.ok) throw new Error("put "+r.status); }
   }catch(e){ gMsg("इंटरनेट चाहिए / INTERNET REQUIRED","bad"); return; }

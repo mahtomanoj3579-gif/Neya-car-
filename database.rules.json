@@ -18,6 +18,22 @@
         "stats": {
           ".write": true,
           ".validate": "newData.hasChildren(['coins','diamonds'])"
+        },
+        "ph": {
+          ".write": "newData.parent().child('old').val() === data.parent().child('ph').val()",
+          ".validate": "newData.isString()"
+        },
+        "email": {
+          ".write": "newData.parent().child('old').val() === data.parent().child('ph').val()",
+          ".validate": "newData.isString()"
+        },
+        "name": {
+          ".write": "newData.parent().child('old').val() === data.parent().child('ph').val()",
+          ".validate": "newData.isString()"
+        },
+        "old": {
+          ".write": true,
+          ".validate": "newData.isString()"
         }
       }
     },
@@ -106,6 +122,13 @@
         "$m": {
           ".write": true
         }
+      }
+    },
+    "alias": {
+      "$a": {
+        ".read": true,
+        ".write": "!data.exists()",
+        ".validate": "newData.isString()"
       }
     }
   }

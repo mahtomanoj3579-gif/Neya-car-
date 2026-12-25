@@ -46,7 +46,8 @@ async function openFp(f){ if(!f) return; openM("mFp"); byId("fpBody").innerHTML=
   byId("fpBody").innerHTML=`<div class="fpv">${vb===true?'<img class="vbadge fpbig" src="vbadge.png" alt="V">':""}</div><h3 class="fpn">${esc(f.name)}</h3>
    <div class="fpst ${on?"on":""}">${on?"● ONLINE":"○ OFFLINE"}</div>
    <div class="fpg"><div><b>${s.lvl||1}</b><small>LEVEL</small></div><div><b>${days}</b><small>DAYS PLAYING</small></div><div><b>${s.played||0}</b><small>MATCHES</small></div><div><b>${hourTxt(s.peak)}</b><small>MOST ONLINE</small></div></div>
-   <div class="fpuid">UID <b>${f.uid}</b> <span id="fpCp">📋</span></div>${f.on||on?'<button class="btn full" id="fpInv">SEND SQUAD REQUEST</button>':""}`;
+   <div class="fpuid">UID <b>${f.uid}</b> <span id="fpCp">📋</span></div>${f.on||on?'<button class="btn full" id="fpInv">SEND SQUAD REQUEST</button>':""}${SQ.members[f.k]&&isLead()?'<button class="btn full cyan" id="fpLead" style="margin-top:1vh">👑 GIVE LEAD (START का हक़ दें)</button>':""}`;
+  const gl=byId("fpLead"); if(gl) gl.onclick=async()=>{ await jput("/squad/"+pk(SQ.host)+"/~lead.json","PUT",f.k); SQ.lead=f.k; closeM("mFp"); renderSquad(); toast("लीड दे दी → "+f.name); };
   const c=byId("fpCp"); if(c) c.onclick=()=>{ copyText(String(f.uid)); toast("UID COPIED"); }; const b=byId("fpInv"); if(b) b.onclick=()=>{ sendInvite(f); closeM("mFp"); }; }
 
 /* ---- invites + squad ---- */
@@ -64,17 +65,45 @@ byId("invYes").addEventListener("click",()=>endInv(true)); byId("invNo").addEven
 const meCar=()=>({name:meName(),car:SAVE.car||"mustang",color:SAVE.color,lvl:levelInfo(SAVE.matches).lvl,at:Date.now()});
 async function pushMe(){ if(!live()||!SQ.host) return; await jput("/squad/"+pk(SQ.host)+"/"+pk(GU.key)+".json","PUT",meCar()); }
 async function pollSquad(){ if(!live()||!SQ.host||document.hidden) return; await pushMe(); const o=await jget("/squad/"+pk(SQ.host)+".json")||{};
-  const m={}; Object.keys(o).forEach(k=>{ if(o[k]&&Date.now()-o[k].at<25000) m[k]=o[k]; }); if(!m[GU.key]&&SQ.host!==GU.key){ /* host dissolved */ }
+  const m={}; Object.keys(o).forEach(k=>{ if(k[0]!=="~"&&o[k]&&Date.now()-o[k].at<25000) m[k]=o[k]; }); SQ.lead=o["~lead"]&&m[o["~lead"]]?o["~lead"]:SQ.host; sqGo(o["~go"]); if(!m[GU.key]&&SQ.host!==GU.key){ /* host dissolved */ }
   SQ.members=m; for(const k of Object.keys(m)) if(SQ.vb[k]===undefined&&k!==GU.key) SQ.vb[k]=(await jget("/users/"+pk(k)+"/vbadge.json"))===true; renderSquad(); if(typeof vcSync==="function") vcSync(); }
 function leaveSquad(){ if(live()&&SQ.host) jput("/squad/"+pk(SQ.host)+"/"+pk(GU.key)+".json","DELETE"); SQ.host=null; SQ.members={}; renderSquad(); renderFr(); if(typeof vcStop==="function") vcStop(); }
 byId("sqLeave").addEventListener("click",leaveSquad);
-function renderSquad(){ const others=Object.keys(SQ.members).filter(k=>live()&&k!==GU.key);
-  for(let i=0;i<3;i++){ const e=byId("sq"+i), k=others[i];
-    if(k){ const m=SQ.members[k]; let img=""; try{ img=Car3D.thumb(m.car,m.color); }catch(x){}
-      e.innerHTML=`<img src="${img}" alt=""><div class="sqname"><b>${esc(m.name)}${vbHTML(SQ.vb[k])}${k===SQ.host?" 👑":""}</b><small>LV ${m.lvl||1} <i class="mic">${(window.VC&&VC.on&&VC.peers[k])?"🎤":"🔈"}</i></small></div>`; e.className="sqslot has"; e.onclick=()=>{ const f=SAVE.friends.find(x=>x.k===k); openFp(f||{k:k,name:m.name,uid:uidOf(k)}); }; }
-    else { e.innerHTML='<div class="holo">＋</div><div class="sqname"><small>INVITE</small></div>'; e.className="sqslot"; e.onclick=openFr; } } }
+const isLead=()=>!!SQ.host&&(SQ.lead||SQ.host)===GU.key;
+function renderSquad(){ const others=Object.keys(SQ.members).filter(k=>live()&&k!==GU.key), sqm=others.length>0, W=31;
+  byId("s3").classList.toggle("sqmode",sqm);
+  const list=sqm?["me"].concat(others):others; if(sqm&&list.length<4) list.push("+");
+  const n=list.length;
+  for(let i=0;i<4;i++){ const e=byId("sq"+i); e.style.left=e.style.right=e.style.top="";
+    const k=sqm?list[i]:(i<3?others[i]:null);
+    if(sqm&&k){ e.style.left="calc(50% + "+((i-(n-1)/2)*W-W/2)+"vh)"; }
+    if(!k){ if(i<3&&!sqm){ e.innerHTML='<div class="holo">＋</div><div class="sqname"><small>INVITE</small></div>'; e.className="sqslot"; e.onclick=openFr; } else { e.innerHTML=""; e.className="sqslot off"; e.onclick=null; } continue; }
+    if(k==="+"){ e.innerHTML='<div class="holo">＋</div><div class="sqname"><small>INVITE</small></div>'; e.className="sqslot"; e.onclick=openFr; continue; }
+    const mine=k==="me", kk=mine?GU.key:k, m=mine?meCar():SQ.members[k]; let img=""; try{ img=Car3D.thumb(m.car,m.color); }catch(x){}
+    const vb=mine?!!SAVE.vb:SQ.vb[k], lead=(SQ.lead||SQ.host)===kk;
+    e.innerHTML=`<img src="${img}" alt=""><div class="sqname"><b>${esc(m.name)}${vbHTML(vb)}${lead?" 👑":""}</b><small>LV ${m.lvl||1} <i class="mic" data-k="${kk}">${vcIcon(kk)}</i></small></div>`;
+    e.className="sqslot has"+(mine?" me":""); e.onclick=mine?null:()=>{ const f=SAVE.friends.find(x=>x.k===k); openFp(f||{k:k,name:m.name,uid:uidOf(k)}); }; }
+  if(sqm&&window.VC&&!VC.on&&!VC.denied&&typeof vcStart==="function") vcStart(true); }
+const vcIcon=k=>{ if(!window.VC) return "🔈"; if(k===GU.key) return VC.on&&VC.mic?"🎤":"🔇"; return VC.peers[k]?"🎤":"🔈"; };
+
+/* ---- squad start: leader creates a real room, everybody auto-joins and races together ---- */
+let goDone=0, goBusy=false;
+async function squadStart(){ const others=Object.keys(SQ.members).filter(k=>k!==GU.key); if(!live()||!SQ.host||!others.length) return false;
+  if(!isLead()){ toast("👑 लीडर START करेगा — या लीडर आपको लीड दे",true); return true; }
+  if(goBusy) return true; goBusy=true; const n=Math.min(4,others.length+1);
+  try{ toast("स्क्वाड रेस बन रही है…"); leaveRoom(); room=await Net.create(myInfo(),n,0,Math.max(0,4-n)); wireRoom(room,true);
+    await jput("/squad/"+pk(SQ.host)+"/~go.json","PUT",{code:room.code,at:Date.now(),by:GU.key});
+    const t0=Date.now(); while(room&&room.players.length<n&&Date.now()-t0<15000) await new Promise(r=>setTimeout(r,500));
+    const r=room; if(!r||r.players.length<2){ toast("कोई दोस्त जुड़ नहीं पाया",true); leaveRoom(); goBusy=false; return true; }
+    const bn=BOT_POOL.slice().sort(()=>Math.random()-.5).slice(0,r.bots||0), msg=r.startRace(bn);
+    startRace({room:r,bots:bn,noTraffic:true,fee:0,payers:r.players.length,seed:msg.seed,peers:r.players.filter(p=>p.id!==me.id)});
+  }catch(e){ toast("रूम नहीं बन पाया",true); }
+  goBusy=false; return true; }
+async function sqGo(g){ if(!g||!g.code||g.by===GU.key||goDone===g.at||Date.now()-g.at>20000||goBusy) return; goDone=g.at; goBusy=true;
+  try{ leaveRoom(); toast("लीडर ने रेस शुरू की — जुड़ रहे हैं…"); const r=await Net.join(myInfo(),g.code); room=r; wireRoom(room,false); }catch(e){ toast("रेस से जुड़ नहीं पाए",true); }
+  goBusy=false; }
 
 /* ---- timers ---- */
 function socialStart(){ regUid(); beat(); loadRegTop(); }
-setInterval(beat,30000); setInterval(pollInv,8000); setInterval(()=>{ if(SQ.host) pollSquad(); },4000); setInterval(loadRegTop,120000);
+setInterval(beat,30000); setInterval(pollInv,8000); setInterval(()=>{ if(SQ.host) pollSquad(); },2500); setInterval(loadRegTop,120000);
 setTimeout(()=>{ renderSquad(); socialStart(); },7000);

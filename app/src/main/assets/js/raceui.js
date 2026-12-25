@@ -23,7 +23,7 @@ function recordMatch(res,bots,fee){
   const d=new Date(), date=d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})+" "+d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});
   res.racers.forEach(n=>SAVE.history.push({name:n,bot:bots.indexOf(n)>=0,date:date})); if(SAVE.history.length>300) SAVE.history.splice(0,SAVE.history.length-300);
   save(); renderTop(); const after=levelInfo(SAVE.matches).lvl; if(after>before) setTimeout(()=>toast("⬆ LEVEL UP! LEVEL "+after),400); }
-byId("playNow").addEventListener("click",()=>show("s4"));
+byId("playNow").addEventListener("click",()=>{ if(typeof squadStart==="function"){ squadStart().then(h=>{ if(!h) show("s4"); }); } else show("s4"); });
 byId("backBtn").addEventListener("click",()=>show("s3"));
 byId("playOffline").addEventListener("click",()=>startRace({endless:true}));
 byId("playArena").addEventListener("click",()=>{ if(arenaFee&&SAVE.coins<arenaFee){ toast("NOT ENOUGH COINS — OPEN STORE",true); return; }

@@ -9,7 +9,9 @@ function openSettings(){
    +tg("auto","Auto Accelerate")+sg("swap","Controls Layout",[[false,"WHEEL LEFT"],[true,"WHEEL RIGHT"]])
    +`<div class="sgroup">CAMERA</div>`+sg("cam","Default Camera",[[0,"CHASE"],[1,"COCKPIT"],[2,"HOOD"]])
    +`<div class="sgroup">AUDIO &amp; FEEL</div>`+tg("music","Music")+sl("musicVol","Music Volume")+tg("sound","Engine &amp; FX Sound")+sl("volume","Engine / FX Volume")+tg("vibrate","Vibration")
-   +`<div class="sgroup">GRAPHICS &amp; UNITS</div>`+sg("quality","Graphics Quality",[["low","LOW"],["med","MEDIUM"],["high","HIGH"]])+tg("fps","Show FPS")+sg("unit","Speed Unit",[["kmh","KM/H"],["mph","MPH"]]);
+   +`<div class="sgroup">GRAPHICS &amp; UNITS</div>`+sg("quality","Graphics Quality",[["low","LOW"],["med","MEDIUM"],["high","HIGH"]])+tg("fps","Show FPS")+sg("unit","Speed Unit",[["kmh","KM/H"],["mph","MPH"]])
+   +`<div class="sgroup">👤 MY ACCOUNT</div><div class="srow"><label>नाम · ईमेल · पासवर्ड</label><button class="btn" id="acctBtn" style="flex:1">बदलें / CHANGE</button></div>`
+   +`<div class="sgroup">🎮 MY CONTROLS</div><div class="srow"><label>बटन ऊपर-नीचे / साइज़</label><button class="btn cyan" id="ctlBtn" style="flex:1">अपना कंट्रोल ठीक करें</button></div>`;
   openM("mSet");
 }
 byId("setBody").addEventListener("input",e=>{ const k=e.target.dataset.k; if(!k) return; SAVE.settings[k]=+e.target.value; e.target.nextElementSibling.textContent=e.target.value; save(); Snd.refresh(); });
