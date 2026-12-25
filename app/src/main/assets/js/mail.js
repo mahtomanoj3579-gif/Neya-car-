@@ -1,7 +1,7 @@
 "use strict";
 /* ============ MAILBOX: players <-> Game Control app ============ */
 let MAILS=[];
-const mailDot=()=>{ const d=document.querySelector('[data-act="mail"] .dot'); const n=MAILS.filter(m=>m.at>(SAVE.mailSeen||0)).length; if(d) d.style.display=n?"block":"none"; };
+const mailDot=()=>{ const d=document.querySelector('.side[data-side="mail"] .dot'); const n=MAILS.filter(m=>m.at>(SAVE.mailSeen||0)).length; if(d) d.style.display=n?"block":"none"; };
 async function loadMail(){ try{ if(typeof GATE_ON==="undefined"||!GATE_ON||!GU) return; const [a,b]=await Promise.all([fetch(gBase()+"/mail/"+encodeURIComponent(GU.key)+".json",{cache:"no-store"}).then(r=>r.json()),fetch(gBase()+"/mailall.json",{cache:"no-store"}).then(r=>r.json())]);
   MAILS=[].concat(Object.values(a||{}),Object.values(b||{})).filter(m=>m&&m.text).sort((x,y)=>y.at-x.at); mailDot(); if(byId("mMail").classList.contains("show")) renderMail(); }catch(e){} }
 function renderMail(){ byId("mailList").innerHTML=MAILS.map(m=>`<div class="mail ${m.at>(SAVE.mailSeen||0)?"new":""}"><small>${m.all?"📢 ALL":"✉ ADMIN"} · ${new Date(m.at).toLocaleString()}</small>${esc(m.text)}</div>`).join("")||'<div class="mail">अभी कोई संदेश नहीं</div>'; }

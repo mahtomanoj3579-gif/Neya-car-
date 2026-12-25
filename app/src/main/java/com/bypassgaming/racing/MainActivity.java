@@ -42,6 +42,15 @@ import android.webkit.WebViewClient;
  * Landscape + fullscreen immersive are locked here and in AndroidManifest.xml.
  */
 public class MainActivity extends Activity {
+    private android.webkit.PermissionRequest pendingPerm;
+    @Override public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
+        super.onRequestPermissionsResult(code, perms, res);
+        if (code == 77 && pendingPerm != null) {
+            try { if (res.length > 0 && res[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) pendingPerm.grant(pendingPerm.getResources()); else pendingPerm.deny(); } catch (Exception e) {}
+            pendingPerm = null;
+        }
+    }
+
 
     private WebView webView;
 
@@ -83,7 +92,17 @@ public class MainActivity extends Activity {
             }
         });
         webView.addJavascriptInterface(new Bridge(), "AndroidBridge");
-        webView.setWebChromeClient(new WebChromeClient());
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override public void onPermissionRequest(final android.webkit.PermissionRequest req) {
+                runOnUiThread(new Runnable() { public void run() {
+                    try {
+                        if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                            pendingPerm = req; requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO}, 77);
+                        } else { req.grant(req.getResources()); }
+                    } catch (Exception e) { try { req.deny(); } catch (Exception x) {} }
+                } });
+            }
+        });
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         webView.setLongClickable(false);
         webView.setOnLongClickListener(v -> true);

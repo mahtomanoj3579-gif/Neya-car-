@@ -11,7 +11,7 @@ function startRace(o){
   const E=BypassRace.start({ bots:bots, color:SAVE.color, name:meName(), settings:st, view:+st.cam||0, engineBonus:SAVE.up.engine*.02+curCar().sp, car:SAVE.car, seed:o.seed, fee:fee, payers:o.payers, noTraffic:!!o.noTraffic, countdown:3.2,
     peersInit:(o.peers||[]).map(p=>({id:p.id,name:p.name,color:p.color})),
     net:r?{sendState:d=>r.sendState(d),sendFinish:t=>r.sendFinish(t)}:null,
-    endless:!!o.endless, reviveInfo:()=>SAVE.fuel>=1?"⛽ 1 FUEL":SAVE.diamonds>=3?"💎 3":null, onRevive:()=>{ if(SAVE.fuel>=1) SAVE.fuel--; else if(SAVE.diamonds>=3) SAVE.diamonds-=3; else { toast("NO FUEL — OPEN STORE",true); return false; } save(); renderTop(); return true; }, onFinish:res=>res.endless?recordEndless(res):recordMatch(res,bots,fee),
+    minTime:o.endless?0:300, endless:!!o.endless, reviveInfo:()=>SAVE.fuel>=1?"⛽ 1 FUEL":SAVE.diamonds>=3?"💎 3":null, onRevive:()=>{ if(SAVE.fuel>=1) SAVE.fuel--; else if(SAVE.diamonds>=3) SAVE.diamonds-=3; else { toast("NO FUEL — OPEN STORE",true); return false; } save(); renderTop(); return true; }, onFinish:res=>res.endless?recordEndless(res):recordMatch(res,bots,fee),
     onExit:()=>{ leaveRoom(); Snd.lobby(); show("s3"); renderTop(); },
     onAgain:()=>{ if(r){ leaveRoom(); Snd.lobby(); show("s4"); } else startRace({bots:bots,fee:fee,noTraffic:o.noTraffic,endless:o.endless}); } });
   if(r){ r.onState=(id,d)=>E.setPeer(id,d); r.onFinish=(id,t)=>E.peerFinish(id,t); r.onBye=id=>E.removePeer(id); }

@@ -26,10 +26,10 @@ const openM=id=>byId(id).classList.add("show"), closeM=id=>{ byId(id).classList.
 function topbarHTML(full){ const L=levelInfo(SAVE.matches);
   return (full?`<div class="profile glass" data-act="profile"><div class="avatar ${vipLv()?"vip":""}">🧑‍🚀</div><div class="pinfo"><div class="pname ${vipLv()?"vip":""}">${vipLv()?"👑 ":""}${meName()}${vbHTML(SAVE.vb)}<em>${SAVE.club?"["+esc(SAVE.club)+"]":""}</em></div>
     <div class="lvl">LV ${L.lvl}<div class="xp"><i style="width:${L.cur/L.need*100}%"></i></div><span>${L.cur}/${L.need}</span></div></div></div>`:`<div></div>`)+
-  `<div class="right"><div class="vipchip" data-act="vip">👑 ${vipLv()?"VIP "+vipLv():"VIP"}${SAVE.lastDaily!==today()?" 🎁":""}</div><div class="cur glass"><span class="ic">🪙</span>${fmt(SAVE.coins)}<span class="plus" data-act="shop">+</span></div>
+  `<div class="right"><div class="vipchip" data-act="vip">👑 ${vipLv()?"VIP "+vipLv():"VIP"}</div><div class="cur glass"><span class="ic">🪙</span>${fmt(SAVE.coins)}<span class="plus" data-act="shop">+</span></div>
    <div class="cur glass"><span class="ic">💎</span>${fmt(SAVE.diamonds)}<span class="plus" data-act="shop">+</span></div>
    <div class="cur glass"><span class="ic">⛽</span>${SAVE.fuel}/10<span class="plus" data-act="shop">+</span></div>
-   <div class="iconbtn glass" data-act="settings">⚙️</div><div class="iconbtn glass" data-act="mail">✉️<span class="dot"></span></div>
+   <div class="iconbtn glass" data-act="settings">⚙️</div>
    <div class="ping"><div class="bars"><i></i><i></i><i></i><i></i></div><span class="pv">24ms</span></div></div>`; }
 function renderTop(){ $$("[data-topbar]").forEach(el=>{ el.innerHTML=topbarHTML(el.dataset.topbar==="home"); }); renderPanels(); }
 document.addEventListener("click",e=>{ const a=e.target.closest("[data-act]"); if(!a) return;
@@ -52,4 +52,4 @@ function show(id){
   function draw(){ if(!on) return; x.clearRect(0,0,c.width,c.height); P.forEach(p=>{ p.y-=p.s*1.4; if(p.y<0){p.y=1;p.x=Math.random()} x.beginPath(); x.arc(p.x*c.width,p.y*c.height,p.r,0,7); x.fillStyle="rgba("+p.c+",.8)"; x.fill(); }); requestAnimationFrame(draw); } })();
 
 /* V-Badge: switched ON/OFF per player from the Game Control app (users/<id>/vbadge) */
-function vbHTML(on){ return on?'<b class="vbadge" title="Verified">✔</b>':""; }
+function vbHTML(on){ return on?'<img class="vbadge" src="vbadge.png" alt="V">':""; }

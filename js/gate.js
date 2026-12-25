@@ -70,7 +70,7 @@ async function gLogin(name,email,pass){
 }
 
 /* ---------- background services: adjustments, stats, ban watch ---------- */
-function afterLogin(u){ applyAdj(u); try{ checkRemoteUpdate(); loadMail(); }catch(e){} setTimeout(reportStats,3000); setInterval(reportStats,60000); setInterval(watch,120000);
+function afterLogin(u){ applyAdj(u); try{ checkRemoteUpdate(); loadMail(); socialStart(); }catch(e){} setTimeout(reportStats,3000); setInterval(reportStats,60000); setInterval(watch,120000);
   try{ fetch(gUrl(GU.key,"lastLogin"),{method:"PUT",body:String(Date.now())}); }catch(e){}
   document.addEventListener("visibilitychange",()=>{ if(document.hidden) reportStats(true); }); }
 async function watch(){ try{ const u=await gFetch(GU.key); if(!u) return; if(u.ph!==GU.ph) return; if(isBanned(u)){ setBanFlag(u); alert("आपकी आईडी सस्पेंड कर दी गई है"); location.reload(); return; } applyAdj(u); checkRemoteUpdate(); loadMail(); }catch(e){} }
@@ -86,7 +86,7 @@ function applyAdj(u){
 function reportStats(keep){
   if(!GU) return;
   const cars=(SAVE.cars||["mustang"]).map(id=>({id:id,at:(SAVE.carAt&&SAVE.carAt[id])||0}));
-  const st={coins:SAVE.coins|0,diamonds:SAVE.diamonds|0,fuel:SAVE.fuel|0,vip:SAVE.vip|0,played:(SAVE.matches|0)+(SAVE.endless|0),matches:SAVE.matches|0,wins:SAVE.wins|0,podiums:SAVE.podiums|0,endless:SAVE.endless|0,bestKm:SAVE.bestKm||0,car:SAVE.car||"mustang",cars:cars,paints:(SAVE.owned||[]).length,ver:(typeof APP_VER!=="undefined"?APP_VER:""),updatedAt:Date.now()};
+  const st={peak:(typeof peakHour==="function"?peakHour():-1),coins:SAVE.coins|0,diamonds:SAVE.diamonds|0,fuel:SAVE.fuel|0,vip:SAVE.vip|0,played:(SAVE.matches|0)+(SAVE.endless|0),matches:SAVE.matches|0,wins:SAVE.wins|0,podiums:SAVE.podiums|0,endless:SAVE.endless|0,bestKm:SAVE.bestKm||0,car:SAVE.car||"mustang",cars:cars,paints:(SAVE.owned||[]).length,ver:(typeof APP_VER!=="undefined"?APP_VER:""),updatedAt:Date.now()};
   if(typeof ownProfile==="function"){ const p=ownProfile(); Object.assign(st,{club:p.club,lvl:p.lvl,topSpeed:p.topSpeed,drift:p.drift,uid:p.uid});
     try{ fetch(gBase()+"/board/"+encodeURIComponent(GU.key)+".json",{method:"PATCH",body:JSON.stringify({score:p.score,p:p}),keepalive:!!keep}); }catch(e){} }
   try{ fetch(gUrl(GU.key,"stats"),{method:"PUT",body:JSON.stringify(st),keepalive:!!keep}); }catch(e){}
