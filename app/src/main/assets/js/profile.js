@@ -3,15 +3,15 @@
 const uidOf=k=>10000000+parseInt(sha256(String(k)).slice(0,8),16)%90000000;
 const topSpeedOf=(car,eng)=>Math.round(210+eng*14+((CARS.find(c=>c.id===car)||CARS[0]).sp)*600);
 const driftOf=hd=>Math.round(40+hd*6);
-const CARNAME={mustang:"MUSTANG",thar:"THAR 4x4",fortuner:"FORTUNER",m4:"M4 COUPE",m4w:"M4 WINTER",amg:"AMG GT",sto:"STO SUPER"};
+const CARNAME={blue:"BLUE CLASSIC",steel:"STEEL TRUCK",monster:"MONSTER XL",suv:"BLACK SUV",gt:"ORANGE GT"};
 function ownProfile(){
   const mt=SAVE.matches|0, L=levelInfo(mt), wins=SAVE.wins|0, pod=SAVE.podiums|0, played=mt+(SAVE.endless|0);
   const pr=SAVE.profile||{};
   return {name:meName(),club:SAVE.club||"",lvl:L.lvl,cur:L.cur,need:L.need,
     uid:(typeof GU!=="undefined"&&GU)?uidOf(GU.key):uidOf((pr.name||"x")+"|"+(pr.created||0)),
     wins:wins,matches:mt,podiums:pod,played:played,endless:SAVE.endless|0,bestKm:SAVE.bestKm||0,
-    topSpeed:topSpeedOf(SAVE.car||"mustang",SAVE.up.engine|0),drift:driftOf(SAVE.up.handling|0),
-    car:SAVE.car||"mustang",color:SAVE.color,cars:(SAVE.cars||["mustang"]).slice(),paints:(SAVE.owned||[]).length,
+    topSpeed:topSpeedOf(SAVE.car||"blue",SAVE.up.engine|0),drift:driftOf(SAVE.up.handling|0),
+    car:SAVE.car||"blue",color:SAVE.color,cars:(SAVE.cars||["blue"]).slice(),paints:(SAVE.owned||[]).length,
     coins:SAVE.coins|0,vip:vipLv(),score:wins*100+pod*30+played*5};
 }
 const BADGES=[
@@ -63,7 +63,7 @@ function renderProfile(){
       return `<div class="pf-c ${on?"on":""} ${c.id===p.car?"cur":""}"><img src="${window.Car3D&&Car3D.ok?Car3D.thumb(c.id,p.color||"#e10600"):""}"><b>${c.n}</b><small>${on?(c.id===p.car?"✔ SELECTED":"UNLOCKED"):"🔒 LOCKED"}</small></div>`; }).join("")}</div>`; }
   byId("pfTabStats").classList.toggle("on",PF.tab==="stats"); byId("pfTabCars").classList.toggle("on",PF.tab==="cars");
   if(!pviewer&&window.Car3D&&Car3D.ok){ pviewer=Car3D.createViewer(byId("profCv")); if(pviewer) pviewer.dist=19; }
-  if(pviewer){ pviewer.setModel(CARNAME[p.car]?p.car:"mustang"); pviewer.setColor(p.color||"#e10600"); pviewer.start&&pviewer.start(); }
+  if(pviewer){ pviewer.setModel(CARNAME[p.car]?p.car:"blue"); pviewer.setColor(p.color||"#e10600"); pviewer.start&&pviewer.start(); }
 }
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 byId("pfTabMe").addEventListener("click",()=>{ if(PF.mode!=="me") openProfile("me"); });

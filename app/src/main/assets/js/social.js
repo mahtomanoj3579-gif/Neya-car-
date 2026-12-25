@@ -62,7 +62,7 @@ async function pollInv(){ if(!live()||document.hidden) return; const o=await jge
 function endInv(acc){ if(!curInv) return; const {id,m}=curInv; handled[id]=1; jput("/invites/"+pk(GU.key)+"/"+id+".json","DELETE"); curInv=null; byId("invPop").classList.remove("show");
   if(acc){ SQ.host=m.host||m.from; pushMe().then(pollSquad); toast("SQUAD जॉइन किया ✔"); } }
 byId("invYes").addEventListener("click",()=>endInv(true)); byId("invNo").addEventListener("click",()=>endInv(false));
-const meCar=()=>({name:meName(),car:SAVE.car||"mustang",color:SAVE.color,lvl:levelInfo(SAVE.matches).lvl,at:Date.now()});
+const meCar=()=>({name:meName(),car:SAVE.car||"blue",color:SAVE.color,lvl:levelInfo(SAVE.matches).lvl,at:Date.now()});
 async function pushMe(){ if(!live()||!SQ.host) return; await jput("/squad/"+pk(SQ.host)+"/"+pk(GU.key)+".json","PUT",meCar()); }
 async function pollSquad(){ if(!live()||!SQ.host||document.hidden) return; await pushMe(); const o=await jget("/squad/"+pk(SQ.host)+".json")||{};
   const m={}; Object.keys(o).forEach(k=>{ if(k[0]!=="~"&&o[k]&&Date.now()-o[k].at<25000) m[k]=o[k]; }); SQ.lead=o["~lead"]&&m[o["~lead"]]?o["~lead"]:SQ.host; sqGo(o["~go"]); if(!m[GU.key]&&SQ.host!==GU.key){ /* host dissolved */ }
@@ -70,19 +70,13 @@ async function pollSquad(){ if(!live()||!SQ.host||document.hidden) return; await
 function leaveSquad(){ if(live()&&SQ.host) jput("/squad/"+pk(SQ.host)+"/"+pk(GU.key)+".json","DELETE"); SQ.host=null; SQ.members={}; renderSquad(); renderFr(); if(typeof vcStop==="function") vcStop(); }
 byId("sqLeave").addEventListener("click",leaveSquad);
 const isLead=()=>!!SQ.host&&(SQ.lead||SQ.host)===GU.key;
-function renderSquad(){ const others=Object.keys(SQ.members).filter(k=>live()&&k!==GU.key), sqm=others.length>0, W=31;
-  byId("s3").classList.toggle("sqmode",sqm);
-  const list=sqm?["me"].concat(others):others; if(sqm&&list.length<4) list.push("+");
-  const n=list.length;
-  for(let i=0;i<4;i++){ const e=byId("sq"+i); e.style.left=e.style.right=e.style.top="";
-    const k=sqm?list[i]:(i<3?others[i]:null);
-    if(sqm&&k){ e.style.left="calc(50% + "+((i-(n-1)/2)*W-W/2)+"vh)"; }
-    if(!k){ if(i<3&&!sqm){ e.innerHTML='<div class="holo">＋</div><div class="sqname"><small>INVITE</small></div>'; e.className="sqslot"; e.onclick=openFr; } else { e.innerHTML=""; e.className="sqslot off"; e.onclick=null; } continue; }
-    if(k==="+"){ e.innerHTML='<div class="holo">＋</div><div class="sqname"><small>INVITE</small></div>'; e.className="sqslot"; e.onclick=openFr; continue; }
-    const mine=k==="me", kk=mine?GU.key:k, m=mine?meCar():SQ.members[k]; let img=""; try{ img=Car3D.thumb(m.car,m.color); }catch(x){}
-    const vb=mine?!!SAVE.vb:SQ.vb[k], lead=(SQ.lead||SQ.host)===kk;
-    e.innerHTML=`<img src="${img}" alt=""><div class="sqname"><b>${esc(m.name)}${vbHTML(vb)}${lead?" 👑":""}</b><small>LV ${m.lvl||1} <i class="mic" data-k="${kk}">${vcIcon(kk)}</i></small></div>`;
-    e.className="sqslot has"+(mine?" me":""); e.onclick=mine?null:()=>{ const f=SAVE.friends.find(x=>x.k===k); openFp(f||{k:k,name:m.name,uid:uidOf(k)}); }; }
+function renderSquad(){ const others=Object.keys(SQ.members).filter(k=>live()&&k!==GU.key), sqm=others.length>0;
+  const lead=k=>(SQ.lead||SQ.host)===k;
+  const L=others.map(k=>{ const m=SQ.members[k]; return {key:k,model:m.car,name:m.name,lvl:m.lvl,vb:SQ.vb[k],lead:lead(k)}; });
+  const me={key:live()?GU.key:"me",me:true,lvl:levelInfo(SAVE.matches).lvl,lead:sqm&&live()&&lead(GU.key)};
+  const list=sqm?(L.length>=2?[L[0],me].concat(L.slice(1)):[L[0],me]):[me];
+  try{ Lobby.setCars(list); }catch(e){}
+  byId("lobbyInv").style.display=(sqm&&others.length>=3)?"none":"";
   if(sqm&&window.VC&&!VC.on&&!VC.denied&&typeof vcStart==="function") vcStart(true); }
 const vcIcon=k=>{ if(!window.VC) return "🔈"; if(k===GU.key) return VC.on&&VC.mic?"🎤":"🔇"; return VC.peers[k]?"🎤":"🔈"; };
 

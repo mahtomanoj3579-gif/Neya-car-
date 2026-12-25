@@ -30,6 +30,7 @@ function Engine(cv,cfg){
   const ctx=cv.getContext("2d"), mode=cfg.mode||"race", E={};
   const S=()=>cfg.settings||{};
   let loops=1,W=640,H=360,segs=[],startIdx=30,finishIdx=0,startZ=0,finishZ=0,drawDist=100,qScale=1;
+  let xmasT=0; const XMAS=()=>Date.now()<new Date(2026,11,27,6,0,0).getTime();
   let position=0,playerX=0,speed=0,state="countdown",raceTime=0,raceClock=0,countdown=3,finished=false,order=[],cars=[],traffic=[],peers={};
   let nitroT=0,nitroCharges=2,shake=0,skyOff=0,frame=0,view=cfg.view||0,steerVal=0,fuel=1,sparks=[],paused=false,scrape=0,fps=0,fpsN=0,fpsT=0,sentT=0;
   let raf=0,running=false,lastT=0,acc=0,camH=1000,resultShown=false,hudT=0,engPhase=0;
@@ -125,6 +126,8 @@ function Engine(cv,cfg){
     ctx.fillStyle="#0c0f12"; ctx.fillRect(-w*.5,-h*.34,w*.15,h*.34); ctx.fillRect(w*.35,-h*.34,w*.15,h*.34);
     ctx.fillStyle=color; rrect(-w*.48,-h*.9,w*.96,h*.8,w*.08); ctx.fill(); ctx.fillStyle="#0b1620"; ctx.fillRect(-w*.3,-h*.84,w*.6,h*.28);
     ctx.fillStyle=braking?"#ff1f3d":"#b01030"; ctx.fillRect(-w*.44,-h*.46,w*.2,h*.1); ctx.fillRect(w*.24,-h*.46,w*.2,h*.1); ctx.restore(); }
+  const BOTM=["steel","monster","suv","gt","blue"];
+  function botModel(c){ if(!c.model){ let h=0; const t=String(c.name||c.color||"x"); for(let i=0;i<t.length;i++) h=(h*31+t.charCodeAt(i))|0; c.model=BOTM[Math.abs(h)%BOTM.length]; } return c.model; }
   function drawMustang(cx,by,carW,color,yaw,roll,braking,model){
     const mdl=model||"mustang", s=(window.Car3D&&Car3D.ok)?(yaw||roll||braking?Car3D.sprite({model:mdl,color:color,yaw:yaw||0,roll:roll||0,braking:braking}):Car3D.spriteCached(color,mdl)):null; const inf=s?Car3D.sprInfo(mdl,color):null;
     if(!s){ drawFlat(cx,by,carW,color,braking); return; }
@@ -244,9 +247,9 @@ function Engine(cv,cfg){
         const pct=(c.z%segLen)/segLen, sc=lerp(a.scale,seg.p2.screen.scale,pct), sx=lerp(a.x,seg.p2.screen.x,pct)+sc*c.offset*roadW*W/2, sy=lerp(a.y,seg.p2.screen.y,pct), u=sc*roadW*W/2;
         clipped(seg.clip,sy,()=>{
           if(c.kind==="coin"){ const r=u*.045, k=Math.abs(Math.cos(frame*.12+c.z)); ctx.fillStyle="#b37a00"; ctx.beginPath(); ctx.ellipse(sx,sy-u*.07,r*Math.max(.18,k),r,0,0,7); ctx.fill(); ctx.fillStyle="#ffd54a"; ctx.beginPath(); ctx.ellipse(sx,sy-u*.07,r*.82*Math.max(.18,k),r*.82,0,0,7); ctx.fill(); ctx.fillStyle="#fff3b0"; ctx.beginPath(); ctx.ellipse(sx-r*.2*k,sy-u*.07-r*.25,r*.25*k,r*.3,0,0,7); ctx.fill(); }
-          else if(c.type==="sport") drawMustang(sx,sy,u*.2,c.color,0,0,false);
+          else if(c.type==="sport") drawMustang(sx,sy,u*.2,c.color,0,0,false,botModel(c));
           else if(c.kind==="traffic") drawTraffic(c,sx,sy,u*(c.w||.22));
-          else { drawMustang(sx,sy,u*.2,c.color,0,0,false);
+          else { drawMustang(sx,sy,u*.2,c.color,0,0,false,botModel(c));
             if(c.name&&n<40){ ctx.fillStyle="rgba(0,0,0,.55)"; ctx.font="800 "+Math.min(15,Math.max(9,Math.round(u*.045)))+"px Arial,sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle"; const ty=sy-u*.2*.56*1.6; const tw=ctx.measureText(c.name).width; ctx.fillRect(sx-tw/2-4,ty-8,tw+8,16); ctx.fillStyle=c.peer?"#00ff88":"#fff"; ctx.fillText(c.name,sx,ty); } }
         });
       }
@@ -279,7 +282,7 @@ function Engine(cv,cfg){
     buildTrack(); makeTraffic();
     const nm=(names.length||(cfg.peersInit&&cfg.peersInit.length))?names:(cfg.noBotsDefault?[]:["RIVAL-X","NEON-7","GHOST"]);
     const nPeers=(cfg.peersInit||[]).length, N=Math.min(20,nm.length+nPeers+1), me0=gridSlot(N-1);
-    position=me0[0]-playerZ; playerX=me0[1]; speed=0; state=mode==="attract"?"race":"countdown"; countdown=cfg.countdown||3.2; raceTime=0; raceClock=0; finished=false; resultShown=false;
+    position=me0[0]-playerZ; playerX=me0[1]; speed=0; state=mode==="attract"?"race":"countdown"; countdown=cfg.countdown||3.2; xmasT=(mode==="race"&&XMAS())?2.8:0; raceTime=0; raceClock=0; finished=false; resultShown=false;
     order=[]; nitroT=0; nitroCharges=2; shake=0; skyOff=0; frame=0; fuel=1; steerVal=0; sparks=[]; peers={};
     cars=mode==="attract"?[]:nm.slice(0,19).map((n,i)=>{ const sl=gridSlot(i); return {kind:"racer",name:n,z:sl[0],offset:sl[1],lane:LANE[i%3],base:.82+rand()*.11,speed:0,color:CAR_COLORS[i%CAR_COLORS.length],fin:false}; });
     (cfg.peersInit||[]).forEach((p,j)=>{ const sl=gridSlot(Math.min(N-2,cars.length+j)); peers[p.id]={kind:"peer",peer:true,id:p.id,name:p.name,color:p.color||"#00c389",z:sl[0],offset:sl[1],tx:sl[1],speed:0,fin:false}; });
@@ -294,7 +297,8 @@ function Engine(cv,cfg){
   function step(dt){
     frame++; const st=S();
     if(mode==="race"){
-      if(state==="countdown"){ countdown-=dt; const n=Math.ceil(countdown); $("raceGo").textContent=n>0?String(Math.min(3,n)):"GO!";
+      if(state==="countdown"&&xmasT>0){ xmasT-=dt; const g=$("raceGo"); g.textContent="🎄 HAPPY CHRISTMAS 🎅"; g.classList.add("xm"); }
+      else if(state==="countdown"){ $("raceGo").classList.remove("xm"); countdown-=dt; const n=Math.ceil(countdown); $("raceGo").textContent=n>0?String(Math.min(3,n)):"GO!";
         if(countdown<=0){ state="race"; setTimeout(()=>{ if(state!=="countdown") $("raceGo").textContent=""; },700); } }
       else { raceClock+=dt; if(!finished) raceTime+=dt; }
     }

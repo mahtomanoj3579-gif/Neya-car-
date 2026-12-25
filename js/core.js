@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], b
 /* ============================ SAVE DATA ============================ */
 const KEY="bypass_save_v2";
 const DEFSET={steer:6,ret:6,accel:6,brake:6,auto:false,cam:0,sound:true,volume:7,music:true,musicVol:7,quality:"med",fps:false,unit:"kmh",vibrate:true,swap:false};
-const DEF={profile:null,coins:0,diamonds:0,fuel:10,matches:0,wins:0,podiums:0,best:null,history:[],color:"#e10600",owned:["#e10600"],up:{engine:0,handling:0},vip:0,lastDaily:"",prem:[],cars:["mustang"],car:"mustang"};
+const DEF={profile:null,coins:0,diamonds:0,fuel:10,matches:0,wins:0,podiums:0,best:null,history:[],color:"#e10600",owned:["#e10600"],up:{engine:0,handling:0},vip:0,lastDaily:"",prem:[],cars:["blue"],car:"blue"};
 let SAVE=(function(){ let o={}; try{ o=JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){}
   return Object.assign({},JSON.parse(JSON.stringify(DEF)),o,{settings:Object.assign({},DEFSET,o.settings||{}),up:Object.assign({engine:0,handling:0},o.up||{})}); })();
 if(!Array.isArray(SAVE.owned)||!SAVE.owned.length) SAVE.owned=["#e10600"]; if(SAVE.owned.indexOf(SAVE.color)<0) SAVE.color="#e10600";

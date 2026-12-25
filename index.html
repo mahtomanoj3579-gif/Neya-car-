@@ -28,22 +28,19 @@
     <div class="devbox">DEVELOPER: <b class="hi">राजा बाबू कुमार</b></div>
     <div class="presents">CAR RACING</div>
     <div class="logo-wrap"><div class="ban"><img id="studioLogo" src="logo.png" alt="Bypass Gaming"><b>BYPASS GAMING</b></div><div class="bx">✕</div><div class="ban rnd"><img src="friend.jpg" alt="Hey Onik 6T9"><b>HEY ONIK 6T9</b></div></div>
-    <div class="sbar">LOADING ASSETS... v2.0.1<div class="b"><i id="splashFill"></i></div></div>
+    <div class="sbar">LOADING ASSETS... v2.0.5<div class="b"><i id="splashFill"></i></div></div>
   </section>
 
   <!-- ============ SCREEN 3 : HOME ============ -->
   <section class="screen" id="s3">
-    <div class="room"></div><div class="led l1"></div><div class="led l2"></div><div class="led v1"></div><div class="led v2"></div><div class="floorgrid"></div>
-    <div class="beam" id="beam"></div>
-    <div class="showroom" id="showroom">
-      <div class="pedestal"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div></div>
-    </div>
-    <canvas id="carCv"></canvas>
+    <div id="lobbyStage"><img id="lobbyBg" src="lobbybg.jpg" alt=""><canvas id="lobbyCv" width="1600" height="900"></canvas><div id="lobbyTags"></div></div>
+    <div class="lobbyShade"></div>
+    <div class="invbtn glass" id="lobbyInv">＋ दोस्त बुलाएँ · INVITE</div>
     <div class="topbar" data-topbar="home"></div>
     <nav class="sidebar">
       <div class="side glass" data-side="friends"><div class="ic">➕</div>FRIENDS</div>
       <div class="side glass" data-side="store"><div class="ic">🛒</div>STORE<em class="hot">SALE</em></div>
-      <div class="side glass" data-side="garage"><div class="ic">🏎️</div>GARAGE</div>
+      <div class="side glass" data-side="garage"><div class="ic">🏎️</div>CARS</div>
       <div class="side glass" data-side="inventory"><div class="ic">🎒</div>ITEMS</div>
       <div class="side glass" data-side="upgrades"><div class="ic">🔧</div>TUNING</div>
       <div class="side glass" data-side="guild"><div class="ic">🛡️</div>GUILD</div>
@@ -55,7 +52,7 @@
       <div class="side glass" data-side="pass"><div class="ic">❄️</div>PASS</div>
     </nav>
     <div class="regtop glass" id="regTop"><b>🌍 REGION TOP</b><span id="rt1">—</span><span id="rt2">—</span><span id="rt3">—</span></div>
-    <div class="sqslot" id="sq0"></div><div class="sqslot" id="sq1"></div><div class="sqslot" id="sq2"></div><div class="sqslot" id="sq3"></div>
+    
     <div class="chatbar glass"><span>💬</span><b id="chatTxt">GLOBAL: WELCOME TO THE SNOW TRACK!</b><i id="micB">🎤</i><i id="spkB">🎧</i></div>
     <div class="modecard glass"><div class="mh">MODE SELECT</div><div class="mn">CS TEAM RACE · 4v4</div><div class="mimg"></div><button class="btn sm" id="modeChange">CHANGE</button></div>
     <div class="cpanel hide" id="panelTrophy"></div>
@@ -216,9 +213,8 @@
 <div id="gBan" class="hide"><div class="gbanT">⛔ आपकी आईडी सस्पेंड कर दी गई है</div><div class="gsub">YOUR ID HAS BEEN SUSPENDED</div><div id="gBanWhy"></div><div id="gBanLeft"></div></div>
 </div></div>
 <div id="bcast" class="hide"><div class="bcbox"><button id="bcClose" aria-label="close">✕</button><img id="bcImg" alt=""><button id="bcLink" class="btn"></button></div></div>
-<script src="car_data.js"></script>
 <script src="car3d.js"></script>
-<script src="cars3d.js"></script>
+<script src="cars_glb.js"></script>
 <script src="race.js"></script>
 <script src="net.js"></script>
 <script src="js/core.js"></script>
@@ -241,6 +237,7 @@
 <script src="js/bag.js"></script>
 <script src="js/acct.js"></script>
 <script src="js/ctl.js"></script>
+<script src="js/lobby.js"></script>
 <script src="js/gate.js"></script>
 
 </body>

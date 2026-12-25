@@ -9,7 +9,7 @@ function vcWatch(k,stream){ try{ vcAC=vcAC||new (window.AudioContext||window.web
   const an=vcAC.createAnalyser(); an.fftSize=512; vcAC.createMediaStreamSource(stream).connect(an); VC.an[k]={an:an,buf:new Uint8Array(an.fftSize)}; }catch(e){} }
 setInterval(()=>{ let ch=false; Object.keys(VC.an).forEach(k=>{ const o=VC.an[k]; o.an.getByteTimeDomainData(o.buf); let m=0; for(let i=0;i<o.buf.length;i++){ const v=Math.abs(o.buf[i]-128); if(v>m) m=v; }
   const t=m>14&&!(k===GU.key&&!VC.mic); if(VC.talk[k]!==t){ VC.talk[k]=t; ch=true; } });
-  if(ch) document.querySelectorAll(".mic[data-k]").forEach(e=>{ const t=!!VC.talk[e.dataset.k]; e.classList.toggle("talk",t); }); },150);
+  document.querySelectorAll(".mic[data-k]").forEach(e=>{ const t=!!VC.talk[e.dataset.k]; if(e.classList.contains("talk")!==t) e.classList.toggle("talk",t); }); },150);
 function vcUI(){ ["vcMic","micB"].forEach(id=>{ const e=byId(id); if(!e) return; const off=!(VC.on&&VC.mic); e.classList.toggle("off",off); e.textContent=off?"🔇":"🎤"; });
   ["vcSpk","spkB"].forEach(id=>{ const e=byId(id); if(!e) return; e.classList.toggle("off",!VC.spk); e.textContent=VC.spk?"🔊":"🔈"; }); }
 function vcPeer(k,init){ if(VC.peers[k]) return VC.peers[k]; const pc=new RTCPeerConnection(VCFG); VC.peers[k]=pc;

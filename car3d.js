@@ -6,36 +6,12 @@
    ===================================================================== */
 window.Car3D = (function(){
 "use strict";
-const D = window.CAR_DATA;
 const out = { ok:false, color:"#e10600", viewers:[] };
-if(!D){ return out; }
-
-/* ---- decode model ---- */
-const bin = Uint8Array.from(atob(D.b64), c=>c.charCodeAt(0));
-const nv=D.nv, nt=D.nt;
-let POS = new Int16Array(bin.buffer.slice(0,nv*6));
-let NOR = new Int8Array(bin.buffer.slice(nv*6,nv*9));
-let IDX = new Uint16Array(bin.buffer.slice(nv*9,nv*9+nt*6));
-/* extra geometry: glowing tail-light bars (added on top of the model) */
-(function(){
-  const boxes=[[0.5,1.5,1.45,1.68,3.9,4.5],[-1.5,-0.5,1.45,1.68,3.9,4.5]]; // x0,x1,y0,y1,z0,z1
-  const P=[],N=[],I=[]; let base=nv;
-  boxes.forEach(b=>{
-    const [x0,x1,y0,y1,z0,z1]=b;
-    const c=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]];
-    c.forEach(v=>{ P.push(Math.round(v[0]*D.q),Math.round(v[1]*D.q),Math.round(v[2]*D.q)); N.push(0,0,127); });
-    [[4,5,6],[4,6,7],[0,2,1],[0,3,2],[0,4,7],[0,7,3],[1,2,6],[1,6,5],[3,7,6],[3,6,2],[0,1,5],[0,5,4]].forEach(t=>I.push(base+t[0],base+t[1],base+t[2]));
-    base+=8;
-  });
-  const np=new Int16Array(POS.length+P.length); np.set(POS); np.set(P,POS.length); POS=np;
-  const nn=new Int8Array(NOR.length+N.length); nn.set(NOR); nn.set(N,NOR.length); NOR=nn;
-  const ni=new Uint16Array(IDX.length+I.length); ni.set(IDX); ni.set(I,IDX.length); IDX=ni;
-  D.meta.push({g:"tail",v:16,t:I.length/3,vo:nv,to:nt});
-})();
-
-const MODELS={ mustang:{POS:POS,NOR:NOR,IDX:IDX,meta:D.meta,q:D.q,cx:.1,cy:1.25,cz:.2,sw:.56,sb:.88} };
+const DEF_MODEL="blue";
+const MODELS={};
 out.models=MODELS;
 out.register=function(id,m){ MODELS[id]=m; };
+out.addMat=function(n,m){ MAT[n]=m; };
 
 /* ---- materials ---- */
 const MAT = {
@@ -57,6 +33,13 @@ const MAT = {
   gold:   {c:[.9,.62,.15], spec:1.0, shin:80, refl:.9, emis:0},
   lightY: {c:[1,.8,.1], spec:0, shin:1, refl:0, emis:1.3},
   trim:   {c:[.12,.12,.13], spec:.3, shin:20, refl:.1, emis:0},
+  wht:    {c:[.9,.91,.94], spec:1.0, shin:90, refl:.5, emis:0},
+  yel:    {c:[.95,.7,.04], spec:1.0, shin:90, refl:.5, emis:0},
+  blu:    {c:[.04,.15,.7], spec:.8, shin:70, refl:.3, emis:0},
+  grn:    {c:[.1,.5,.14], spec:.8, shin:70, refl:.3, emis:0},
+  org:    {c:[.95,.42,.04], spec:.8, shin:70, refl:.3, emis:0},
+  slv:    {c:[.58,.6,.64], spec:1.0, shin:110, refl:.8, emis:0},
+  fire:   {c:[.78,.03,.04], spec:1.0, shin:100, refl:.5, emis:0},
   snow:   {c:[.96,.98,1], spec:.25, shin:25, refl:.12, emis:.14},
   pine:   {c:[.04,.3,.12], spec:.1, shin:10, refl:0, emis:0},
   ribbon: {c:[.85,.04,.07], spec:.5, shin:40, refl:.1, emis:0},
@@ -106,7 +89,7 @@ function Renderer(canvas, opts){
   gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
 }
 Renderer.prototype.bind=function(id){
-  const gl=this.gl, m=MODELS[id]||MODELS.mustang; let b=this.bufs[id];
+  const gl=this.gl, m=MODELS[id]||MODELS[DEF_MODEL]; let b=this.bufs[id];
   if(!b){ b={p:gl.createBuffer(),n:gl.createBuffer(),i:gl.createBuffer()};
     gl.bindBuffer(gl.ARRAY_BUFFER,b.p); gl.bufferData(gl.ARRAY_BUFFER,m.POS,gl.STATIC_DRAW);
     gl.bindBuffer(gl.ARRAY_BUFFER,b.n); gl.bufferData(gl.ARRAY_BUFFER,m.NOR,gl.STATIC_DRAW);
@@ -117,7 +100,7 @@ Renderer.prototype.bind=function(id){
 Renderer.prototype.draw=function(o){
   // o: {color, yaw, pitch, roll, dist, fov, camY, braking}
   const gl=this.gl, u=this.u, c=this.canvas;
-  const mdl0=this.bind(o.model||"mustang"), meta=mdl0.meta;
+  const mdl0=this.bind(o.model||DEF_MODEL), meta=mdl0.meta;
   gl.viewport(0,0,c.width,c.height); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   const cx=mdl0.cx, cy=mdl0.cy, cz=mdl0.cz;
   const mdl=M.model(o.yaw||0,o.pitch||0,o.roll||0,cx,cy,cz);
@@ -142,10 +125,22 @@ Renderer.prototype.draw=function(o){
   }
 };
 
+
+Renderer.prototype.scene=function(list,cam){
+  const gl=this.gl,u=this.u,c=this.canvas; gl.viewport(0,0,c.width,c.height); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const vp=M.mul(M.persp(cam.fov*Math.PI/180,c.width/c.height,.3,80),M.look(cam.eye,cam.target,[0,1,0]));
+  gl.uniformMatrix4fv(u.uVP,false,vp); gl.uniform3fv(u.uCam,cam.eye);
+  list.forEach(o=>{ const md=this.bind(o.model); gl.uniform1f(u.uQ,1/md.q); const cs=Math.cos(o.yaw),sn=Math.sin(o.yaw),k=o.scale||1/2.8;
+    gl.uniformMatrix4fv(u.uM,false,new Float32Array([cs*k,0,-sn*k,0, 0,k,0,0, sn*k,0,cs*k,0, o.x,o.y,o.z,1]));
+    md.meta.forEach(g=>{ const m=MAT[g.g]||MAT.metal; gl.uniform3fv(u.uCol,m.c); gl.uniform1f(u.uSpec,m.spec); gl.uniform1f(u.uShin,m.shin); gl.uniform1f(u.uRefl,m.refl); gl.uniform1f(u.uEmis,m.emis);
+      gl.drawElements(gl.TRIANGLES,g.t*3,gl.UNSIGNED_SHORT,g.to*3*2); }); });
+  return vp; };
+out.createScene=function(canvas){ let r; try{ r=new Renderer(canvas); }catch(e){ console.warn("scene",e); return null; } return { draw:(l,c)=>r.scene(l,c) }; };
+
 /* ---- showroom turntable viewer ---- */
 out.createViewer=function(canvas){
   let r; try{ r=new Renderer(canvas); }catch(e){ console.warn("Car3D viewer:",e); return null; }
-  const v={ color:out.color, yaw:0.6, auto:true, running:false, raf:0, last:0, dist:15.5, elev:.2, model:"mustang",
+  const v={ color:out.color, yaw:0.6, auto:true, running:false, raf:0, last:0, dist:15.5, elev:.2, model:DEF_MODEL,
     setColor(c){ this.color=c; }, setModel(m){ this.model=m; },
     resize(){ const s=Math.min(window.devicePixelRatio||1,1.5); const w=Math.max(64,Math.round(canvas.clientWidth*s)), h=Math.max(64,Math.round(canvas.clientHeight*s)); if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;} },
     start(){ if(this.running) return; this.running=true; this.last=performance.now(); const loop=t=>{ if(!this.running) return; const dt=(t-this.last)/1000; this.last=t; if(this.auto) this.yaw+=dt*0.7; this.resize(); r.draw({model:this.model,color:this.color,yaw:this.yaw,pitch:0,dist:this.dist,elev:this.elev,fov:28}); this.raf=requestAnimationFrame(loop); }; this.raf=requestAnimationFrame(loop); },
@@ -168,7 +163,7 @@ out.sprite=function(o){
   return sprCv;
 };
 const cache={};
-out.spriteCached=function(color,model){ model=model||"mustang"; const ck=model+color;
+out.spriteCached=function(color,model){ model=model||DEF_MODEL; const ck=model+color;
   if(cache[ck]) return cache[ck];
   const s=out.sprite({color:color,model:model}); if(!s) return null;
   const c=document.createElement("canvas"); c.width=s.width; c.height=s.height; c.getContext("2d").drawImage(s,0,0);
@@ -178,9 +173,9 @@ out.spriteCached=function(color,model){ model=model||"mustang"; const ck=model+c
 const thumbs={};
 out.thumb=function(model,color){ const k=model+color; if(thumbs[k]) return thumbs[k];
   if(!sprR) out.sprite({model:model,color:color}); if(!sprR) return "";
-  sprR.draw({model:model,color:color,yaw:.62,pitch:0,dist:out.thumbDist||17,elev:.16,fov:30}); return thumbs[k]=sprCv.toDataURL("image/png"); };
+  sprR.draw({model:model,color:color,yaw:.62,pitch:0,dist:out.thumbDist||12.5,elev:.16,fov:30}); return thumbs[k]=sprCv.toDataURL("image/png"); };
 /* measured sprite geometry (fraction of body width / ground line) */
-out.sprInfo=function(model,color){ const m=MODELS[model||"mustang"]; if(m.sw) return m;
+out.sprInfo=function(model,color){ const m=MODELS[model]||MODELS[DEF_MODEL]; if(m.sw) return m;
   const c=out.spriteCached(color||"#e10600",model); if(!c) return {sw:.56,sb:.88};
   const d=c.getContext("2d").getImageData(0,0,c.width,c.height).data; let x0=c.width,x1=0,y1=0;
   for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++) if(d[(y*c.width+x)*4+3]>40){ if(x<x0)x0=x; if(x>x1)x1=x; if(y>y1)y1=y; }
