@@ -56,7 +56,13 @@ const MAT = {
   tailr:  {c:[.55,.02,.04], spec:.5, shin:60, refl:.2, emis:.7},
   gold:   {c:[.9,.62,.15], spec:1.0, shin:80, refl:.9, emis:0},
   lightY: {c:[1,.8,.1], spec:0, shin:1, refl:0, emis:1.3},
-  trim:   {c:[.12,.12,.13], spec:.3, shin:20, refl:.1, emis:0}
+  trim:   {c:[.12,.12,.13], spec:.3, shin:20, refl:.1, emis:0},
+  snow:   {c:[.96,.98,1], spec:.25, shin:25, refl:.12, emis:.14},
+  pine:   {c:[.04,.3,.12], spec:.1, shin:10, refl:0, emis:0},
+  ribbon: {c:[.85,.04,.07], spec:.5, shin:40, refl:.1, emis:0},
+  giftb:  {c:[.08,.18,.62], spec:.5, shin:40, refl:.1, emis:0},
+  ski:    {c:[.1,.35,.9], spec:.6, shin:50, refl:.2, emis:0},
+  fairy:  {c:[1,.85,.5], spec:0, shin:1, refl:0, emis:1.6}
 };
 
 /* ---- tiny matrix helpers (column-major) ---- */

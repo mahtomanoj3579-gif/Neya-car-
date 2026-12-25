@@ -3,7 +3,7 @@
 const uidOf=k=>10000000+parseInt(sha256(String(k)).slice(0,8),16)%90000000;
 const topSpeedOf=(car,eng)=>Math.round(210+eng*14+((CARS.find(c=>c.id===car)||CARS[0]).sp)*600);
 const driftOf=hd=>Math.round(40+hd*6);
-const CARNAME={mustang:"MUSTANG",thar:"THAR 4x4",fortuner:"FORTUNER",m4:"M4 COUPE",amg:"AMG GT"};
+const CARNAME={mustang:"MUSTANG",thar:"THAR 4x4",fortuner:"FORTUNER",m4:"M4 COUPE",m4w:"M4 WINTER",amg:"AMG GT",sto:"STO SUPER"};
 function ownProfile(){
   const mt=SAVE.matches|0, L=levelInfo(mt), wins=SAVE.wins|0, pod=SAVE.podiums|0, played=mt+(SAVE.endless|0);
   const pr=SAVE.profile||{};

@@ -81,7 +81,7 @@ function wheel(b,x,z,r,w,o){ o=o||{}; const sg=Math.sign(x), face=x+sg*w/2;
 }
 
 /* ============================== M4 COUPE ============================== */
-function buildM4(){
+function buildM4(winter){
   const b=new MB(), hw=.95;
   const st=[[-2.40,.62,.30,.60],[-2.33,.78,.24,.70],[-2.05,.90,.22,.84],[-1.5,.95,.22,.93],[-.6,.95,.24,.99],[.4,.95,.26,.99],[1.4,.96,.26,.97],[2.05,.93,.28,.96],[2.33,.84,.32,.92],[2.40,.74,.40,.86]];
   b.loft(st.map(s=>({z:s[0],pts:body(s[1],s[2],s[3],{crown:s[0]<-1?.05:.01})})),"paint",true,"paint");
@@ -103,6 +103,55 @@ function buildM4(){
   [-.55,-.37,.37,.55].forEach(x=>{ b.cyl("chrome","z",x,.4,2.42,.075,.12,14); b.cyl("black","z",x,.4,2.435,.05,.14,12); });
   b.box("black",-.28,.28,.58,.7,2.34,2.4);
   [-1.5,1.45].forEach(z=>[-1,1].forEach(s=>wheel(b,s*.85,z,.36,.3)));
+  if(winter) winterDeco(b);
+  return b.finish(0,winter?.86:.7,0);
+}
+/* christmas / winter edition decorations for the M4 */
+function winterDeco(b){
+  // snow on hood, roof, trunk, mirrors
+  b.box("snow",-.62,.62,1.035,1.075,-1.65,-.85); b.box("snow",-.55,.55,1.37,1.41,.32,1.02); b.box("snow",-.8,.8,1.03,1.07,1.9,2.22);
+  [-1,1].forEach(s=>b.box("snow",Math.min(s*.93,s*1.07),Math.max(s*.93,s*1.07),1.1,1.13,-.5,-.3));
+  // roof rack + skis + gift
+  b.box("black",-.82,.82,1.41,1.45,.36,.44); b.box("black",-.82,.82,1.41,1.45,.94,1.02);
+  [-1,1].forEach(s=>b.box("black",Math.min(s*.76,s*.84),Math.max(s*.76,s*.84),1.39,1.43,.3,1.08));
+  [[-.8,-.7],[-.64,-.54]].forEach(x=>b.box("ski",x[0],x[1],1.45,1.49,-.1,1.55));
+  b.box("giftb",-.3,.3,1.45,1.85,.45,1.0); b.box("ribbon",-.045,.045,1.45,1.87,.44,1.01); b.box("ribbon",-.31,.31,1.62,1.69,.68,.77);
+  b.box("ribbon",-.2,-.02,1.87,1.97,.68,.77); b.box("ribbon",.02,.2,1.87,1.97,.68,.77); b.box("ribbon",-.04,.04,1.87,1.93,.68,.77); b.box("snow",-.3,.3,1.85,1.88,.45,1.0);
+  // pine garland on roof rack
+  for(let i=0;i<9;i++){ const x=-.74+i*.185; b.box("pine",x-.07,x+.07,1.45,1.55,1.04,1.16); b.box("fairy",x-.02,x+.02,1.54,1.58,1.1,1.14); }
+  // wreath on grille
+  for(let i=0;i<14;i++){ const a=i/14*6.2832, cx=Math.cos(a)*.3, cy=.58+Math.sin(a)*.3; b.box("pine",cx-.07,cx+.07,cy-.07,cy+.07,-2.5,-2.42); if(i%3===0) b.box("fairy",cx-.025,cx+.025,cy-.025,cy+.025,-2.52,-2.5); }
+  b.box("ribbon",-.12,.12,.2,.3,-2.52,-2.48); b.box("ribbon",-.22,-.1,.18,.34,-2.52,-2.48); b.box("ribbon",.1,.22,.18,.34,-2.52,-2.48);
+  // string lights along both sills and the front lip
+  for(let z=-1.9;z<=1.9;z+=.14){ const on=Math.round((z+2)/.14)%2; [-1,1].forEach(s=>{ const x=s*.975; b.box(on?"fairy":"tail",Math.min(x,x+s*.04),Math.max(x,x+s*.04),.26,.31,z,z+.06); }); }
+  for(let x=-.85;x<=.85;x+=.14){ const on=Math.round((x+.85)/.14)%2; b.box(on?"fairy":"lightY",x,x+.06,.2,.25,-2.47,-2.42); }
+}
+function buildM4W(){ return buildM4(true); }
+
+/* ============================ HURACAN-STYLE STO ============================ */
+function buildSTO(){
+  const b=new MB();
+  const st=[[-2.28,.60,.18,.38],[-2.15,.80,.14,.46],[-1.7,.95,.14,.58],[-1.0,1.0,.16,.74],[-.25,1.02,.18,.86],[.7,1.03,.2,.90],[1.5,1.01,.2,.90],[2.0,.97,.22,.88],[2.28,.86,.26,.82]];
+  b.loft(st.map(s=>({z:s[0],pts:body(s[1],s[2],s[3],{crown:s[0]<-1?.03:.012,sh:.8})})),"paint",true,"paint");
+  b.loft([{z:-.95,pts:cab(.84,.84,.88,.88)},{z:-.15,pts:cab(.84,.62,.88,1.13)},{z:.85,pts:cab(.84,.6,.9,1.12)},{z:1.7,pts:cab(.86,.7,.9,.97)}],["glass","paint","glass",null],false);
+  b.loft([{z:-.95,pts:cab(.84,.84,.88,.88)},{z:-.15,pts:cab(.84,.62,.88,1.13)}],[null,"glass",null,null],false);
+  b.box("black",-.25,.25,1.1,1.16,.2,1.4);                       // roof scoop strip
+  b.box("paint",-.12,.12,.86,1.17,1.3,2.0);                      // shark fin
+  b.box("black",-.7,.7,.89,.93,1.1,1.95); for(let i=0;i<6;i++) b.box("grill",-.66,.66,.93,.95,1.14+i*.14,1.2+i*.14);  // engine slats
+  // hood vents + NACA
+  [-1,1].forEach(s=>{ b.box("black",Math.min(s*.22,s*.5),Math.max(s*.22,s*.5),.73,.75,-1.6,-1.05); b.box("grill",Math.min(s*.26,s*.46),Math.max(s*.26,s*.46),.755,.77,-1.55,-1.1); });
+  // splitter, intakes, headlights
+  b.box("black",-.98,.98,.1,.16,-2.42,-2.0); b.box("black",-.7,.7,.2,.34,-2.3,-2.26); b.box("grill",-.64,.64,.22,.32,-2.31,-2.27);
+  [-1,1].forEach(s=>{ b.box("black",Math.min(s*.75,s*.98),Math.max(s*.75,s*.98),.2,.36,-2.12,-2.05); b.box("grill",Math.min(s*.78,s*.95),Math.max(s*.78,s*.95),.22,.34,-2.13,-2.06);
+    b.box("light",Math.min(s*.5,s*.88),Math.max(s*.5,s*.88),.43,.47,-2.13,-1.95); b.box("lightY",Math.min(s*.5,s*.7),Math.max(s*.5,s*.7),.4,.43,-2.13,-1.97);
+    b.box("black",Math.min(s*1.0,s*1.05),Math.max(s*1.0,s*1.05),.38,.62,.15,1.05); b.box("grill",Math.min(s*1.03,s*1.07),Math.max(s*1.03,s*1.07),.42,.58,.2,1.0); });
+  b.box("black",-.12,.12,.44,.5,-2.3,-2.26);
+  // rear: hex lights, diffuser, central pipes, big wing
+  b.box("tailr",-.8,.8,.58,.64,2.25,2.3); b.box("tail",-.5,.5,.6,.63,2.26,2.31); b.box("black",-.82,.82,.24,.42,2.22,2.34);
+  [-.2,.2].forEach(x=>{ b.cyl("chrome","z",x,.5,2.32,.08,.12,14); b.cyl("black","z",x,.5,2.34,.055,.14,12); });
+  b.box("black",-1.05,1.05,1.14,1.2,1.95,2.5); [-1,1].forEach(s=>{ b.box("black",Math.min(s*1.05,s*1.09),Math.max(s*1.05,s*1.09),1.0,1.28,1.95,2.5); b.box("paint",Math.min(s*.62,s*.68),Math.max(s*.62,s*.68),.86,1.14,2.12,2.2); });
+  b.box("paint",-.95,.95,1.2,1.23,2.0,2.2);
+  [-1.45,1.4].forEach(z=>[-1,1].forEach(s=>wheel(b,s*.9,z,.37,.34)));
   return b.finish(0,.7,0);
 }
 
@@ -180,6 +229,6 @@ function buildFortuner(){
   return b.finish(0,.92,0);
 }
 
-const bld={m4:buildM4,amg:buildAMG,thar:buildThar,fortuner:buildFortuner};
+const bld={m4:()=>buildM4(false),m4w:buildM4W,sto:buildSTO,amg:buildAMG,thar:buildThar,fortuner:buildFortuner};
 Object.keys(bld).forEach(id=>{ try{ Car3D.register(id,bld[id]()); }catch(e){ console.warn("model "+id,e); } });
 })();
