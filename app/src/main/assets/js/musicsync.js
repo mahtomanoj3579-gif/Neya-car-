@@ -7,7 +7,7 @@ const MusicSync={ busy:false, done:false, ver:{},
       else { txt=await r.text(); CarSync.loaded+=txt.length; }
       const b64=JSON.parse(txt), bin=atob(b64), a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return a.buffer; } finally{ clearTimeout(to); } },
   async start(){ if(this.busy) return; this.busy=true;
-    try{ if(!CarSync.idb) CarSync.idb=await CarSync.open(); let idx=null;
+    try{ if(!CarSync.idb) CarSync.idb=await CarSync.open(); const cf=await AppCfg.load(); Snd.hide(cf.hs); let idx=null;
       try{ const ac=new AbortController(), t=setTimeout(()=>ac.abort(),15000); const r=await fetch(gBase()+"/musicIdx.json",{cache:"no-store",signal:ac.signal}); clearTimeout(t); if(r.ok){ idx=await r.json(); try{ localStorage.setItem("musicIdxC",JSON.stringify(idx||{})); }catch(e){} } }catch(e){}
       if(!idx){ try{ idx=JSON.parse(localStorage.getItem("musicIdxC")||"null"); }catch(e){} }
       idx=idx||{}; const ids=Object.keys(idx).filter(k=>idx[k]&&idx[k].on!==false), urls={};

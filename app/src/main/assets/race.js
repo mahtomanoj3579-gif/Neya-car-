@@ -30,7 +30,7 @@ function Engine(cv,cfg){
   const ctx=cv.getContext("2d"), mode=cfg.mode||"race", E={};
   const S=()=>cfg.settings||{};
   let loops=1,W=640,H=360,segs=[],startIdx=30,finishIdx=0,startZ=0,finishZ=0,drawDist=100,qScale=1;
-  let xmasT=0; const XMAS=()=>Date.now()<new Date(2026,11,27,6,0,0).getTime();
+  let xmasT=0; const XC=()=>(typeof AppCfg!=="undefined"&&AppCfg.d&&AppCfg.d.xmas)||null, XMAS=()=>{ const c=XC(); if(c&&typeof c.on==="boolean") return c.on; return Date.now()<new Date(2026,11,27,6,0,0).getTime(); }, XTXT=()=>{ const c=XC(); return (c&&c.text&&String(c.text).trim().slice(0,40))||"🎄 HAPPY CHRISTMAS 🎅"; };
   let position=0,playerX=0,speed=0,state="countdown",raceTime=0,raceClock=0,countdown=3,finished=false,order=[],cars=[],traffic=[],peers={};
   let nitroT=0,nitroCharges=2,shake=0,skyOff=0,frame=0,view=cfg.view||0,steerVal=0,fuel=1,sparks=[],paused=false,scrape=0,fps=0,fpsN=0,fpsT=0,sentT=0;
   let raf=0,running=false,lastT=0,acc=0,camH=1000,resultShown=false,hudT=0,engPhase=0;
@@ -297,7 +297,7 @@ function Engine(cv,cfg){
   function step(dt){
     frame++; const st=S();
     if(mode==="race"){
-      if(state==="countdown"&&xmasT>0){ xmasT-=dt; const g=$("raceGo"); g.textContent="🎄 HAPPY CHRISTMAS 🎅"; g.classList.add("xm"); }
+      if(state==="countdown"&&xmasT>0){ xmasT-=dt; const g=$("raceGo"); g.textContent=XTXT(); g.classList.add("xm"); }
       else if(state==="countdown"){ $("raceGo").classList.remove("xm"); countdown-=dt; const n=Math.ceil(countdown); $("raceGo").textContent=n>0?String(Math.min(3,n)):"GO!";
         if(countdown<=0){ state="race"; setTimeout(()=>{ if(state!=="countdown") $("raceGo").textContent=""; },700); } }
       else { raceClock+=dt; if(!finished) raceTime+=dt; }
