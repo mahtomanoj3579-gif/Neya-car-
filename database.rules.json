@@ -131,6 +131,14 @@
         ".validate": "newData.isString()"
       }
     },
+    "musicIdx": {
+      ".read": true
+    },
+    "musicData": {
+      "$id": {
+        ".read": true
+      }
+    },
     "carsIdx": {
       ".read": true
     },
