@@ -140,3 +140,5 @@ body::before{background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(
 .invbtn{position:absolute;left:50%;bottom:2.4vh;transform:translateX(-50%);z-index:16;padding:1.1vh 2.4vh;border-radius:2vh;font-size:1.6vh;font-weight:800;letter-spacing:.2vh;color:var(--g);cursor:pointer;border-color:var(--g)!important}
 #raceGo.xm{font-size:9vh;letter-spacing:.4vh;color:#ffeb7a;text-shadow:0 0 3vh #ff2b2b,0 0 1vh #fff;white-space:nowrap}
 .mic{font-style:normal;display:inline-block;margin-left:.6vh}.mic.talk{animation:talk .45s ease-in-out infinite alternate;text-shadow:0 0 1.2vh #00ff88;filter:drop-shadow(0 0 .6vh #00ff88)}
+
+#lobbyDrag{position:absolute;left:22%;top:12%;width:56%;height:78%;z-index:2;pointer-events:auto;touch-action:none}
