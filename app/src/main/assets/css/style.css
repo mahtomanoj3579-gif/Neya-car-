@@ -165,7 +165,7 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .stat{display:flex;align-items:center;gap:1.2vh;font-size:1.4vh;font-weight:800;letter-spacing:.3vh;margin:.5vh 0}
 .stat span{flex:0 0 15vh;text-align:left;white-space:nowrap}.stat .b{flex:1;height:1.3vh;border-radius:1vh;background:#0a1720;box-shadow:inset 0 0 0 1px #2a4150;overflow:hidden}.stat .b i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--g));box-shadow:var(--gl)}
 .spinbox{position:relative;width:31vh;height:31vh;margin:0 auto}
-#spinCv{width:100%;height:100%;border-radius:50%;box-shadow:0 0 2.4vh rgba(255,179,0,.7),0 0 0 .6vh #ffb300;transition:transform 4.6s cubic-bezier(.1,.7,.1,1)}
+#spinCv,#spCv{width:100%;height:100%;border-radius:50%;box-shadow:0 0 2.4vh rgba(255,179,0,.7),0 0 0 .6vh #ffb300;transition:transform 4.6s cubic-bezier(.1,.7,.1,1)}
 .spinptr{position:absolute;left:50%;top:-2.2vh;margin-left:-1.6vh;width:0;height:0;border-left:1.6vh solid transparent;border-right:1.6vh solid transparent;border-top:3.4vh solid #fff;filter:drop-shadow(0 0 6px #ffb300);z-index:2}
 .spinhub{position:absolute;left:50%;top:50%;width:6vh;height:6vh;margin:-3vh 0 0 -3vh;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe08a,#b37a00);border:.4vh solid #fff;display:grid;place-items:center;font-size:2.4vh;box-shadow:0 0 12px #000}
 

@@ -130,6 +130,14 @@
         ".write": "!data.exists()",
         ".validate": "newData.isString()"
       }
+    },
+    "carsIdx": {
+      ".read": true
+    },
+    "carsData": {
+      "$id": {
+        ".read": true
+      }
     }
   }
 }

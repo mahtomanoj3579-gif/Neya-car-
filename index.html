@@ -28,7 +28,7 @@
     <div class="devbox">DEVELOPER: <b class="hi">राजा बाबू कुमार</b></div>
     <div class="presents">CAR RACING</div>
     <div class="logo-wrap"><div class="ban"><img id="studioLogo" src="logo.png" alt="Bypass Gaming"><b>BYPASS GAMING</b></div><div class="bx">✕</div><div class="ban rnd"><img src="friend.jpg" alt="Hey Onik 6T9"><b>HEY ONIK 6T9</b></div></div>
-    <div class="sbar">LOADING ASSETS... v2.0.5<div class="b"><i id="splashFill"></i></div></div>
+    <div class="sbar">LOADING ASSETS... v2.1.0<div class="b"><i id="splashFill"></i></div></div>
   </section>
 
   <!-- ============ SCREEN 3 : HOME ============ -->
@@ -40,7 +40,7 @@
     <nav class="sidebar">
       <div class="side glass" data-side="friends"><div class="ic">➕</div>FRIENDS</div>
       <div class="side glass" data-side="store"><div class="ic">🛒</div>STORE<em class="hot">SALE</em></div>
-      <div class="side glass" data-side="garage"><div class="ic">🏎️</div>CARS</div>
+      <div class="side glass" data-side="garage"><div class="ic">🎡</div>SPIN</div>
       <div class="side glass" data-side="inventory"><div class="ic">🎒</div>ITEMS</div>
       <div class="side glass" data-side="upgrades"><div class="ic">🔧</div>TUNING</div>
       <div class="side glass" data-side="guild"><div class="ic">🛡️</div>GUILD</div>
@@ -190,6 +190,11 @@
       <div class="frfoot"><button class="btn sm" id="sqLeave" style="display:none">LEAVE SQUAD</button><span id="frMy"></span></div></div>
     <div class="modal" id="mFp"><div class="panel" style="width:min(70vh,92%)"><div class="x" data-close="mFp">✕</div><div id="fpBody"></div></div></div>
     <div class="invpop glass" id="invPop"><b id="invTxt"></b><div><button class="btn sm" id="invYes">ACCEPT</button><button class="btn sm dark" id="invNo">DECLINE</button></div></div>
+  <div class="modal" id="mSpin"><div class="panel" style="width:min(70vh,92%)"><div class="x" data-close="mSpin">✕</div><h3>🎡 LUCKY SPIN</h3>
+    <div class="spinbox"><div class="spinptr"></div><canvas id="spCv" width="500" height="500"></canvas><div class="spinhub">🎁</div></div>
+    <div class="actions" style="margin-top:1.6vh"><button class="btn" id="spGo" style="background:linear-gradient(#ffe08a,#ffb300 45%,#b37a00);box-shadow:0 .7vh 0 #6b4a00,0 0 14px #ffb300">SPIN</button></div>
+    <div class="meta" id="spMsg" style="margin-top:1vh;min-height:2.4vh;line-height:1.4"></div></div></div>
+
   <div class="modal" id="mBag"><div class="panel" style="width:min(150vh,96%)"><div class="x" data-close="mBag">✕</div><h3>🎒 MY BAG — CARS</h3>
     <div class="bag"><div class="bl"><img id="bagImg" alt=""><div id="bagName"></div><div id="bagInfo"></div><div id="bagStats"></div></div><div class="br" id="bagGrid"></div></div>
     <div class="actions" style="margin-top:1.4vh"><button class="btn" id="bagBuy">BUY</button></div></div></div>
@@ -237,6 +242,8 @@
 <script src="js/bag.js"></script>
 <script src="js/acct.js"></script>
 <script src="js/ctl.js"></script>
+<script src="js/carsync.js"></script>
+<script src="js/spin.js"></script>
 <script src="js/lobby.js"></script>
 <script src="js/gate.js"></script>
 
